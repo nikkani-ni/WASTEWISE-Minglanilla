@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report disposal | WASTEWISE</title>
+  <link rel="stylesheet" href="../css-resident/style.css">
+  <style>.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="dashboard-kicker">GUEST REPORT · NO LOGIN NEEDED</p>
+    <h1>Report improper disposal</h1>
+    <p class="page-sub">Tell the barangay what you saw. You can stay anonymous.</p>
+    <p><a class="text-link" href="schedules.html">← Back to schedules</a></p>
+
+    <div class="card" style="display:grid;gap:14px">
+      <div>
+        <span class="label">What did you see?</span>
+        <div class="choices" id="typeChoices" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+          <button type="button" class="choice btn btn-light" data-value="Dumped bags">Dumped bags</button>
+          <button type="button" class="choice btn btn-light" data-value="Scattered waste">Scattered waste</button>
+          <button type="button" class="choice btn btn-light" data-value="Burning waste">Burning waste</button>
+          <button type="button" class="choice btn btn-light" data-value="Other">Other</button>
+        </div>
+        <p class="error-text" id="typeError">Please choose one.</p>
+      </div>
+      <label>Place <input id="placeInput" type="text" placeholder="Street, landmark or Purok"></label>
+      <p class="error-text" id="placeError">Tell us the place.</p>
+      <label>When <input id="whenInput" type="datetime-local"></label>
+      <label>Details <textarea id="detailsInput" rows="3" placeholder="Describe what you saw."></textarea></label>
+      <label>Photo (optional) <input id="photoInput" type="file" accept="image/*"></label>
+      <p class="error-text" id="photoError">Photo must be under 5 MB.</p>
+      <div>
+        <span class="label">Optional map pin</span>
+        <div id="pinMap" class="pin-map"></div>
+      </div>
+      <button class="btn" type="button" id="sendBtn">Send anonymous report</button>
+      <p id="status" class="muted" role="status"></p>
+    </div>
+  </div>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/map-pin.js"></script>
+  <script>
+    var reportType = "";
+    var pin = {};
+    var now = new Date();
+    function pad(n){ return String(n).padStart(2,"0"); }
+    document.getElementById("whenInput").value =
+      now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate())+"T"+pad(now.getHours())+":"+pad(now.getMinutes());
+
+    document.getElementById("typeChoices").addEventListener("click", function (e) {
+      var b = e.target.closest(".choice");
+      if (!b) return;
+      document.querySelectorAll(".choice").forEach(function (x){ x.classList.remove("selected"); });
+      b.classList.add("selected");
+      reportType = b.getAttribute("data-value");
+      document.getElementById("typeError").classList.remove("show");
+    });
+
+    WWMap.ready(function () {
+      WWMap.createPinMap({ el: "pinMap", onPin: function (p) { pin = p; } });
+    });
+
+    document.getElementById("sendBtn").addEventListener("click", async function () {
+      var place = document.getElementById("placeInput").value.trim();
+      document.getElementById("typeError").classList.toggle("show", !reportType);
+      document.getElementById("placeError").classList.toggle("show", !place);
+      if (!reportType || !place) return;
+
+      var form = new FormData();
+      form.append("reportType", reportType);
+      form.append("place", place);
+      form.append("details", document.getElementById("detailsInput").value.trim());
+      form.append("whenSeen", document.getElementById("whenInput").value);
+      if (pin.lat) { form.append("lat", pin.lat); form.append("lng", pin.lng); }
+      var file = document.getElementById("photoInput").files[0];
+      if (file) form.append("photo", file);
+
+      document.getElementById("sendBtn").disabled = true;
+      var result = await WWApi.api("/api/reports/disposal", { method: "POST", body: form });
+      document.getElementById("sendBtn").disabled = false;
+      document.getElementById("status").textContent = result.ok
+        ? "Thank you! Your report was saved for the barangay."
+        : (result.error || "Could not send.");
+    });
+  </script>
+</body>
+</html>

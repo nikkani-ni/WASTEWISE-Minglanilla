@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedules & pins | WASTEWISE</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css-resident/style.css">
+  <style>
+    body { background: var(--bg, #DCE9DC); }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+    .hero-card { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="dashboard-kicker">GUEST ACCESS · NO LOGIN NEEDED</p>
+    <h1>Schedules & collection pins</h1>
+    <p class="page-sub">Anyone can look. No account required — like peeking at the community notice board.</p>
+    <p><a class="btn" href="report.html">Report improper disposal</a>
+       <a class="btn btn-light" href="../html/login.html">Log in</a>
+       <a class="btn btn-light" href="../html/home.html">Home</a></p>
+
+    <div class="card hero-card">
+      <h2>Map pins</h2>
+      <div id="guestMap" class="pin-map" style="height:320px"></div>
+      <div id="pinCards" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Waste preparation guidelines</h2>
+      <div id="guideList"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Announcements</h2>
+      <div id="newsList"></div>
+    </div>
+  </div>
+
+  <script src="../js/api-client.js"></script>
+  <script src="../js/map-pin.js"></script>
+  <script>
+    function esc(v) {
+      return String(v || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    async function boot() {
+      var pins = await WWApi.api("/api/public/pins");
+      var guides = await WWApi.api("/api/public/guidelines");
+      var news = await WWApi.api("/api/public/announcements");
+
+      document.getElementById("pinCards").innerHTML = (pins.pins || []).map(function (p) {
+        return "<p><b>" + esc(p.title) + "</b><br>" + esc(p.scheduleNote || p.description) + "</p>";
+      }).join("") || "<p>No public pins yet.</p>";
+
+      document.getElementById("guideList").innerHTML = (guides.guidelines || []).map(function (g) {
+        return "<p><b>" + esc(g.title) + "</b><br>" + esc(g.text) + "</p>";
+      }).join("");
+
+      document.getElementById("newsList").innerHTML = (news.announcements || []).map(function (a) {
+        return '<div class="news" style="display:flex;gap:12px;margin:12px 0"><div class="news-date"><b>' +
+          esc(a.day) + "</b><span>" + esc(a.month) + "</span></div><div><h3>" + esc(a.title) +
+          "</h3><p>" + esc(a.body) + "</p></div></div>";
+      }).join("");
+
+      WWMap.ready(function () {
+        WWMap.createPinMap({
+          el: "guestMap",
+          interactive: false,
+          pins: pins.pins || []
+        });
+      });
+    }
+    boot();
+  </script>
+</body>
+</html>

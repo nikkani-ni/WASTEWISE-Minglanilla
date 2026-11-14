@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purok head | Waste Wise</title>
+  <link rel="stylesheet" href="../css-resident/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="purok.html"><span class="brand-mark">W</span><span class="brand-name">Waste Wise<small>Purok desk</small></span></a>
+    <nav>
+      <a class="nav-link active" href="purok.html">Regular pickups</a>
+    </nav>
+    <div class="nav-space"></div>
+    <button class="nav-link" type="button" data-logout>Log out</button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <a class="top-logo" href="purok.html"><span class="brand-mark">W</span>Purok Head</a>
+      <div class="top-right"><span class="profile-chip"><span class="avatar">P</span><span class="chip-text"><b data-name></b><small data-role></small></span></span></div>
+    </header>
+    <main class="content">
+      <h1>Prepare a regular pickup</h1>
+      <p class="page-sub">Pin the exact spot, then send it to the barangay.</p>
+      <form class="card" id="regularForm" style="display:grid;gap:12px;margin-bottom:24px">
+        <label>Waste type
+          <select id="wasteType" required>
+            <option>Household waste</option>
+            <option>Recyclables</option>
+            <option>Garden waste</option>
+          </select>
+        </label>
+        <label>Bags <input id="bags" type="number" min="1" max="200" value="20" required></label>
+        <label>Date <input id="date" type="date" required></label>
+        <label>Time
+          <select id="time">
+            <option>8:00 AM – 10:00 AM</option>
+            <option>10:00 AM – 12:00 NN</option>
+            <option>1:00 PM – 3:00 PM</option>
+          </select>
+        </label>
+        <label>Pin label <input id="pinLabel" type="text" placeholder="Near basketball court"></label>
+        <label>Note <textarea id="note" rows="2"></textarea></label>
+        <div>
+          <span class="label">Tap map to pin</span>
+          <div id="pinMap" class="pin-map"></div>
+        </div>
+        <button class="btn" type="submit">Send to barangay</button>
+      </form>
+      <h2 class="section-title">Requests</h2>
+      <div id="requestList"></div>
+      <h2 class="section-title">Disposal reports</h2>
+      <div id="reportList"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../js/api-client.js"></script>
+<script src="../js/map-pin.js"></script>
+<script src="../jsstaff/portal.js"></script>
+</body>
+</html>

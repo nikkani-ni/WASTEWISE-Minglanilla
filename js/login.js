@@ -255,7 +255,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             formMessage.textContent = result.error;
                             return;
                         }
-                        window.location.href = WW.RESIDENT_HOME;
+                        window.location.href = WW.homeForUser(result.user);
                     })
                     .catch(function () {
                         formMessage.textContent = "Unable to log in. Check your browser storage settings and try again.";

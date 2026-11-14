@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collector | Waste Wise</title>
+  <link rel="stylesheet" href="../css-resident/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="collector.html"><span class="brand-mark">W</span><span class="brand-name">Waste Wise<small>Collector</small></span></a>
+    <nav>
+      <a class="nav-link active" href="collector.html">My jobs</a>
+    </nav>
+    <div class="nav-space"></div>
+    <button class="nav-link" type="button" data-logout>Log out</button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <a class="top-logo" href="collector.html"><span class="brand-mark">W</span>Collector</a>
+      <div class="top-right"><span class="profile-chip"><span class="avatar">C</span><span class="chip-text"><b data-name></b><small data-role></small></span></span></div>
+    </header>
+    <main class="content">
+      <h1>My assignments</h1>
+      <p class="page-sub">Update status when you are on the way or done collecting.</p>
+      <div id="requestList"></div>
+      <h2 class="section-title">Report scattered waste</h2>
+      <form class="card" id="scatteredForm" style="display:grid;gap:12px">
+        <label>Place <input name="place" required placeholder="Street or landmark"></label>
+        <label>Details <textarea name="details" rows="3"></textarea></label>
+        <label>Photo <input name="photo" type="file" accept="image/*"></label>
+        <button class="btn" type="submit">Send report to staff</button>
+      </form>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../js/api-client.js"></script>
+<script src="../jsstaff/portal.js"></script>
+</body>
+</html>

@@ -1,65 +1,77 @@
-// WASTE WISE (resident) - login check + saved data
-// - Reads the account saved by login.html / register.html
-// - If nobody is logged in, sends the visitor back to the login page
-// - Every resident has their own requests and notifications (saved in the browser)
-
+// WASTE WISE (resident + shared) — loads your stuff from the server brain
 var TIME_SLOTS = ["8:00 AM – 10:00 AM", "10:00 AM – 12:00 NN", "1:00 PM – 3:00 PM"];
+var SPECIAL_FEE = 150;
 
 function getLoggedInUser() {
-    var saved = sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser");
-    if (!saved) { return null; }
-    try { return JSON.parse(saved); } catch (error) { return null; }
+    return window.WWApi ? WWApi.getUser() : null;
 }
 
 var user = getLoggedInUser();
-if (user === null) {
+var needsAuth = !/\/html\/(home|about|contact|login|register)\.html$/i.test(location.pathname)
+    && !/guest-/i.test(location.pathname)
+    && location.pathname.indexOf("/html-guest/") === -1;
+
+if (needsAuth && (user === null || !(window.WWApi && WWApi.getToken()))) {
     document.documentElement.style.visibility = "hidden";
     window.location.replace("../html/login.html");
-    user = { id: "guest", fullName: "Guest", email: "", phone: "" };
+    user = { id: "guest", fullName: "Guest", email: "", phone: "", role: "Resident" };
 }
 
-var STORAGE_KEY = "ww_resident_" + user.id;
-
-// sample data, only for the demo account
-var demoData = {
-    requests: [
-        { id: "WWW-0004", date: "2026-10-18", time: TIME_SLOTS[0], type: "Recyclables", bags: 3, stage: 0, note: "Bottles and cartons are sorted.", collector: "", cancelled: false },
-        { id: "WWW-0003", date: "2026-10-14", time: TIME_SLOTS[0], type: "Household waste", bags: 4, stage: 2, note: "", collector: "Mang Rudy", cancelled: false },
-        { id: "WWW-0002", date: "2026-10-08", time: TIME_SLOTS[0], type: "Household waste", bags: 2, stage: 4, note: "", collector: "Mang Rudy", cancelled: false },
-        { id: "WWW-0001", date: "2026-10-04", time: TIME_SLOTS[1], type: "Garden waste", bags: 5, stage: 4, note: "", collector: "Mang Rudy", cancelled: false },
-        { id: "WWW-0000", date: "2026-10-02", time: TIME_SLOTS[0], type: "Household waste", bags: 6, stage: 0, note: "", collector: "", cancelled: true }
-    ],
-    notifications: [
-        { title: "Collector assigned", text: "Mang Rudy will collect request #WWW-0003.", when: "Today", unread: true },
-        { title: "Request verified", text: "Request #WWW-0003 passed verification.", when: "Yesterday", unread: true },
-        { title: "Pickup reminder", text: "Your waste will be collected on Oct 14, 8:00 AM.", when: "Yesterday", unread: false },
-        { title: "New announcement", text: "The October collection schedule is out.", when: "Oct 10", unread: false }
-    ],
-    emailOn: true,
-    pushOn: true
-};
-
-// a brand-new resident starts with no requests
-var newUserData = {
+var data = {
     requests: [],
-    notifications: [
-        { title: "Welcome to Waste Wise", text: "You can now schedule pickups and track them here.", when: "Today", unread: true }
-    ],
+    notifications: [],
     emailOn: true,
     pushOn: true
 };
 
-function loadData() {
-    var saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-        try { return JSON.parse(saved); } catch (error) { /* use the starting data below */ }
-    }
-    var start = user.demo ? demoData : newUserData;
-    return JSON.parse(JSON.stringify(start));
+function mapApiRequest(r) {
+    return {
+        id: r.code || r.id,
+        dbId: r.id,
+        code: r.code,
+        type: r.type,
+        date: r.date,
+        time: r.time,
+        wasteType: r.wasteType,
+        typeLabel: r.wasteType,
+        bags: r.bags,
+        stage: r.stage,
+        note: r.note || "",
+        collector: r.collector ? r.collector.fullName : "",
+        collectorProfile: r.collector || null,
+        cancelled: Boolean(r.cancelled),
+        lat: r.lat,
+        lng: r.lng,
+        pinLabel: r.pinLabel || "",
+        feeAmount: r.feeAmount,
+        feePaid: Boolean(r.feePaid),
+        barangayStatus: r.barangayStatus
+    };
 }
 
-var data = loadData();
+async function refreshData() {
+    if (!window.WWApi || !WWApi.getToken()) return data;
+    var reqs = await WWApi.api("/api/requests");
+    var notes = await WWApi.api("/api/notifications");
+    data.requests = (reqs.ok && reqs.requests ? reqs.requests : []).map(mapApiRequest);
+    data.notifications = (notes.ok && notes.notifications ? notes.notifications : []).map(function (n) {
+        return { id: n.id, title: n.title, text: n.text, when: n.when, unread: n.unread };
+    });
+    return data;
+}
 
 function saveData() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    /* server is the real memory now — kept so old calls do not crash */
 }
+
+async function whenDataReady(callback) {
+    try {
+        await refreshData();
+    } catch (e) {
+        console.warn("Could not refresh data", e);
+    }
+    if (typeof callback === "function") callback();
+    document.dispatchEvent(new CustomEvent("ww-data-ready"));
+}
+
+whenDataReady();

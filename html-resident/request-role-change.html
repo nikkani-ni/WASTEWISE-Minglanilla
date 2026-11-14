@@ -71,7 +71,10 @@
                     <label for="roleSelect">Role you need</label>
                     <select id="roleSelect">
                         <option value="">Choose a role</option>
-                        <option>Head of Purok or Subdivision</option>
+                        <option value="PurokHead">Head of Purok or Subdivision</option>
+                        <option value="BarangayOfficial">Barangay Official</option>
+                        <option value="Staff">Waste Management Staff</option>
+                        <option value="Collector">Waste Collector</option>
                     </select>
                     <p class="error-text" id="roleError">Choose a role.</p>
                 </div>
@@ -97,6 +100,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="../js/api-client.js"></script>
     <script src="../jsresident/data.js"></script>
     <script src="../jsresident/common.js"></script>
     <script src="../jsresident/request-role-change.js"></script>

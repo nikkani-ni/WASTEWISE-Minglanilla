@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barangay review | Waste Wise</title>
+  <link rel="stylesheet" href="../css-resident/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="barangay.html"><span class="brand-mark">W</span><span class="brand-name">Waste Wise<small>Barangay desk</small></span></a>
+    <nav>
+      <a class="nav-link active" href="barangay.html">Review queue</a>
+    </nav>
+    <div class="nav-space"></div>
+    <button class="nav-link" type="button" data-logout>Log out</button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <a class="top-logo" href="barangay.html"><span class="brand-mark">W</span>Barangay</a>
+      <div class="top-right"><span class="profile-chip"><span class="avatar">B</span><span class="chip-text"><b data-name></b><small data-role></small></span></span></div>
+    </header>
+    <main class="content">
+      <h1>Review pickup requests</h1>
+      <p class="page-sub">Confirm pinned locations, then forward to waste staff.</p>
+      <div id="requestList"></div>
+      <h2 class="section-title">Disposal reports</h2>
+      <div id="reportList"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../js/api-client.js"></script>
+<script src="../jsstaff/portal.js"></script>
+</body>
+</html>

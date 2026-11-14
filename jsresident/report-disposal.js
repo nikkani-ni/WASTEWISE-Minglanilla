@@ -1,12 +1,9 @@
-// WASTE WISE (resident) - Report improper disposal page (anonymous, photo is optional)
-
 var reportType = "";
+var pin = { lat: null, lng: null };
 
-// default date and time = now
 var now = new Date();
 $("whenInput").value = toISODate(now) + "T" + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
 
-// choose what was seen
 $("typeChoices").addEventListener("click", function (event) {
     var button = event.target.closest(".choice");
     if (!button) { return; }
@@ -18,18 +15,15 @@ $("typeChoices").addEventListener("click", function (event) {
     $("typeError").classList.remove("show");
 });
 
-// show a preview of the chosen photo (max 5 MB)
 $("photoInput").addEventListener("change", function () {
     var file = $("photoInput").files[0];
     if (!file) { return; }
-
     if (file.size > 5 * 1024 * 1024) {
         $("photoError").classList.add("show");
         $("photoInput").value = "";
         return;
     }
     $("photoError").classList.remove("show");
-
     var reader = new FileReader();
     reader.onload = function () {
         $("uploadBox").innerHTML = '<img src="' + reader.result + '" alt="Photo preview"><span class="hint">Click to change the photo</span>';
@@ -37,7 +31,16 @@ $("photoInput").addEventListener("change", function () {
     reader.readAsDataURL(file);
 });
 
-$("sendBtn").addEventListener("click", function () {
+if ($("pinMap") && window.WWMap) {
+    WWMap.ready(function () {
+        WWMap.createPinMap({
+            el: "pinMap",
+            onPin: function (p) { pin = p; }
+        });
+    });
+}
+
+$("sendBtn").addEventListener("click", async function () {
     var noType = reportType === "";
     var noPlace = $("placeInput").value.trim() === "";
 
@@ -47,7 +50,24 @@ $("sendBtn").addEventListener("click", function () {
     $("placeError").classList.toggle("show", noPlace);
     if (noType || noPlace) { return; }
 
-    addNotification("Report received", "Thank you. The barangay office will review your report.");
-    setFlash("Report sent anonymously");
-    window.location.href = "dashboard.html";
+    var form = new FormData();
+    form.append("reportType", reportType);
+    form.append("place", $("placeInput").value.trim());
+    form.append("details", $("detailsInput").value.trim());
+    form.append("whenSeen", $("whenInput").value);
+    if (pin.lat) form.append("lat", pin.lat);
+    if (pin.lng) form.append("lng", pin.lng);
+    if ($("photoInput").files[0]) form.append("photo", $("photoInput").files[0]);
+
+    $("sendBtn").disabled = true;
+    var result = await WWApi.api("/api/reports/disposal", { method: "POST", body: form });
+    $("sendBtn").disabled = false;
+
+    if (!result.ok) {
+        showToast(result.error || "Could not send report");
+        return;
+    }
+
+    setFlash("Report sent" + (user && user.id !== "guest" ? "" : " anonymously"));
+    window.location.href = user && WWApi.getToken() ? "dashboard.html" : "../html-guest/schedules.html";
 });

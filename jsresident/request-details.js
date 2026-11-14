@@ -1,8 +1,5 @@
-// WASTE WISE (resident) - Request details page
-// Open it with a link like: request-details.html?id=WWW-0003
-
 var id = new URLSearchParams(window.location.search).get("id");
-var request = findRequest(id);
+var request = null;
 
 var messages = [
     "Waiting for staff to verify your request.",
@@ -19,10 +16,21 @@ function showRequest() {
 
     $("dDate").textContent = weekday(request.date) + ", " + formatDate(request.date);
     $("dTime").textContent = request.time;
-    $("dType").textContent = request.type;
+    $("dType").textContent = request.wasteType || request.type || "";
     $("dBags").textContent = bagsText(request.bags);
-    $("rowNote").classList.toggle("hide", request.note === "");
-    $("dNote").textContent = request.note;
+    $("rowNote").classList.toggle("hide", !request.note);
+    $("dNote").textContent = request.note || "";
+
+    if ($("dFee")) {
+        $("dFee").textContent = request.feePaid ? ("Paid ₱" + request.feeAmount) : ("Unpaid ₱" + (request.feeAmount || SPECIAL_FEE));
+    }
+    if ($("dCollector")) {
+        $("dCollector").textContent = request.collector || "Not assigned yet";
+    }
+    if ($("collectorBio") && request.collectorProfile) {
+        $("collectorBio").textContent = request.collectorProfile.bio || "Assigned waste collector";
+        $("collectorBio").classList.remove("hide");
+    }
 
     var timeline = $("timeline");
     var items = timeline.children;
@@ -49,34 +57,73 @@ function showRequest() {
         }
     }
 
-    // only a pending request can be cancelled
     $("cancelBtn").classList.toggle("hide", request.cancelled || request.stage !== 0);
+    if ($("payBtn")) {
+        $("payBtn").classList.toggle("hide", request.cancelled || request.feePaid || request.type === "regular");
+    }
 
-    // the blue route on the map only shows while the collector is on the way
-    $("route").style.display = (!request.cancelled && request.stage === 3) ? "inline" : "none";
-    if (request.stage === 3 && !request.cancelled) { $("mapNote").textContent = "Your collector is on the way."; }
-    else if (request.stage === 4 && !request.cancelled) { $("mapNote").textContent = "This pickup is complete."; }
-    else { $("mapNote").textContent = "Live location shows once your collector is on the way."; }
+    if ($("route")) {
+        $("route").style.display = (!request.cancelled && request.stage === 3) ? "inline" : "none";
+    }
+    if ($("mapNote")) {
+        if (request.stage === 3 && !request.cancelled) $("mapNote").textContent = "Your collector is on the way.";
+        else if (request.stage === 4 && !request.cancelled) $("mapNote").textContent = "This pickup is complete.";
+        else $("mapNote").textContent = "Live location shows once your collector is on the way.";
+    }
+
+    if (request.lat && request.lng && window.WWMap) {
+        WWMap.ready(function () {
+            WWMap.createPinMap({
+                el: "detailMap",
+                interactive: false,
+                lat: request.lat,
+                lng: request.lng,
+                center: [request.lat, request.lng]
+            });
+        });
+    }
 }
 
-if (request === null) {
-    $("detailBox").classList.add("hide");
-    $("notFound").classList.remove("hide");
-} else {
-    // remember the original sub-text of every step
+document.addEventListener("ww-data-ready", function () {
+    request = findRequest(id);
+
+    if (request === null) {
+        $("detailBox").classList.add("hide");
+        $("notFound").classList.remove("hide");
+        return;
+    }
+
     var steps = $("timeline").children;
     for (var s = 0; s < steps.length; s++) {
         var small = steps[s].querySelector("small");
         small.setAttribute("data-text", small.textContent);
     }
 
-    $("cancelBtn").addEventListener("click", function () {
-        request.cancelled = true;
-        addNotification("Request cancelled", "Request #" + request.id + " was cancelled.");
-        updateBadges();
+    $("cancelBtn").addEventListener("click", async function () {
+        var result = await WWApi.api("/api/requests/" + encodeURIComponent(request.dbId || request.id) + "/cancel", { method: "POST", body: {} });
+        if (!result.ok) {
+            showToast(result.error || "Could not cancel");
+            return;
+        }
+        await refreshData();
+        request = findRequest(id);
         showRequest();
         showToast("Request cancelled");
     });
 
+    if ($("payBtn")) {
+        $("payBtn").addEventListener("click", async function () {
+            var result = await WWApi.api("/api/requests/" + encodeURIComponent(request.dbId || request.id) + "/pay", { method: "POST", body: {} });
+            if (!result.ok) {
+                showToast(result.error || "Payment failed");
+                return;
+            }
+            await refreshData();
+            request = findRequest(id);
+            showRequest();
+            showToast("Demo payment recorded");
+        });
+    }
+
     showRequest();
-}
+});

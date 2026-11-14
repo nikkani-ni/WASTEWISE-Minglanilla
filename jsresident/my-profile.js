@@ -72,21 +72,21 @@ profileForm.addEventListener("submit", function (event) {
 		return;
 	}
 
-	var saved = saveUserProfile({
+	saveUserProfile({
 		fullName: name,
 		email: email || phone,
 		phone: phone,
 		barangay: barangay,
 		addressDetails: addressDetails,
 		address: address
+	}).then(function (saved) {
+		if (!saved.ok) {
+			$("profileFormStatus").textContent = saved.error;
+			return;
+		}
+		closeProfileEditor();
+		showToast("Profile updated");
 	});
-	if (!saved.ok) {
-		$("profileFormStatus").textContent = saved.error;
-		return;
-	}
-
-	closeProfileEditor();
-	showToast("Profile updated");
 });
 
 if (window.location.hash === "#edit" || window.location.hash === "#edit-email") {

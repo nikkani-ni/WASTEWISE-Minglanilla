@@ -1,25 +1,24 @@
-// WASTE WISE (resident) - Schedule pickup page
-
+// Schedule a special pickup — pin the map, then (optionally) pay the demo fee
 var wasteType = "Household waste";
 var bags = 2;
 var timeSlot = TIME_SLOTS[0];
+var pin = { lat: null, lng: null };
 
-// the date can only be tomorrow or later
 var tomorrow = new Date();
 tomorrow.setDate(tomorrow.getDate() + 1);
 $("pickDate").min = toISODate(tomorrow);
 $("pickDate").value = toISODate(tomorrow);
 
-// the "Your request" box on the right
 function updateSummary() {
     var date = $("pickDate").value;
     $("sumWaste").textContent = wasteType;
     $("sumAmount").textContent = bagsText(bags);
     $("sumDate").textContent = date ? weekday(date) + ", " + formatDate(date) : "Choose a date";
     $("sumTime").textContent = timeSlot;
+    if ($("sumFee")) $("sumFee").textContent = "₱" + SPECIAL_FEE + " (demo pay)";
+    if ($("sumPin")) $("sumPin").textContent = pin.lat ? "Pinned on map" : "Tap the map to pin";
 }
 
-// pick one button from a group (waste type or time slot)
 function pickOne(groupId, buttonClass, callback) {
     var group = $(groupId);
     group.addEventListener("click", function (event) {
@@ -50,36 +49,54 @@ $("bagsPlus").addEventListener("click", function () {
 
 $("pickDate").addEventListener("input", updateSummary);
 
-// ----- send the request -----
-$("sendBtn").addEventListener("click", function () {
+WWMap.ready(function () {
+    WWMap.createPinMap({
+        el: "pinMap",
+        onPin: function (p) {
+            pin = p;
+            updateSummary();
+        }
+    });
+});
+
+$("sendBtn").addEventListener("click", async function () {
     var date = $("pickDate").value;
     var invalid = date === "" || date < $("pickDate").min;
+    var noPin = !pin.lat || !pin.lng;
     $("pickDate").classList.toggle("invalid", invalid);
     $("dateError").classList.toggle("show", invalid);
-    if (invalid) { return; }
+    if ($("pinError")) $("pinError").classList.toggle("show", noPin);
+    if (invalid || noPin) { return; }
 
-    // new request number = highest number so far + 1
-    var highest = 0;
-    for (var i = 0; i < data.requests.length; i++) {
-        var number = parseInt(data.requests[i].id.split("-")[1], 10);
-        if (number > highest) { highest = number; }
-    }
-    var id = "WWW-" + String(highest + 1).padStart(4, "0");
-
-    data.requests.unshift({
-        id: id,
-        date: date,
-        time: timeSlot,
-        type: wasteType,
-        bags: bags,
-        stage: 0,
-        note: $("notes").value.trim(),
-        collector: "",
-        cancelled: false
+    $("sendBtn").disabled = true;
+    var result = await WWApi.api("/api/requests", {
+        method: "POST",
+        body: {
+            type: "special",
+            wasteType: wasteType,
+            bags: bags,
+            date: date,
+            time: timeSlot,
+            note: $("notes").value.trim(),
+            lat: pin.lat,
+            lng: pin.lng,
+            pinLabel: $("notes").value.trim() || "Resident pin"
+        }
     });
-    addNotification("Request submitted", "Request #" + id + " is waiting for verification.");
-    setFlash("Request sent. Track it here.");
-    window.location.href = "request-details.html?id=" + id;
+    $("sendBtn").disabled = false;
+
+    if (!result.ok) {
+        showToast(result.error || "Could not send request");
+        return;
+    }
+
+    var pay = await WWApi.api("/api/requests/" + result.request.id + "/pay", { method: "POST", body: {} });
+    if (!pay.ok) {
+        setFlash("Request created, but payment failed: " + (pay.error || "try again"));
+    } else {
+        setFlash("Request sent and demo fee paid. Track it here.");
+    }
+    window.location.href = "request-details.html?id=" + encodeURIComponent(result.request.code);
 });
 
 updateSummary();

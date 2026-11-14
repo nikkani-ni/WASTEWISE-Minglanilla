@@ -89,12 +89,16 @@
                     </div>
                 </div>
 
-                <div class="stack">
+                    <div class="stack">
                     <div class="card">
                         <span class="label">Photo evidence</span>
                         <label class="upload" for="photoInput" id="uploadBox"><b>Add a photo</b><span class="hint">JPG or PNG, up to 5 MB</span></label>
                         <input type="file" id="photoInput" accept="image/jpeg,image/png" class="hide">
                         <p class="error-text" id="photoError">That file is too large. Choose one under 5 MB.</p>
+                    </div>
+                    <div class="card">
+                        <span class="label">Optional map pin</span>
+                        <div id="pinMap" class="pin-map"></div>
                     </div>
                     <div class="note-box">Your name is never shown to anyone who reviews this report.</div>
                     <button class="btn" type="button" id="sendBtn">Send report</button>
@@ -115,6 +119,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="../js/api-client.js"></script>
+    <script src="../js/map-pin.js"></script>
     <script src="../jsresident/data.js"></script>
     <script src="../jsresident/common.js"></script>
     <script src="../jsresident/report-disposal.js"></script>

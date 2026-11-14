@@ -1,6 +1,4 @@
-// WASTE WISE (resident) - Request role change page
-
-$("sendBtn").addEventListener("click", function () {
+$("sendBtn").addEventListener("click", async function () {
     var noRole = $("roleSelect").value === "";
     var noReason = $("reasonInput").value.trim() === "";
 
@@ -10,7 +8,17 @@ $("sendBtn").addEventListener("click", function () {
     $("reasonError").classList.toggle("show", noReason);
     if (noRole || noReason) { return; }
 
-    addNotification("Role change requested", "The administrator will review your request.");
+    var result = await WWApi.api("/api/role-change", {
+        method: "POST",
+        body: {
+            wantedRole: $("roleSelect").value,
+            reason: $("reasonInput").value.trim()
+        }
+    });
+    if (!result.ok) {
+        showToast(result.error || "Could not send request");
+        return;
+    }
     setFlash("Request sent to the administrator");
     window.location.href = "settings.html";
 });

@@ -1,5 +1,3 @@
-// WASTE WISE (resident) - Notifications page
-
 function showNotifications() {
     var list = data.notifications;
     if (list.length === 0) {
@@ -7,7 +5,6 @@ function showNotifications() {
         return;
     }
 
-    // the group names in the order they appear (Today, Yesterday, ...)
     var groups = [];
     for (var i = 0; i < list.length; i++) {
         if (groups.indexOf(list[i].when) === -1) { groups.push(list[i].when); }
@@ -15,24 +12,24 @@ function showNotifications() {
 
     var html = "";
     for (var g = 0; g < groups.length; g++) {
-        html += '<h3 class="group-label">' + groups[g] + '</h3><div class="card list-card">';
+        html += '<h3 class="group-label">' + escapeHtml(groups[g]) + '</h3><div class="card list-card">';
         for (var n = 0; n < list.length; n++) {
             if (list[n].when !== groups[g]) { continue; }
             html += '<div class="row-item' + (list[n].unread ? " unread" : "") + '">' +
-                    "<div><b>" + list[n].title + "</b><p>" + list[n].text + "</p></div>" +
-                    "<time>" + list[n].when + "</time></div>";
+                    "<div><b>" + escapeHtml(list[n].title) + "</b><p>" + escapeHtml(list[n].text) + "</p></div>" +
+                    "<time>" + escapeHtml(list[n].when) + "</time></div>";
         }
         html += "</div>";
     }
     $("groupsBox").innerHTML = html;
 }
 
-$("readAllBtn").addEventListener("click", function () {
-    for (var i = 0; i < data.notifications.length; i++) { data.notifications[i].unread = false; }
-    saveData();
+$("readAllBtn").addEventListener("click", async function () {
+    await WWApi.api("/api/notifications/read-all", { method: "POST", body: {} });
+    await refreshData();
     updateBadges();
     showNotifications();
     showToast("All notifications marked as read");
 });
 
-showNotifications();
+document.addEventListener("ww-data-ready", showNotifications);

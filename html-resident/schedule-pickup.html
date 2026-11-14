@@ -102,11 +102,17 @@
                     </div>
 
                     <div class="field">
+                        <label>Pin collection spot <span class="hint">(tap the map)</span></label>
+                        <div id="pinMap" class="pin-map" role="application" aria-label="Map pin picker"></div>
+                        <p class="error-text" id="pinError">Tap the map to drop your pin.</p>
+                    </div>
+
+                    <div class="field">
                         <label for="notes">Notes for the collector <span class="hint">(optional)</span></label>
                         <textarea id="notes" placeholder="Example: Bags are tied and beside the gate."></textarea>
                     </div>
 
-                    <button class="btn" type="button" id="sendBtn">Send request</button>
+                    <button class="btn" type="button" id="sendBtn">Send request + demo pay ₱150</button>
                 </div>
 
                 <div class="stack">
@@ -117,6 +123,8 @@
                             <div><dt>Amount</dt><dd id="sumAmount"></dd></div>
                             <div><dt>Date</dt><dd id="sumDate"></dd></div>
                             <div><dt>Time</dt><dd id="sumTime"></dd></div>
+                            <div><dt>Map pin</dt><dd id="sumPin">Tap the map to pin</dd></div>
+                            <div><dt>Fee</dt><dd id="sumFee">₱150 (demo pay)</dd></div>
                         </dl>
                     </div>
                     <div class="note-box">
@@ -141,6 +149,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="../js/api-client.js"></script>
+    <script src="../js/map-pin.js"></script>
     <script src="../jsresident/data.js"></script>
     <script src="../jsresident/common.js"></script>
     <script src="../jsresident/schedule-pickup.js"></script>

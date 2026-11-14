@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff desk | Waste Wise</title>
+  <link rel="stylesheet" href="../css-resident/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="staff.html"><span class="brand-mark">W</span><span class="brand-name">Waste Wise<small>Staff desk</small></span></a>
+    <nav>
+      <div class="nav-title">Office</div>
+      <a class="nav-link active" href="staff.html">Dashboard</a>
+      <a class="nav-link" href="../html-guest/schedules.html">Public schedules</a>
+    </nav>
+    <div class="nav-space"></div>
+    <button class="nav-link" type="button" data-logout>Log out</button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <a class="top-logo" href="staff.html"><span class="brand-mark">W</span>Staff</a>
+      <div class="top-right"><span class="profile-chip"><span class="avatar">S</span><span class="chip-text"><b data-name></b><small data-role></small></span></span></div>
+    </header>
+    <main class="content">
+      <h1>Central dashboard</h1>
+      <p class="page-sub">Verify paid/approved requests, then assign a collector.</p>
+      <h2 class="section-title">Pickup requests</h2>
+      <div id="requestList"></div>
+      <h2 class="section-title">Disposal reports</h2>
+      <div id="reportList"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../js/api-client.js"></script>
+<script src="../jsstaff/portal.js"></script>
+</body>
+</html>

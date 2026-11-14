@@ -90,19 +90,18 @@
                                 <div><dt>Time</dt><dd id="dTime"></dd></div>
                                 <div><dt>Waste</dt><dd id="dType"></dd></div>
                                 <div><dt>Amount</dt><dd id="dBags"></dd></div>
+                                <div><dt>Fee</dt><dd id="dFee"></dd></div>
+                                <div><dt>Collector</dt><dd id="dCollector">Not assigned yet</dd></div>
                                 <div><dt>Area</dt><dd>Purok 4</dd></div>
                                 <div id="rowNote"><dt>Your note</dt><dd id="dNote"></dd></div>
                             </dl>
+                            <p class="muted hide" id="collectorBio" style="margin-top:10px"></p>
+                            <button class="btn hide" type="button" id="payBtn" style="margin-top:12px">Pay demo fee ₱150</button>
                         </div>
                         <div class="card">
-                            <h2 style="margin-bottom:12px">Collector location</h2>
-                            <svg class="map" viewBox="0 0 400 220" role="img" aria-label="Map of Tungkop, Minglanilla, Cebu">
-                <rect width="400" height="220" fill="#CFE3D4"/>
-                <g stroke="#F6FAF5" stroke-width="10" fill="none"><path d="M0 150L400 90"/><path d="M130 0L190 220"/><path d="M280 0L250 220"/></g>
-                <g stroke="#AEC1B4" stroke-width="2" fill="none" opacity=".6"><path d="M0 60L400 30M0 200L400 190M60 0L40 220"/></g>
-                <g id="route" style="display:none"><path d="M40 190L130 150L190 125L250 100" stroke="#6E9A5B" stroke-width="4" stroke-dasharray="8 6" fill="none"/><circle cx="130" cy="150" r="9" fill="#6E9A5B"/></g>
-                <path d="M250 96C232 74 232 56 250 56S268 74 250 96Z" fill="#526B43"/><circle cx="250" cy="66" r="6" fill="#F6FAF5"/>
-              </svg>
+                            <h2 style="margin-bottom:12px">Pinned location</h2>
+                            <div id="detailMap" class="pin-map" role="img" aria-label="Pinned collection map"></div>
+                            <svg id="route" class="hide" viewBox="0 0 0 0" aria-hidden="true"></svg>
                             <p class="muted" style="margin-top:12px;font-size:15px" id="mapNote"></p>
                         </div>
                     </div>
@@ -123,6 +122,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="../js/api-client.js"></script>
+    <script src="../js/map-pin.js"></script>
     <script src="../jsresident/data.js"></script>
     <script src="../jsresident/common.js"></script>
     <script src="../jsresident/request-details.js"></script>
