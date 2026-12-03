@@ -1,5 +1,5 @@
 // Schedule a special pickup — pin the map, then (optionally) pay the demo fee
-var wasteType = "Household waste";
+var wasteType = "Biodegradable";
 var bags = 2;
 var timeSlot = TIME_SLOTS[0];
 var pin = { lat: null, lng: null };

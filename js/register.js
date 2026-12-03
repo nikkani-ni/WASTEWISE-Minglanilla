@@ -312,18 +312,84 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    var pendingEmail = "";
+    var otpForm = document.getElementById("otpForm");
+    var otpCodeInput = document.getElementById("otpCode");
+    var otpError = document.getElementById("otpError");
+    var otpMessage = document.getElementById("otpMessage");
+    var devCodeBox = document.getElementById("devCodeBox");
+    var otpHint = document.getElementById("otpHint");
+    var formTitle = document.getElementById("formTitle");
+    var formSubtitle = document.getElementById("formSubtitle");
+
+    function setStep(step) {
+        document.querySelectorAll("[data-step-indicator]").forEach(function (el) {
+            el.classList.toggle("is-active", el.getAttribute("data-step-indicator") === String(step));
+        });
+        if (step === 1) {
+            if (registerForm) registerForm.classList.remove("hide");
+            if (otpForm) otpForm.classList.add("hide");
+            if (formTitle) formTitle.textContent = "Create Your Account";
+            if (formSubtitle) formSubtitle.textContent = "JOIN WASTEWISE FOR A CLEANER COMMUNITY";
+        } else {
+            if (registerForm) registerForm.classList.add("hide");
+            if (otpForm) otpForm.classList.remove("hide");
+            if (formTitle) formTitle.textContent = "Verify your email";
+            if (formSubtitle) formSubtitle.textContent = "ENTER THE 6-DIGIT CODE TO CONTINUE";
+            if (otpCodeInput) {
+                otpCodeInput.value = "";
+                otpCodeInput.focus();
+            }
+        }
+    }
+
+    function showOtpMessage(message, type) {
+        if (!otpMessage) return;
+        otpMessage.textContent = message;
+        otpMessage.classList.remove("success", "error");
+        otpMessage.classList.add(type);
+    }
+
+    function showDevCode(code) {
+        if (!devCodeBox) return;
+        if (!code) {
+            devCodeBox.classList.add("hide");
+            devCodeBox.textContent = "";
+            return;
+        }
+        devCodeBox.classList.remove("hide");
+        devCodeBox.classList.add("success");
+        devCodeBox.textContent = "Your verification code: " + code + " (shown because Gmail is not configured yet)";
+        if (otpCodeInput) otpCodeInput.value = code;
+    }
+
     if (registerForm) {
         registerForm.addEventListener("submit", function (event) {
             event.preventDefault();
 
             clearErrors();
 
-
             const isNameValid = validateFullName();
             const isContactValid = validateEmailOrPhone();
             const isPasswordValid = validatePassword();
             const isConfirmPasswordValid = validateConfirmPassword();
             const areTermsAccepted = validateTerms();
+
+            var verifyEmailInput = document.getElementById("verifyEmail");
+            var contactValue = emailInput.value.trim();
+            var needsExtraEmail = contactValue.indexOf("@") === -1;
+            if (needsExtraEmail) {
+                var veVal = verifyEmailInput ? verifyEmailInput.value.trim() : "";
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(veVal)) {
+                    showError(
+                        document.getElementById("verifyEmailError"),
+                        "Add a Gmail/email so we can send your OTP code.",
+                        verifyEmailInput
+                    );
+                    showFormMessage("OTP requires an email address.", "error");
+                    return;
+                }
+            }
 
             const isFormValid =
                 isNameValid &&
@@ -340,35 +406,168 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            if (typeof WW === "undefined") {
+            if (typeof WW === "undefined" && typeof WWApi === "undefined") {
                 showFormMessage("Registration is unavailable. Reload the page and try again.", "error");
                 return;
             }
 
-            const submitButton = registerForm.querySelector('[type="submit"]');
+            const submitButton = document.getElementById("registerSubmit") || registerForm.querySelector('[type="submit"]');
             submitButton.disabled = true;
-            showFormMessage("Creating your account…", "success");
+            showFormMessage("Sending verification code…", "success");
 
-            WW.register({
+            var registerFn = WW && WW.register
+                ? WW.register.bind(WW)
+                : function (details) { return WWApi.register(details); };
+
+            registerFn({
                 fullName: fullNameInput.value.trim(),
-                contact: emailInput.value.trim(),
-                password: passwordInput.value
+                contact: contactValue,
+                password: passwordInput.value,
+                verifyEmail: verifyEmailInput ? verifyEmailInput.value.trim() : ""
             }).then(function (result) {
                 if (!result.ok) {
-                    if (result.field === "email") {
+                    if (result.field === "contact" || result.field === "email") {
                         showError(emailError, result.error, emailInput);
                     }
-                    showFormMessage(result.error || "Unable to create your account.", "error");
+                    if (result.field === "verifyEmail") {
+                        showError(document.getElementById("verifyEmailError"), result.error, verifyEmailInput);
+                    }
+                    showFormMessage(result.error || "Unable to start registration.", "error");
                     return;
                 }
-                window.location.href = WW.homeForUser(result.user);
+
+                // Account is NOT created until OTP is verified
+                if (!result.needsVerification || !result.email) {
+                    showFormMessage("Verification is required. Please try again.", "error");
+                    return;
+                }
+
+                pendingEmail = result.email;
+                sessionStorage.setItem("ww_pending_email", result.email);
+                if (result.devCode) sessionStorage.setItem("ww_pending_dev_code", result.devCode);
+                else sessionStorage.removeItem("ww_pending_dev_code");
+
+                if (otpHint) {
+                    otpHint.textContent = "We sent a 6-digit code to " + (result.emailMasked || result.email) +
+                        ". Enter it below to create your account.";
+                }
+                showDevCode(result.devCode || "");
+                showFormMessage("", "success");
+                setStep(2);
+                showOtpMessage(result.message || "Enter your verification code to continue.", "success");
             }).catch(function () {
-                showFormMessage("Unable to save your account. Check your browser storage settings and try again.", "error");
+                showFormMessage("Unable to reach the server. Open http://localhost:3000 and try again.", "error");
             }).finally(function () {
                 submitButton.disabled = false;
             });
         });
     }
+
+    if (otpForm) {
+        otpForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (otpError) otpError.textContent = "";
+            var email = pendingEmail || sessionStorage.getItem("ww_pending_email") || "";
+            var code = otpCodeInput ? otpCodeInput.value.trim() : "";
+            if (!email) {
+                showOtpMessage("Session expired. Go back and register again.", "error");
+                return;
+            }
+            if (!/^\d{6}$/.test(code)) {
+                if (otpError) otpError.textContent = "Enter the 6-digit code.";
+                showOtpMessage("", "error");
+                return;
+            }
+
+            var btn = document.getElementById("otpSubmit");
+            if (btn) btn.disabled = true;
+            showOtpMessage("Checking code…", "success");
+
+            WWApi.api("/api/auth/verify-otp", {
+                method: "POST",
+                body: { email: email, code: code }
+            }).then(function (result) {
+                if (!result.ok) {
+                    if (otpError) otpError.textContent = result.error || "Wrong code.";
+                    showOtpMessage(result.error || "Verification failed.", "error");
+                    return;
+                }
+                WWApi.setSession(result.token, result.user, true);
+                sessionStorage.removeItem("ww_pending_email");
+                sessionStorage.removeItem("ww_pending_dev_code");
+                showOtpMessage("Verified. Opening your dashboard…", "success");
+                window.location.href = WWApi.homeForRole(result.user.role);
+            }).catch(function () {
+                showOtpMessage("Unable to reach the server. Try again.", "error");
+            }).finally(function () {
+                if (btn) btn.disabled = false;
+            });
+        });
+    }
+
+    var resendBtn = document.getElementById("resendBtn");
+    if (resendBtn) {
+        resendBtn.addEventListener("click", function () {
+            var email = pendingEmail || sessionStorage.getItem("ww_pending_email") || "";
+            if (!email) {
+                showOtpMessage("Session expired. Go back and register again.", "error");
+                return;
+            }
+            resendBtn.disabled = true;
+            showOtpMessage("Sending a new code…", "success");
+            WWApi.api("/api/auth/resend-otp", {
+                method: "POST",
+                body: { email: email }
+            }).then(function (result) {
+                if (!result.ok) {
+                    showOtpMessage(result.error || "Could not resend.", "error");
+                    return;
+                }
+                showOtpMessage(result.message || "New code sent.", "success");
+                if (result.devCode) {
+                    sessionStorage.setItem("ww_pending_dev_code", result.devCode);
+                    showDevCode(result.devCode);
+                }
+            }).catch(function () {
+                showOtpMessage("Unable to reach the server.", "error");
+            }).finally(function () {
+                resendBtn.disabled = false;
+            });
+        });
+    }
+
+    var backBtn = document.getElementById("backToDetails");
+    if (backBtn) {
+        backBtn.addEventListener("click", function () {
+            setStep(1);
+        });
+    }
+
+    // Resume OTP step if user refreshed mid-verification
+    (function resumePendingOtp() {
+        var email = sessionStorage.getItem("ww_pending_email") || "";
+        var code = sessionStorage.getItem("ww_pending_dev_code") || "";
+        if (!email || !otpForm) return;
+        pendingEmail = email;
+        if (otpHint) {
+            otpHint.textContent = "Enter the 6-digit code sent to " + email + " to finish creating your account.";
+        }
+        showDevCode(code);
+        setStep(2);
+    })();
+
+    (function setupVerifyEmailToggle() {
+        var emailInputEl = document.getElementById("email");
+        var group = document.getElementById("verifyEmailGroup");
+        if (!emailInputEl || !group) return;
+        function sync() {
+            var value = emailInputEl.value.trim();
+            var isEmail = value.indexOf("@") !== -1;
+            group.classList.toggle("hide", isEmail || value === "");
+        }
+        emailInputEl.addEventListener("input", sync);
+        sync();
+    })();
 
     function openDialog(dialogId) {
         const dialog = document.getElementById(dialogId);

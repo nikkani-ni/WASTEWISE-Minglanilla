@@ -5,6 +5,18 @@
 
   function apiBase() {
     if (global.WW_API_BASE) return global.WW_API_BASE;
+    // If you open the site with Live Server / file:// on this computer, still talk to the real brain.
+    // For forwarded or LAN addresses, use the current origin so another device does not
+    // try to reach its own localhost.
+    try {
+      var port = String(location.port || "");
+      var protocol = location.protocol || "";
+      var hostname = String(location.hostname || "").toLowerCase();
+      var isLocalhost = hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
+      if (protocol === "file:" || (isLocalhost && port && port !== "3000")) {
+        return "http://localhost:3000";
+      }
+    } catch (e) { /* ignore */ }
     return "";
   }
 
@@ -47,12 +59,32 @@
       headers["Content-Type"] = "application/json";
       options.body = JSON.stringify(options.body);
     }
-    var res = await fetch(apiBase() + path, Object.assign({}, options, { headers: headers }));
+    var url = apiBase() + path;
+    var res;
+    try {
+      res = await fetch(url, Object.assign({}, options, { headers: headers }));
+    } catch (e) {
+      return {
+        ok: false,
+        error: "Cannot reach the server. Start it with npm start in the server folder, then open http://localhost:3000",
+        status: 0
+      };
+    }
+    var text = "";
+    try {
+      text = await res.text();
+    } catch (e) {
+      return { ok: false, error: "Server sent an empty answer.", status: res.status };
+    }
     var data = null;
     try {
-      data = await res.json();
+      data = text ? JSON.parse(text) : null;
     } catch (e) {
-      data = { ok: false, error: "Server sent a weird answer." };
+      return {
+        ok: false,
+        error: "Server did not return JSON. Open the app at http://localhost:3000 (not Live Server).",
+        status: res.status
+      };
     }
     if (!res.ok && data && !data.error) data.error = "Request failed (" + res.status + ")";
     if (!data) data = { ok: false, error: "Empty answer from server." };

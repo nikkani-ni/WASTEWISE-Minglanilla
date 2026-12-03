@@ -1,77 +1,120 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Schedules & pins | WASTEWISE</title>
+  <meta name="theme-color" content="#649263">
+  <meta name="description" content="View Minglanilla collection schedules, public collection points, accepted waste categories, and preparation guidance.">
+  <title>Collection schedules | WASTEWISE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css-resident/style.css">
-  <style>
-    body { background: var(--bg, #DCE9DC); }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
-    .hero-card { margin-bottom: 20px; }
-  </style>
+  <link rel="stylesheet" href="../css/site-nav.css">
+  <link rel="stylesheet" href="../css/guest-schedules.css">
 </head>
 <body>
-  <div class="wrap">
-    <p class="dashboard-kicker">GUEST ACCESS · NO LOGIN NEEDED</p>
-    <h1>Schedules & collection pins</h1>
-    <p class="page-sub">Anyone can look. No account required — like peeking at the community notice board.</p>
-    <p><a class="btn" href="report.html">Report improper disposal</a>
-       <a class="btn btn-light" href="../html/login.html">Log in</a>
-       <a class="btn btn-light" href="../html/home.html">Home</a></p>
+  <header class="navbar site-nav">
+    <a href="../html/home.html" class="logo" aria-label="WASTEWISE home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/></svg></span><span>WASTEWISE</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="../html/home.html">Home</a>
+      <a href="../html/about.html">About</a>
+      <a href="schedules.html#guidelinesHeading">Guidelines</a>
+      <a href="schedules.html" class="active" aria-current="page">Schedule</a>
+      <a href="report.html">Report</a>
+    </nav>
+    <a href="../html/login.html" class="account-btn" aria-label="Log in to your account"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.2c1.6-3.2 3.8-4.7 6.5-4.7s4.9 1.5 6.5 4.7"/></svg><span>Account</span></a>
+  </header>
 
-    <div class="card hero-card">
-      <h2>Map pins</h2>
-      <div id="guestMap" class="pin-map" style="height:320px"></div>
-      <div id="pinCards" style="margin-top:12px"></div>
+  <main class="schedules-shell">
+    <section class="page-intro">
+      <div>
+        <p class="eyebrow">PUBLIC COMMUNITY BOARD</p>
+        <h1>Know your collection day.</h1>
+        <p>Check pickup times and collection points for Tungkop, Minglanilla. No account needed.</p>
+      </div>
+      <a class="button button-primary" href="report.html">Report improper disposal</a>
+    </section>
+
+    <div class="load-status" id="loadStatus" role="status" aria-live="polite" hidden>
+      <span id="loadStatusText"></span>
+      <button id="retryButton" type="button">Try again</button>
     </div>
 
-    <div class="card">
-      <h2>Waste preparation guidelines</h2>
-      <div id="guideList"></div>
+    <div class="schedule-layout">
+      <section class="surface schedule-surface" aria-labelledby="scheduleHeading">
+        <div class="surface-heading">
+          <div><p class="section-kicker">PICKUP DAYS</p><h2 id="scheduleHeading">Collection schedule</h2></div>
+          <span class="result-count" id="resultCount">Loading…</span>
+        </div>
+        <div class="filter-row">
+          <label>Area
+            <select id="areaFilter" aria-label="Filter by collection area">
+              <option value="">All areas</option>
+            </select>
+          </label>
+          <label>Waste type
+            <select id="categoryFilter" aria-label="Filter by waste type">
+              <option value="">All waste types</option>
+            </select>
+          </label>
+          <label class="search-filter">Search
+            <input id="scheduleSearch" type="search" placeholder="Search purok or schedule" autocomplete="off">
+          </label>
+        </div>
+        <div id="scheduleBoard" class="schedule-list" aria-live="polite">
+          <div class="schedule-loading" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <aside class="surface location-surface" aria-labelledby="locationHeading">
+        <div class="surface-heading">
+          <div><p class="section-kicker">MAP & COLLECTION POINTS</p><h2 id="locationHeading">Collection locations</h2></div>
+        </div>
+        <p class="surface-copy">Use the map to find your nearest published collection point.</p>
+        <div class="map-frame">
+          <div id="guestMap" role="application" aria-label="Map of public collection points"></div>
+          <p id="mapFallback" class="map-fallback" hidden>Map tiles could not load. You can still use the collection point details below.</p>
+        </div>
+        <div id="pinCards" class="pin-list" aria-live="polite">
+          <p class="muted">Loading collection points…</p>
+        </div>
+      </aside>
     </div>
 
-    <div class="card" style="margin-top:16px">
-      <h2>Announcements</h2>
-      <div id="newsList"></div>
+    <div class="support-grid">
+      <section class="surface" aria-labelledby="categoriesHeading">
+        <div class="surface-heading">
+          <div><p class="section-kicker">ACCEPTED WASTE</p><h2 id="categoriesHeading">What we collect</h2></div>
+        </div>
+        <div id="categoryList" class="category-grid"><p class="muted">Loading categories…</p></div>
+      </section>
+      <section class="surface" aria-labelledby="guidelinesHeading">
+        <div class="surface-heading">
+          <div><p class="section-kicker">BE READY</p><h2 id="guidelinesHeading">Prepare for pickup</h2></div>
+        </div>
+        <div id="guideList" class="guideline-list"><p class="muted">Loading guidance…</p></div>
+      </section>
     </div>
-  </div>
 
+    <section class="surface announcements-surface" aria-labelledby="announcementsHeading">
+      <div class="surface-heading">
+        <div><p class="section-kicker">LATEST UPDATES</p><h2 id="announcementsHeading">Community announcements</h2></div>
+        <a class="text-link" href="../html/login.html">Staff access</a>
+      </div>
+      <div id="newsList" class="announcement-list"><p class="muted">Loading announcements…</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">WASTEWISE · Minglanilla, Cebu · Cleaner communities, healthier tomorrow</footer>
+  <script src="../js/menu.js"></script>
   <script src="../js/api-client.js"></script>
   <script src="../js/map-pin.js"></script>
-  <script>
-    function esc(v) {
-      return String(v || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    }
-    async function boot() {
-      var pins = await WWApi.api("/api/public/pins");
-      var guides = await WWApi.api("/api/public/guidelines");
-      var news = await WWApi.api("/api/public/announcements");
-
-      document.getElementById("pinCards").innerHTML = (pins.pins || []).map(function (p) {
-        return "<p><b>" + esc(p.title) + "</b><br>" + esc(p.scheduleNote || p.description) + "</p>";
-      }).join("") || "<p>No public pins yet.</p>";
-
-      document.getElementById("guideList").innerHTML = (guides.guidelines || []).map(function (g) {
-        return "<p><b>" + esc(g.title) + "</b><br>" + esc(g.text) + "</p>";
-      }).join("");
-
-      document.getElementById("newsList").innerHTML = (news.announcements || []).map(function (a) {
-        return '<div class="news" style="display:flex;gap:12px;margin:12px 0"><div class="news-date"><b>' +
-          esc(a.day) + "</b><span>" + esc(a.month) + "</span></div><div><h3>" + esc(a.title) +
-          "</h3><p>" + esc(a.body) + "</p></div></div>";
-      }).join("");
-
-      WWMap.ready(function () {
-        WWMap.createPinMap({
-          el: "guestMap",
-          interactive: false,
-          pins: pins.pins || []
-        });
-      });
-    }
-    boot();
-  </script>
+  <script src="../js/guest-schedules.js"></script>
 </body>
 </html>

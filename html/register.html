@@ -74,9 +74,14 @@
             <a href="register.html" class="tab active">Register</a>
         </div>
 
-        <div class="form-heading">
-            <h2>Create Your Account</h2>
-            <p>JOIN WASTEWISE FOR A CLEANER COMMUNITY</p>
+        <div class="form-heading" id="formHeading">
+            <h2 id="formTitle">Create Your Account</h2>
+            <p id="formSubtitle">JOIN WASTEWISE FOR A CLEANER COMMUNITY</p>
+        </div>
+
+        <div class="reg-steps" aria-hidden="true">
+            <span class="reg-step is-active" data-step-indicator="1">1 · Details</span>
+            <span class="reg-step" data-step-indicator="2">2 · Verify OTP</span>
         </div>
 
         <form id="registerForm" novalidate>
@@ -95,10 +100,23 @@
                 <label for="email">Email or Phone Number</label>
                 <div class="input-box">
                     <input type="text" id="email" name="email"
-                           placeholder="Enter your email or phone number"
+                           placeholder="you@gmail.com or 09xxxxxxxxx"
                            autocomplete="username">
                 </div>
                 <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="form-group hide" id="verifyEmailGroup">
+                <label for="verifyEmail">Gmail for verification code</label>
+                <div class="input-box">
+                    <input type="email" id="verifyEmail" name="verifyEmail"
+                           placeholder="Needed if you register with a phone number"
+                           autocomplete="email">
+                </div>
+                <small class="error" id="verifyEmailError"></small>
+                <small style="display:block;margin-top:6px;opacity:.8">
+                    Phone sign-up still needs Gmail so we can send your 6-digit code.
+                </small>
             </div>
 
             <div class="form-group">
@@ -157,9 +175,35 @@
 
             <p class="message" id="formMessage" role="status"></p>
 
-            <button type="submit" class="submit-button">
-                Create Account
+            <button type="submit" class="submit-button" id="registerSubmit">
+                Send verification code
             </button>
+        </form>
+
+        <form id="otpForm" class="hide" novalidate>
+            <p class="otp-hint" id="otpHint">Enter the 6-digit code we sent to your email.</p>
+            <p id="devCodeBox" class="message hide" role="status"></p>
+
+            <div class="form-group">
+                <label for="otpCode">Verification code</label>
+                <div class="input-box">
+                    <input type="text" id="otpCode" name="otpCode"
+                           inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
+                           placeholder="6-digit code"
+                           autocomplete="one-time-code">
+                </div>
+                <small class="error" id="otpError"></small>
+            </div>
+
+            <p class="message" id="otpMessage" role="status"></p>
+
+            <button type="submit" class="submit-button" id="otpSubmit">
+                Verify &amp; create account
+            </button>
+            <button type="button" class="submit-button otp-resend" id="resendBtn">
+                Resend code
+            </button>
+            <button type="button" class="text-back" id="backToDetails">← Edit registration details</button>
         </form>
 
         <p class="switch-text">

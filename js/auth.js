@@ -16,9 +16,12 @@ const WW = (function () {
         const result = await WWApi.register({
             fullName: details.fullName,
             contact: details.contact,
-            password: details.password
+            password: details.password,
+            verifyEmail: details.verifyEmail || ""
         });
-        if (result.ok) WWApi.setSession(result.token, result.user, true);
+        if (result.ok && result.token && result.user) {
+            WWApi.setSession(result.token, result.user, true);
+        }
         return result;
     }
 

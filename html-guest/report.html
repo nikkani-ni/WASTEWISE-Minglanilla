@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#649263">
   <title>Report disposal | WASTEWISE</title>
+  <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css-resident/style.css">
+  <link rel="stylesheet" href="../css/site-nav.css">
   <style>.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}</style>
 </head>
 <body>
+  <header class="navbar site-nav">
+    <a href="../html/home.html" class="logo" aria-label="WASTEWISE home"><span class="brand-mark" aria-hidden="true">W</span><span>WASTEWISE</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="../html/home.html">Home</a><a href="../html/about.html">About</a>
+      <a href="schedules.html#guidelinesHeading">Guidelines</a><a href="schedules.html">Schedule</a>
+      <a href="report.html" class="active" aria-current="page">Report</a>
+    </nav>
+    <a href="../html/login.html" class="account-btn" aria-label="Log in to your account"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.2c1.6-3.2 3.8-4.7 6.5-4.7s4.9 1.5 6.5 4.7"/></svg><span>Account</span></a>
+  </header>
   <div class="wrap">
     <p class="dashboard-kicker">GUEST REPORT · NO LOGIN NEEDED</p>
     <h1>Report improper disposal</h1>
@@ -39,6 +52,7 @@
       <p id="status" class="muted" role="status"></p>
     </div>
   </div>
+  <script src="../js/menu.js"></script>
   <script src="../js/api-client.js"></script>
   <script src="../js/map-pin.js"></script>
   <script>

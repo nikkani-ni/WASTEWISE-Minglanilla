@@ -1,6 +1,6 @@
 /* Tiny Leaflet map helper — tap the map to drop a pin */
 (function (global) {
-  function ensureLeaflet(callback) {
+  function ensureLeaflet(callback, onError) {
     if (global.L) {
       callback();
       return;
@@ -12,6 +12,9 @@
     var script = document.createElement("script");
     script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
     script.onload = callback;
+    script.onerror = function () {
+      if (typeof onError === "function") onError(new Error("Map library failed to load."));
+    };
     document.head.appendChild(script);
   }
 
@@ -49,7 +52,10 @@
 
     if (Array.isArray(options.pins)) {
       options.pins.forEach(function (p) {
-        L.marker([p.lat, p.lng]).addTo(map).bindPopup("<b>" + (p.title || "Pin") + "</b><br>" + (p.scheduleNote || p.description || ""));
+        if (p.lat == null || p.lng == null || !Number.isFinite(Number(p.lat)) || !Number.isFinite(Number(p.lng))) return;
+        var title = String(p.title || "Pin").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        var note = String(p.scheduleNote || p.description || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        L.marker([Number(p.lat), Number(p.lng)]).addTo(map).bindPopup("<b>" + title + "</b><br>" + note);
       });
     }
 

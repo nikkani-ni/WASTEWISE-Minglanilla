@@ -21,19 +21,27 @@ function toISODate(d) {
 function bagsText(n) { return n + (n === 1 ? " bag" : " bags"); }
 
 function statusOf(r) {
+    if (r.staffStatus === "rejected" || (r.cancelled && r.staffStatus === "rejected")) { return "cancelled"; }
     if (r.cancelled) { return "cancelled"; }
+    if (r.failed) { return "failed"; }
+    if (r.staffStatus === "needs_info") { return "pending"; }
+    if (r.overdue && r.stage < 4) { return "active"; }
     if (r.stage === 0) { return "pending"; }
     if (r.stage === 4) { return "completed"; }
     return "active";
 }
 
 function statusLabel(r) {
+    if (r.statusLabel) { return r.statusLabel; }
+    if (r.failed) { return "Failed"; }
     var s = statusOf(r);
     return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 function badgeHtml(r) {
-    return '<span class="badge ' + statusOf(r) + '">' + statusLabel(r) + "</span>";
+    var cls = statusOf(r);
+    if (r.failed) { cls = "cancelled"; }
+    return '<span class="badge ' + cls + '">' + escapeHtml(statusLabel(r)) + "</span>";
 }
 
 function findRequest(id) {
@@ -137,6 +145,13 @@ function fillPage() {
     for (i = 0; i < items.length; i++) { items[i].textContent = user.address || "Purok 4, Minglanilla, Cebu"; }
     items = document.querySelectorAll("[data-role]");
     for (i = 0; i < items.length; i++) { items[i].textContent = user.role || "Resident"; }
+    items = document.querySelectorAll("[data-role-line]");
+    for (i = 0; i < items.length; i++) {
+        var area = user.barangay || "Minglanilla";
+        items[i].textContent = (user.role || "Resident") + " · " + area;
+    }
+    items = document.querySelectorAll("[data-barangay]");
+    for (i = 0; i < items.length; i++) { items[i].textContent = user.barangay || "Minglanilla"; }
 
     items = document.querySelectorAll("[data-logout]");
     for (i = 0; i < items.length; i++) {

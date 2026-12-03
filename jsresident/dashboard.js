@@ -7,7 +7,7 @@ document.addEventListener("ww-data-ready", function () {
     var next = null;
     for (var i = 0; i < data.requests.length; i++) {
         var r = data.requests[i];
-        if (!r.cancelled && r.stage < 4) {
+        if (!r.cancelled && !r.failed && r.stage < 4) {
             if (next === null || r.date < next.date) { next = r; }
         }
     }
@@ -53,4 +53,16 @@ document.addEventListener("ww-data-ready", function () {
                 "<time>" + escapeHtml(note.when) + "</time></div>";
     }
     $("updatesList").innerHTML = html || '<p class="empty">No updates yet.</p>';
+
+    if (typeof WWMap !== "undefined" && document.getElementById("residentMap")) {
+        WWApi.api("/api/public/pins").then(function (result) {
+            WWMap.ready(function () {
+                WWMap.createPinMap({
+                    el: "residentMap",
+                    interactive: false,
+                    pins: result && result.pins ? result.pins : []
+                });
+            });
+        });
+    }
 });

@@ -3,12 +3,25 @@
 .chip { padding: 9px 18px; border: 1px solid var(--border); border-radius: 99px; background: var(--white); color: var(--muted); font-weight: 700; cursor: pointer; }
 .chip.selected { background: var(--dark); border-color: var(--dark); color: #fff; }
 
-.table-card { padding: 6px 0; overflow-x: auto; }
+.table-card { display: grid; gap: 8px; padding: 10px; }
+.request-summary {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(150px,.75fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+}
+.request-summary-main b, .request-summary-date b { display: block; font-size: 14px; }
+.request-summary-main span, .request-summary-date span { display: block; color: var(--muted); font-size: 12.5px; }
+.request-summary-action { display: flex; align-items: center; gap: 10px; }
 table { width: 100%; border-collapse: collapse; }
 th { padding: 14px 24px 8px; color: var(--muted); font-size: 13px; font-weight: 700; text-align: left; }
 td { padding: 16px 24px; border-top: 1px solid var(--line); vertical-align: middle; }
 td small { display: block; color: var(--muted); font-size: 14px; }
-.req-id { font-family: 'Montserrat', Arial, sans-serif; font-size: 17px; font-weight: 800; white-space: nowrap; }
+.req-id { font-family: var(--font-display, "Bricolage Grotesque", "Segoe UI", sans-serif); font-size: 17px; font-weight: 800; white-space: nowrap; }
 
 @media (max-width: 700px) {
     th, td { padding-left: 14px; padding-right: 14px; }
@@ -16,3 +29,11 @@ td small { display: block; color: var(--muted); font-size: 14px; }
 }
 
 .table-card .btn { white-space: nowrap; }
+.list-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 4px 2px; color: var(--muted); font-size: 12.5px; }
+.list-pagination .btn, .list-pagination .text-link { flex: 0 0 auto; }
+@media (max-width: 650px) {
+    .request-summary { grid-template-columns: 1fr auto; }
+    .request-summary-date { grid-column: 1; }
+    .request-summary-action { grid-column: 1/-1; justify-content: space-between; }
+    .list-pagination { align-items: flex-start; }
+}

@@ -1,14 +1,16 @@
 /* WASTEWISE - shared styles for every landing page: colors, navbar, buttons, footer, hero illustration */
 :root {
-    --green: #214c3d;
-    --dark-green: #193d31;
-    --background: #dce9dc;
-    --text: #294b3e;
-    --muted: #81988b;
-    --border: #aec1b4;
-    --white: #ffffff;
-    --error: #b54747;
-    --css-loaded: 1; /* menu.js checks this to know the CSS file was found */
+    --green: #1E2F27;
+    --dark-green: #15241E;
+    --background: #E7ECE4;
+    --text: #1A2B23;
+    --muted: #5A6B60;
+    --border: #B4C0B6;
+    --white: #FCFDFB;
+    --error: #8B3A32;
+    --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+    --css-loaded: 1;
 }
 
 * {
@@ -25,11 +27,20 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--background);
+    background-color: var(--background);
+    background-image:
+        radial-gradient(ellipse 90% 55% at 8% -8%, rgba(61, 92, 72, 0.14), transparent 52%),
+        radial-gradient(ellipse 70% 45% at 100% 0%, rgba(26, 43, 35, 0.07), transparent 48%),
+        linear-gradient(165deg, #E4EAE1 0%, #EEF1EB 42%, #E7ECE4 100%);
+    background-attachment: fixed;
     color: var(--text);
-    font-family: 'DM Sans', Arial, sans-serif;
+    font-family: var(--font-body);
     line-height: 1.6;
     overflow-x: hidden;
+}
+.hero h1, .page-heading h1, .about-content h2, .contact-copy h1 {
+    font-size: clamp(23px, 2.7vw, 34px);
+    letter-spacing: -.015em;
 }
 
 a {
@@ -44,51 +55,55 @@ a {
     position: sticky;
     top: 0;
     z-index: 100;
-    min-height: 64px;
+    min-height: 60px;
     padding: 0 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: #78966A;
+    background: #1E2F27;
     color: var(--white);
+    border-bottom: 1px solid #15241E;
 }
 
 .logo {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #F0E6CE;
+    color: #E8EDE6;
     text-decoration: none;
-    font-size: 14px;
+    font-family: var(--font-display);
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: .5px;
+    letter-spacing: -0.02em;
 }
 
 .brand-icon {
     width: 21px;
     height: 21px;
-    stroke: #F0E6CE;
+    stroke: #E8EDE6;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 28px;
 }
 
 .nav-links a {
     padding: 7px 0;
-    color: #F0E6CE;
+    color: #C5D0C7;
     text-decoration: none;
-    font-size: 13px;
-    border-bottom: 2px solid transparent;
-    transition: border-color .2s, opacity .2s;
+    font-size: 13.5px;
+    font-weight: 550;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    border-bottom-color: #F0E6CE;
+    color: #F4F6F3;
+    border-bottom-color: #F4F6F3;
 }
 
 .menu-toggle {
@@ -105,8 +120,8 @@ a {
     display: block;
     height: 2px;
     margin: 5px 0;
-    border-radius: 2px;
-    background: #F0E6CE;
+    border-radius: 1px;
+    background: #E8EDE6;
 }
 
 .section-wrap {
@@ -122,10 +137,11 @@ a {
 .page-heading h1,
 .about-content h2,
 .contact-copy h1 {
-    color: #526B43;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 800;
-    line-height: 1.2;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
 }
 
 .button {
@@ -134,14 +150,14 @@ a {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 10px 23px;
-    border: 1px solid #526B43;
-    border-radius: 5px;
+    padding: 10px 20px;
+    border: 1px solid var(--green);
+    border-radius: 6px;
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 13.5px;
+    font-weight: 650;
     text-decoration: none;
-    transition: background .2s, color .2s, transform .2s;
+    transition: background .15s, color .15s;
 }
 
 .button:active {
@@ -149,12 +165,12 @@ a {
 }
 
 .button-primary {
-    background: #526B43;
+    background: var(--green);
     color: white;
 }
 
 .button-primary:hover {
-    background: #405637;
+    background: var(--dark-green);
 }
 
 .button-outline {
@@ -360,3 +376,25 @@ a {
     .bin { width: 48px; height: 80px; }
     .bin-middle { height: 92px; }
 }
+:root {
+    --green: #5F8F5E;
+    --dark-green: #477447;
+    --background: #F8FAF7;
+    --text: #202820;
+    --muted: #68736A;
+    --border: #D5DDD4;
+    --white: #FFFFFF;
+    --error: #B7473F;
+    --font-display: "Source Sans 3", "Segoe UI", sans-serif;
+}
+body {
+    background: #F8FAF7;
+    background-image: none;
+}
+.navbar { background: #649263; color: #fff; border: 0; }
+.logo { color: #fff; }
+.nav-links a { color: rgba(255,255,255,.86); }
+.nav-links a:hover, .nav-links a.active { color: #fff; border-bottom-color: #fff; }
+.button-primary { background: #4F8B55; border-color: #4F8B55; }
+.button-primary:hover { background: #3D7444; border-color: #3D7444; }
+.footer { background: #649263; }

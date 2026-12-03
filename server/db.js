@@ -11,6 +11,19 @@ if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
 const dbPath = path.join(dataDir, "wastewise.db");
 const db = new DatabaseSync(dbPath);
 
+try {
+  db.exec("ALTER TABLE users ADD COLUMN email_verified INTEGER NOT NULL DEFAULT 1");
+} catch (_err) {
+  /* column already exists on fresh installs */
+}
+
+function ensureColumn(table, column, ddl) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name);
+  if (!cols.includes(column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${ddl}`);
+  }
+}
+
 db.exec(`
   PRAGMA foreign_keys = ON;
 
@@ -24,11 +37,26 @@ db.exec(`
     barangay TEXT DEFAULT 'Tungkop',
     address TEXT DEFAULT '',
     bio TEXT DEFAULT '',
+    email_verified INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL
   );
 
   CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email) WHERE email IS NOT NULL AND email != '';
   CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone) WHERE phone IS NOT NULL AND phone != '';
+
+  CREATE TABLE IF NOT EXISTS pending_registrations (
+    id TEXT PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT DEFAULT '',
+    password_hash TEXT NOT NULL,
+    otp_hash TEXT NOT NULL,
+    otp_expires TEXT NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_pending_email ON pending_registrations(email);
 
   CREATE TABLE IF NOT EXISTS pickup_requests (
     id TEXT PRIMARY KEY,
@@ -105,6 +133,19 @@ db.exec(`
     created_at TEXT NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS collection_schedules (
+    id TEXT PRIMARY KEY,
+    area TEXT NOT NULL,
+    day_of_week TEXT NOT NULL,
+    waste_category TEXT NOT NULL,
+    time_window TEXT NOT NULL,
+    notes TEXT DEFAULT '',
+    active INTEGER NOT NULL DEFAULT 1,
+    created_by TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS announcements (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
@@ -125,6 +166,50 @@ db.exec(`
   );
 `);
 
+ensureColumn("pickup_requests", "staff_status", "staff_status TEXT DEFAULT 'pending'");
+ensureColumn("pickup_requests", "staff_remark", "staff_remark TEXT DEFAULT ''");
+ensureColumn("pickup_requests", "failed", "failed INTEGER NOT NULL DEFAULT 0");
+ensureColumn("pickup_requests", "failed_reason", "failed_reason TEXT DEFAULT ''");
+ensureColumn("pickup_requests", "proof_url", "proof_url TEXT");
+ensureColumn("pickup_requests", "collected_at", "collected_at TEXT");
+ensureColumn("disposal_reports", "review_note", "review_note TEXT DEFAULT ''");
+ensureColumn("disposal_reports", "reviewed_by", "reviewed_by TEXT");
+ensureColumn("disposal_reports", "reviewed_at", "reviewed_at TEXT");
+ensureColumn("disposal_reports", "resolution", "resolution TEXT DEFAULT ''");
+
+const WASTE_CATEGORIES = [
+  { id: "Biodegradable", examples: "Food scraps, leaves, vegetable waste" },
+  { id: "Recyclable", examples: "Plastic bottles, cardboard, metal cans" },
+  { id: "Residual", examples: "Non-recyclable or contaminated packaging" },
+  { id: "Bulky waste", examples: "Old furniture, mattresses, large items" },
+  { id: "Yard waste", examples: "Tree branches, grass clippings, garden waste" },
+  { id: "Special waste", examples: "Batteries, e-waste, household hazardous waste" }
+];
+
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+function isRequestOverdue(row) {
+  if (!row || row.cancelled || row.failed || row.stage >= 4) return false;
+  const today = new Date().toISOString().slice(0, 10);
+  return String(row.pickup_date || "") < today;
+}
+
+function statusLabel(row) {
+  if (!row) return "";
+  if (row.staff_status === "rejected") return "Rejected";
+  if (row.cancelled) return "Cancelled";
+  if (row.failed) return "Failed Pickup";
+  if (row.staff_status === "needs_info") return "Needs More Information";
+  if (row.stage >= 4) return "Collected";
+  if (row.stage === 3) return "In Progress";
+  if (row.stage === 2) return "Assigned";
+  if (row.stage === 1) return "Approved";
+  if (row.type === "regular" && row.barangay_status === "pending") return "Pending Barangay Review";
+  if (row.type === "regular" && row.barangay_status === "rejected") return "Rejected by Barangay";
+  if (row.type === "special" && !row.fee_paid) return "Awaiting Payment";
+  return "Pending Verification";
+}
+
 function publicUser(row) {
   if (!row) return null;
   return {
@@ -135,7 +220,8 @@ function publicUser(row) {
     role: row.role,
     barangay: row.barangay || "",
     address: row.address || "",
-    bio: row.bio || ""
+    bio: row.bio || "",
+    emailVerified: Boolean(row.email_verified)
   };
 }
 
@@ -180,6 +266,7 @@ function mapRequest(row) {
   if (row.collector_id) {
     collector = publicUser(db.prepare("SELECT * FROM users WHERE id = ?").get(row.collector_id));
   }
+  const overdue = isRequestOverdue(row);
   return {
     id: row.id,
     code: row.code,
@@ -192,6 +279,12 @@ function mapRequest(row) {
     note: row.note || "",
     stage: row.stage,
     cancelled: Boolean(row.cancelled),
+    failed: Boolean(row.failed),
+    failedReason: row.failed_reason || "",
+    staffStatus: row.staff_status || "pending",
+    staffRemark: row.staff_remark || "",
+    statusLabel: statusLabel(row),
+    overdue,
     lat: row.lat,
     lng: row.lng,
     pinLabel: row.pin_label || "",
@@ -200,9 +293,177 @@ function mapRequest(row) {
     feeAmount: row.fee_amount,
     feePaid: Boolean(row.fee_paid),
     barangayStatus: row.barangay_status,
+    proofUrl: row.proof_url || null,
+    collectedAt: row.collected_at || null,
     createdAt: row.created_at,
     updatedAt: row.updated_at
   };
+}
+
+function mapSchedule(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    area: row.area,
+    dayOfWeek: row.day_of_week,
+    wasteCategory: row.waste_category,
+    timeWindow: row.time_window,
+    notes: row.notes || "",
+    active: Boolean(row.active),
+    createdBy: row.created_by,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at
+  };
+}
+
+function mapDisposalReport(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    reportType: row.report_type,
+    place: row.place,
+    details: row.details,
+    whenSeen: row.when_seen,
+    photoUrl: row.photo_url,
+    lat: row.lat,
+    lng: row.lng,
+    status: row.status,
+    reviewNote: row.review_note || "",
+    reviewedBy: row.reviewed_by || null,
+    reviewedAt: row.reviewed_at || null,
+    resolution: row.resolution || "",
+    createdAt: row.created_at
+  };
+}
+
+function haversineKm(lat1, lng1, lat2, lng2) {
+  if ([lat1, lng1, lat2, lng2].some((n) => n == null || Number.isNaN(Number(n)))) return null;
+  const toRad = (d) => (Number(d) * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function suggestCollector(requestRow) {
+  const collectors = db.prepare("SELECT * FROM users WHERE role = 'Collector' ORDER BY full_name").all();
+  if (!collectors.length) return null;
+
+  const openCounts = db
+    .prepare(
+      `SELECT collector_id AS id, COUNT(*) AS open_jobs
+       FROM pickup_requests
+       WHERE collector_id IS NOT NULL AND cancelled = 0 AND failed = 0 AND stage < 4
+       GROUP BY collector_id`
+    )
+    .all();
+  const countMap = {};
+  for (const r of openCounts) countMap[r.id] = r.open_jobs;
+
+  let best = null;
+  for (const c of collectors) {
+    const openJobs = countMap[c.id] || 0;
+    const sameBarangay =
+      requestRow && c.barangay && requestRow.requester_id
+        ? (() => {
+            const requester = db.prepare("SELECT barangay FROM users WHERE id = ?").get(requestRow.requester_id);
+            return requester && requester.barangay && requester.barangay === c.barangay;
+          })()
+        : c.barangay === "Tungkop";
+    const score = openJobs * 10 + (sameBarangay ? 0 : 5);
+    const candidate = {
+      collector: publicUser(c),
+      openJobs,
+      sameBarangay: Boolean(sameBarangay),
+      score
+    };
+    if (!best || candidate.score < best.score) best = candidate;
+  }
+  return best;
+}
+
+function buildDashboardStats() {
+  const rows = db.prepare("SELECT * FROM pickup_requests").all();
+  const reports = db.prepare("SELECT * FROM disposal_reports").all();
+  const stats = {
+    total: rows.length,
+    pending: 0,
+    approved: 0,
+    assigned: 0,
+    inProgress: 0,
+    collected: 0,
+    cancelled: 0,
+    overdue: 0,
+    failed: 0,
+    special: 0,
+    regular: 0,
+    disposalOpen: 0,
+    disposalReviewing: 0,
+    disposalResolved: 0,
+    byCollector: {},
+    byWasteType: {}
+  };
+
+  for (const r of rows) {
+    if (r.type === "special") stats.special++;
+    else stats.regular++;
+    if (r.cancelled) {
+      stats.cancelled++;
+      continue;
+    }
+    if (r.failed) {
+      stats.failed++;
+      continue;
+    }
+    if (isRequestOverdue(r)) stats.overdue++;
+    if (r.stage >= 4) stats.collected++;
+    else if (r.stage === 3) stats.inProgress++;
+    else if (r.stage === 2) stats.assigned++;
+    else if (r.stage === 1) stats.approved++;
+    else stats.pending++;
+
+    if (r.collector_id) {
+      const name =
+        (db.prepare("SELECT full_name FROM users WHERE id = ?").get(r.collector_id) || {}).full_name ||
+        r.collector_id;
+      if (!stats.byCollector[name]) stats.byCollector[name] = { open: 0, done: 0 };
+      if (r.stage >= 4) stats.byCollector[name].done++;
+      else if (!r.cancelled && !r.failed) stats.byCollector[name].open++;
+    }
+    const wt = r.waste_type || "Other";
+    stats.byWasteType[wt] = (stats.byWasteType[wt] || 0) + 1;
+  }
+
+  for (const rep of reports) {
+    if (rep.status === "resolved" || rep.status === "closed") stats.disposalResolved++;
+    else if (rep.status === "reviewing" || rep.status === "referred") stats.disposalReviewing++;
+    else stats.disposalOpen++;
+  }
+
+  return stats;
+}
+
+function findRecurringDisposal(lat, lng, place) {
+  if (lat == null || lng == null) {
+    const nearby = db
+      .prepare(
+        `SELECT COUNT(*) AS c FROM disposal_reports
+         WHERE lower(place) = lower(?) AND status != 'resolved'`
+      )
+      .get(place || "");
+    return { recurring: (nearby.c || 0) >= 2, count: nearby.c || 0, radiusKm: null };
+  }
+  const rows = db.prepare("SELECT lat, lng, place, status FROM disposal_reports WHERE lat IS NOT NULL AND lng IS NOT NULL").all();
+  let count = 0;
+  for (const r of rows) {
+    if (r.status === "resolved") continue;
+    const d = haversineKm(lat, lng, r.lat, r.lng);
+    if (d != null && d <= 0.15) count++;
+  }
+  return { recurring: count >= 2, count, radiusKm: 0.15 };
 }
 
 function seedIfEmpty() {
@@ -221,8 +482,8 @@ function seedIfEmpty() {
   ];
 
   const insertUser = db.prepare(`
-    INSERT INTO users (id, full_name, email, phone, password_hash, role, barangay, address, bio, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO users (id, full_name, email, phone, password_hash, role, barangay, address, bio, email_verified, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
   `);
 
   for (const u of users) {
@@ -261,9 +522,45 @@ function seedIfEmpty() {
 
   addNotification("user-demo", "Welcome to Waste Wise", "You can schedule pickups and track them here.");
   addNotification("user-demo", "Collector assigned", "Mang Rudy will collect request #WWW-0003.");
+
+  const scheduleInsert = db.prepare(`
+    INSERT INTO collection_schedules
+      (id, area, day_of_week, waste_category, time_window, notes, active, created_by, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, 1, 'user-staff', ?, ?)
+  `);
+  const scheduleSeed = [
+    ["sched-1", "Purok 1–2, Tungkop", "Monday", "Biodegradable", "8:00 AM – 12:00 NN", "Bring sealed wet waste to the collection point."],
+    ["sched-2", "Purok 3–4, Tungkop", "Wednesday", "Recyclable", "8:00 AM – 12:00 NN", "Flatten boxes; rinse bottles and cans."],
+    ["sched-3", "Purok 5–6, Tungkop", "Friday", "Residual", "8:00 AM – 12:00 NN", "Residual only — no bulky items on this day."],
+    ["sched-4", "All Tungkop", "Saturday", "Yard waste", "7:00 AM – 11:00 AM", "Bundle branches; no special/hazardous waste."]
+  ];
+  for (const s of scheduleSeed) {
+    scheduleInsert.run(s[0], s[1], s[2], s[3], s[4], s[5], now, now);
+  }
+}
+
+function seedSchedulesIfEmpty() {
+  const count = db.prepare("SELECT COUNT(*) AS c FROM collection_schedules").get().c;
+  if (count > 0) return;
+  const now = new Date().toISOString();
+  const scheduleInsert = db.prepare(`
+    INSERT INTO collection_schedules
+      (id, area, day_of_week, waste_category, time_window, notes, active, created_by, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, 1, 'user-staff', ?, ?)
+  `);
+  const scheduleSeed = [
+    ["sched-1", "Purok 1–2, Tungkop", "Monday", "Biodegradable", "8:00 AM – 12:00 NN", "Bring sealed wet waste to the collection point."],
+    ["sched-2", "Purok 3–4, Tungkop", "Wednesday", "Recyclable", "8:00 AM – 12:00 NN", "Flatten boxes; rinse bottles and cans."],
+    ["sched-3", "Purok 5–6, Tungkop", "Friday", "Residual", "8:00 AM – 12:00 NN", "Residual only — no bulky items on this day."],
+    ["sched-4", "All Tungkop", "Saturday", "Yard waste", "7:00 AM – 11:00 AM", "Bundle branches; no special/hazardous waste."]
+  ];
+  for (const s of scheduleSeed) {
+    scheduleInsert.run(s[0], s[1], s[2], s[3], s[4], s[5], now, now);
+  }
 }
 
 seedIfEmpty();
+seedSchedulesIfEmpty();
 
 module.exports = {
   db,
@@ -273,5 +570,15 @@ module.exports = {
   findUserByContact,
   nextRequestCode,
   addNotification,
-  mapRequest
+  mapRequest,
+  mapSchedule,
+  mapDisposalReport,
+  WASTE_CATEGORIES,
+  DAY_NAMES,
+  isRequestOverdue,
+  statusLabel,
+  suggestCollector,
+  buildDashboardStats,
+  findRecurringDisposal,
+  haversineKm
 };

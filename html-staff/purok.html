@@ -3,60 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Purok head | Waste Wise</title>
+  <meta name="theme-color" content="#1B2B23">
+  <title>Purok head | WASTEWISE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css-resident/style.css">
+  <link rel="stylesheet" href="../css-staff/portal.css">
 </head>
-<body>
-<div class="app">
-  <aside class="sidebar">
-    <a class="brand" href="purok.html"><span class="brand-mark">W</span><span class="brand-name">Waste Wise<small>Purok desk</small></span></a>
-    <nav>
-      <a class="nav-link active" href="purok.html">Regular pickups</a>
-    </nav>
-    <div class="nav-space"></div>
-    <button class="nav-link" type="button" data-logout>Log out</button>
-  </aside>
-  <div class="main">
-    <header class="topbar">
-      <a class="top-logo" href="purok.html"><span class="brand-mark">W</span>Purok Head</a>
-      <div class="top-right"><span class="profile-chip"><span class="avatar">P</span><span class="chip-text"><b data-name></b><small data-role></small></span></span></div>
-    </header>
-    <main class="content">
-      <h1>Prepare a regular pickup</h1>
-      <p class="page-sub">Pin the exact spot, then send it to the barangay.</p>
-      <form class="card" id="regularForm" style="display:grid;gap:12px;margin-bottom:24px">
-        <label>Waste type
-          <select id="wasteType" required>
-            <option>Household waste</option>
-            <option>Recyclables</option>
-            <option>Garden waste</option>
-          </select>
-        </label>
-        <label>Bags <input id="bags" type="number" min="1" max="200" value="20" required></label>
-        <label>Date <input id="date" type="date" required></label>
-        <label>Time
-          <select id="time">
-            <option>8:00 AM – 10:00 AM</option>
-            <option>10:00 AM – 12:00 NN</option>
-            <option>1:00 PM – 3:00 PM</option>
-          </select>
-        </label>
-        <label>Pin label <input id="pinLabel" type="text" placeholder="Near basketball court"></label>
-        <label>Note <textarea id="note" rows="2"></textarea></label>
-        <div>
-          <span class="label">Tap map to pin</span>
-          <div id="pinMap" class="pin-map"></div>
-        </div>
-        <button class="btn" type="submit">Send to barangay</button>
-      </form>
-      <h2 class="section-title">Requests</h2>
-      <div id="requestList"></div>
-      <h2 class="section-title">Disposal reports</h2>
-      <div id="reportList"></div>
-    </main>
+<body class="desk-app">
+
+<header class="navbar">
+  <a href="purok.html" class="logo" aria-label="WASTEWISE Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/><path d="M18.2 9.5v1.4M16.3 13.4l1.2-.7M20.1 13.4l-1.2-.7" stroke="#F4F7F2" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+    <span>WASTEWISE</span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="purok.html" class="active" aria-current="page">Pickups</a>
+    <a href="../html-guest/schedules.html">Schedules</a>
+    <button class="nav-extra nav-text" type="button" data-logout>Log out</button>
+  </nav>
+
+  <div class="account-cluster">
+    <div class="account-menu">
+      <button class="account-btn" id="accountBtn" type="button" aria-expanded="false" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="12" cy="8" r="3.2"/>
+          <path d="M5.5 19.2c1.6-3.2 3.8-4.7 6.5-4.7s4.9 1.5 6.5 4.7"/>
+        </svg>
+        <span>Account</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+      </button>
+      <div class="account-dropdown" id="accountDropdown">
+        <button type="button" data-logout>Log out</button>
+      </div>
+    </div>
   </div>
-</div>
-<div class="toast" id="toast" role="status"></div>
+</header>
+
+<main class="content" id="dashboard">
+<section class="portal-hero">
+        <h1>Pickup coordination</h1>
+        <p>Prepare a regular pickup request, pin the location, and follow its review.</p>
+      </section>
+
+      <div class="quick-actions" aria-label="Pickup coordination shortcuts">
+        <a class="quick-action" href="#regularForm"><span class="quick-action-icon">01</span><span><b>Regular pickup request</b><small>Prepare collection details</small></span></a>
+        <a class="quick-action" href="#pinMap"><span class="quick-action-icon">02</span><span><b>Pin collection point</b><small>Mark the exact location</small></span></a>
+        <a class="quick-action" href="#reportPanel"><span class="quick-action-icon">03</span><span><b>Improper disposal reports</b><small>Review resident submissions</small></span></a>
+      </div>
+      <section class="workflow-strip" aria-label="Regular pickup review steps">
+        <h2>Regular pickup workflow</h2>
+        <ol><li><b>Prepare request</b><span>Enter collection details</span></li><li><b>Pin exact location</b><span>Mark the collection point</span></li><li><b>Submit to Barangay Official</b><span>Request review and confirmation</span></li></ol>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Create pickup request</h2>
+        </div>
+        <form class="regular-request-form" id="regularForm">
+          <div class="regular-form-layout">
+            <div class="regular-fields">
+              <label>Barangay<input id="requestBarangay" value="Tungkop, Minglanilla" readonly></label>
+              <label>Purok / subdivision<input id="pinLabel" type="text" placeholder="Purok and nearby landmark" required></label>
+              <label>Pickup date<input id="date" type="date" required></label>
+              <label>Pickup time
+                <select id="time"><option>8:00 AM – 10:00 AM</option><option>10:00 AM – 12:00 NN</option><option>1:00 PM – 3:00 PM</option></select>
+              </label>
+              <label>Waste type
+                <select id="wasteType" required><option>Biodegradable</option><option>Recyclable</option><option>Residual</option><option>Bulky waste</option><option>Yard waste</option><option>Special waste</option></select>
+              </label>
+              <label>Estimated bags<input id="bags" type="number" min="1" max="200" value="20" required></label>
+              <label class="span-2">Note for barangay<textarea id="note" rows="2" placeholder="Access instructions or collection details (optional)"></textarea></label>
+            </div>
+            <div class="regular-map">
+              <span class="map-hint">Pin the exact collection location</span>
+              <div id="pinMap" class="pin-map"></div>
+              <p class="small-muted">Move the marker to the collection point. The pin is sent with your request.</p>
+            </div>
+          </div>
+          <button class="btn submit-request" type="submit">Submit for barangay review</button>
+        </form>
+      </section>
+
+      <div class="stat-grid">
+        <div class="stat-card"><strong id="statTotal">0</strong><span>Total requests</span></div>
+        <div class="stat-card"><strong id="statOpen">0</strong><span>Open</span></div>
+        <div class="stat-card"><strong id="statDone">0</strong><span>Completed</span></div>
+      </div>
+
+      <section class="panel" id="requestPanel">
+        <div class="panel-head">
+          <h2>Your requests</h2>
+          <span class="panel-count" id="requestCount"></span>
+        </div>
+        <div id="requestList"></div>
+      </section>
+
+      <section class="panel" id="reportPanel">
+        <div class="panel-head">
+          <h2>Disposal reports</h2>
+          <span class="panel-count" id="reportCount"></span>
+        </div>
+        <div id="reportList"></div>
+      </section>
+</main>
+
+<footer class="footer">WASTEWISE © 2026 · Minglanilla, Cebu · Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../jsresident/shell.js"></script>
 <script src="../js/api-client.js"></script>
 <script src="../js/map-pin.js"></script>
 <script src="../jsstaff/portal.js"></script>

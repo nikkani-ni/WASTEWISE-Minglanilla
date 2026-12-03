@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#214c3d">
+    <title>WASTEWISE | Verify Email</title>
+    <link rel="stylesheet" href="../css/register.css">
+    <script src="../js/api-client.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="home.html" class="logo">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="#F0E6CE" stroke-width="1.7" aria-hidden="true">
+                <path d="M20 4C11 4 5 7 5 14a5 5 0 0 0 5 5c7 0 10-7 10-15Z"/>
+                <path d="M3 21c3-6 7-9 12-12"/>
+            </svg>
+            <span>WASTEWISE</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="home.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="welcome-section">
+            <h1>WASTEWISE</h1>
+            <p class="tagline">Check your Gmail for the code</p>
+            <p class="welcome-text">We sent a 6-digit verification code to your email. Enter it below to activate your account.</p>
+        </section>
+
+        <section class="form-card">
+            <div class="form-heading">
+                <h2>Email verification</h2>
+                <p id="sentToLabel">ENTER THE CODE FROM YOUR GMAIL</p>
+            </div>
+
+            <form id="verifyForm" novalidate>
+                <div class="form-group">
+                    <label for="otpCode">6-digit code</label>
+                    <div class="input-box">
+                        <input type="text" id="otpCode" inputmode="numeric" maxlength="6"
+                               placeholder="••••••" autocomplete="one-time-code" required>
+                    </div>
+                    <small class="error" id="otpError"></small>
+                </div>
+
+                <p class="message" id="formMessage" role="status"></p>
+                <p id="devCodeBox" class="message" style="display:none"></p>
+
+                <button type="submit" class="submit-button" id="verifyBtn">Verify & continue</button>
+                <button type="button" class="submit-button" id="resendBtn"
+                        style="margin-top:10px;background:transparent;border:2px solid #526B43;color:#526B43">
+                    Resend code
+                </button>
+            </form>
+
+            <p class="switch-text">
+                Wrong email?
+                <a href="register.html">Register again</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>WASTEWISE © 2026 | Cleaner Communities, Healthier Tomorrow</footer>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var email = params.get("email") || sessionStorage.getItem("ww_pending_email") || "";
+        var devCode = sessionStorage.getItem("ww_pending_dev_code") || "";
+        var sentTo = document.getElementById("sentToLabel");
+        var msg = document.getElementById("formMessage");
+        var err = document.getElementById("otpError");
+        var devBox = document.getElementById("devCodeBox");
+
+        if (!email) {
+          msg.textContent = "No pending email found. Please register first.";
+          msg.className = "message error";
+        } else {
+          sessionStorage.setItem("ww_pending_email", email);
+          sentTo.textContent = "CODE SENT TO " + email.toUpperCase();
+        }
+
+        if (devCode) {
+          devBox.style.display = "block";
+          devBox.className = "message success";
+          devBox.textContent = "Dev/test code (Gmail not configured yet): " + devCode;
+          document.getElementById("otpCode").value = devCode;
+        }
+
+        document.getElementById("verifyForm").addEventListener("submit", async function (e) {
+          e.preventDefault();
+          err.textContent = "";
+          msg.textContent = "Checking code…";
+          msg.className = "message success";
+          var code = document.getElementById("otpCode").value.trim();
+          if (!/^\d{6}$/.test(code)) {
+            err.textContent = "Enter the 6-digit code.";
+            msg.textContent = "";
+            return;
+          }
+          var result = await WWApi.api("/api/auth/verify-otp", {
+            method: "POST",
+            body: { email: email, code: code }
+          });
+          if (!result.ok) {
+            err.textContent = result.error || "Wrong code.";
+            msg.className = "message error";
+            msg.textContent = result.error || "Verification failed.";
+            return;
+          }
+          WWApi.setSession(result.token, result.user, true);
+          sessionStorage.removeItem("ww_pending_email");
+          sessionStorage.removeItem("ww_pending_dev_code");
+          location.href = WWApi.homeForRole(result.user.role);
+        });
+
+        document.getElementById("resendBtn").addEventListener("click", async function () {
+          msg.textContent = "Sending a new code…";
+          msg.className = "message success";
+          var result = await WWApi.api("/api/auth/resend-otp", {
+            method: "POST",
+            body: { email: email }
+          });
+          if (!result.ok) {
+            msg.className = "message error";
+            msg.textContent = result.error || "Could not resend.";
+            return;
+          }
+          msg.textContent = result.message || "New code sent.";
+          if (result.devCode) {
+            sessionStorage.setItem("ww_pending_dev_code", result.devCode);
+            devBox.style.display = "block";
+            devBox.className = "message success";
+            devBox.textContent = "Dev/test code: " + result.devCode;
+            document.getElementById("otpCode").value = result.devCode;
+          }
+        });
+      })();
+    </script>
+</body>
+</html>

@@ -6,7 +6,7 @@ var messages = [
     "Verified. A collector will be assigned soon.",
     "Collector assigned.",
     "Your collector is on the way. Bring your waste to the collection point.",
-    "Collected. Thank you for keeping Purok 4 clean."
+    "Collected. Thank you for keeping your barangay clean."
 ];
 
 function showRequest() {

@@ -1,15 +1,17 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
-    --green: #214c3d;
-    --dark-green: #193d31;
-    --background: #dce9dc;
-    --text: #294b3e;
-    --muted: #81988b;
-    --border: #aec1b4;
-    --white: #ffffff;
-    --error: #b54747;
+    --green: #1E2F27;
+    --dark-green: #15241E;
+    --background: #E7ECE4;
+    --text: #1A2B23;
+    --muted: #5A6B60;
+    --border: #B4C0B6;
+    --white: #FCFDFB;
+    --error: #8B3A32;
+    --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", sans-serif;
 }
 
 * {
@@ -26,9 +28,13 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--background);
+    background-color: var(--background);
+    background-image:
+        radial-gradient(ellipse 90% 55% at 8% -8%, rgba(61, 92, 72, 0.14), transparent 52%),
+        linear-gradient(165deg, #E4EAE1 0%, #EEF1EB 45%, #E7ECE4 100%);
+    background-attachment: fixed;
     color: var(--text);
-    font-family: 'DM Sans', Arial, sans-serif;
+    font-family: var(--font-body);
 }
 
 
@@ -45,8 +51,9 @@ body {
     justify-content: space-between;
     gap: 20px;
 
-    background: #78966A;
+    background: #1E2F27;
     color: #ffffff;
+    border-bottom: 1px solid #15241E;
 }
 
 .logo {
@@ -54,17 +61,18 @@ body {
     align-items: center;
     gap: 8px;
 
-    color: #F0E6CE;
+    color: #E8EDE6;
     text-decoration: none;
-    font-size: 14px;
+    font-family: var(--font-display);
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: .5px;
+    letter-spacing: -0.02em;
 }
 
 .brand-icon {
     width: 21px;
     height: 21px;
-    stroke: #F0E6CE;
+    stroke: #E8EDE6;
     flex-shrink: 0;
 }
 
@@ -76,16 +84,18 @@ body {
 
 .nav-links a {
     padding: 7px 0;
-    color: #F0E6CE;
+    color: #C5D0C7;
     text-decoration: none;
-    font-size: 13px;
-    border-bottom: 2px solid transparent;
-    transition: border-color .2s, opacity .2s;
+    font-size: 13.5px;
+    font-weight: 550;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    border-bottom-color: #F0E6CE;
+    color: #F4F6F3;
+    border-bottom-color: #F4F6F3;
 }
 
 .menu-toggle {
@@ -176,19 +186,19 @@ body {
 }
 
 .welcome-section h1 {
-    color: #526B43;
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(29px, 3.5vw, 42px);
-    font-weight: 800;
-    letter-spacing: 1px;
-    line-height: 1.2;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
 }
 
 .tagline {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.6;
-    color: #7FA66A;
+    color: var(--muted);
 }
 
 .divider {
@@ -213,7 +223,7 @@ body {
 
 .welcome-text {
     max-width: 320px;
-    color: #526B43;
+    color: #1A2B23;
     font-size: 13px;
     line-height: 1.8;
 }
@@ -221,11 +231,11 @@ body {
 .login-card {
     width: 100%;
     min-width: 0;
-    padding: 30px;
-    border: 1px solid #7FA66A;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 12px 32px rgba(33, 76, 61, 0.05);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: none;
 }
 
 
@@ -243,7 +253,7 @@ body {
     border: 0;
     border-bottom: 2px solid transparent;
     background: transparent;
-    color: #567464;
+    color: #5A6B60;
     font-family: inherit;
     font-size: 13px;
     text-align: center;
@@ -252,8 +262,8 @@ body {
 }
 
 .tab.active {
-    border-bottom: 1px solid #78966A;
-    color: #526B43;
+    border-bottom: 1px solid #1E2F27;
+    color: #1A2B23;
     font-weight: 500;
 
 }
@@ -268,20 +278,20 @@ body {
 
 .form-heading h2 {
     margin-bottom: 6px;
-    color: #526B43;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    line-height: 1.1;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
 .form-heading p {
-    margin-bottom: 25px;
-    color: #526B43;
-    font-size: 9px;
-    letter-spacing: 0.5px;
-    line-height: 1.6;
+    margin-bottom: 22px;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 1.5;
 }
 
 
@@ -292,7 +302,7 @@ body {
 .form-group label {
     display: block;
     margin-bottom: 7px;
-    color: #526B43;
+    color: #1A2B23;
     font-size: 12px;
     font-weight: 600;
 }
@@ -308,7 +318,7 @@ body {
 }
 
 .input-box:focus-within {
-    border-color: #526B43;
+    border-color: #1A2B23;
     box-shadow: 0 0 0 3px rgba(33, 76, 61, 0.08);
 }
 
@@ -317,7 +327,7 @@ body {
     width: 17px;
     height: 17px;
     margin-left: 11px;
-    color: #526B43;
+    color: #1A2B23;
 }
 
 .input-box input {
@@ -327,7 +337,7 @@ body {
     border: 0;
     outline: 0;
     background: transparent;
-    color: #526B43;
+    color: #1A2B23;
     font-family: inherit;
     font-size: 12px;
 }
@@ -349,12 +359,12 @@ body {
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: #526B43;
+    color: #1A2B23;
     cursor: pointer;
 }
 
 .show-password:hover {
-    color: #526B43;
+    color: #1A2B23;
 }
 
 .show-password svg {
@@ -386,12 +396,12 @@ body {
     width: 13px;
     height: 13px;
     margin: 0;
-    accent-color: #526B43;
+    accent-color: #1A2B23;
 }
 
 .form-options a,
 .register-text button {
-    color: #526B43;
+    color: #1A2B23;
     text-decoration: none;
 }
 
@@ -407,7 +417,7 @@ body {
     padding: 10px 15px;
     border: 0;
     border-radius: 4px;
-    background: #526B43;
+    background: #1E2F27;
     color: white;
     font-family: inherit;
     font-size: 14px;
@@ -458,7 +468,7 @@ body {
 
 .message {
     margin: -4px 0 12px;
-    color: #526B43;
+    color: #1A2B23;
     font-size: 12px;
     line-height: 1.5;
 }
@@ -475,7 +485,7 @@ body {
 footer {
     margin-top: auto;
     padding: 17px 20px;
-    background: #78966A;
+    background: #1E2F27;
     color: white;
     font-size: 11px;
     text-align: center;
@@ -526,7 +536,7 @@ footer {
     }
 
     .nav-links a:hover,
-    .nav-links a.active { background: #E2EFD9; color: #526B43; }
+    .nav-links a.active { background: #E4EBE3; color: #1A2B23; }
 
     .container {
         grid-template-columns: minmax(0, 1fr);
@@ -587,3 +597,29 @@ footer {
         font-size: 11px;
     }
 }
+:root {
+    --green: #4F8B55;
+    --dark-green: #3D7444;
+    --background: #F8FAF7;
+    --text: #202820;
+    --muted: #68736A;
+    --border: #D5DDD4;
+    --white: #FFFFFF;
+    --error: #B7473F;
+}
+body { background: #F8FAF7; background-image: none; }
+.container { padding-top: 38px; padding-bottom: 38px; }
+.welcome-section h1 { font-size: clamp(25px, 3vw, 34px); font-weight: 700; letter-spacing: 0; }
+.form-card {
+    border-color: #E0E6DE;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(36,60,39,.08);
+}
+.input-box { border-color: #D1D9D0; border-radius: 7px; background: #fff; }
+.input-box input { font-size: 14px; }
+.form-group label { font-size: 13px; }
+.form-heading h2 { font-size: 19px; font-weight: 700; letter-spacing: 0; }
+.login-button { background: #4F8B55; border-radius: 7px; }
+.login-button:hover { background: #3D7444; }
+footer { background: #649263; }

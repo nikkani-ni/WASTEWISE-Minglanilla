@@ -3,62 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Waste Wise</title>
+    <meta name="theme-color" content="#1B2B23">
+    <title>Dashboard | WASTEWISE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css-resident/style.css">
     <link rel="stylesheet" href="../css-resident/dashboard.css">
 </head>
 <body>
 
-<div class="app">
+<header class="navbar">
+    <a href="dashboard.html" class="logo" aria-label="WASTEWISE Home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/><path d="M18.2 9.5v1.4M16.3 13.4l1.2-.7M20.1 13.4l-1.2-.7" stroke="#F4F7F2" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+        <span>WASTEWISE</span>
+    </a>
 
-    <!-- SIDEBAR (computer screens) -->
-    <aside class="sidebar">
-        <a class="brand" href="dashboard.html">
-            <span class="brand-mark">W</span>
-            <span class="brand-name">Waste Wise<small>Smart waste management</small></span>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="dashboard.html" class="active" aria-current="page">Home</a>
+    <a href="schedule-pickup.html">Schedule</a>
+    <a href="my-requests.html">Requests</a>
+    <a href="report-disposal.html">Report</a>
+    <a href="waste-guideline.html">Guidelines</a>
+    <a class="nav-extra" href="collection-point.html">Collection point</a>
+    <a class="nav-extra" href="announcements.html">Announcements</a>
+    <a class="nav-extra" href="notifications.html">Notifications</a>
+    <a class="nav-extra" href="my-profile.html">My profile</a>
+    <a class="nav-extra" href="settings.html">Settings</a>
+        <button class="nav-extra nav-text" type="button" data-logout>Log out</button>
+    </nav>
+
+    <div class="account-cluster">
+        <a class="bell" href="notifications.html" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="count hide">0</span>
         </a>
-        <nav aria-label="Main menu">
-            <div class="nav-title">Pickups</div>
-            <a class="nav-link active" href="dashboard.html">Dashboard</a>
-            <a class="nav-link" href="schedule-pickup.html">Schedule pickup</a>
-            <a class="nav-link" href="my-requests.html">My requests</a>
-            <a class="nav-link" href="collection-point.html">Collection point</a>
-            <div class="nav-title">Community</div>
-            <a class="nav-link" href="report-disposal.html">Report disposal</a>
-            <a class="nav-link" href="announcements.html">Announcements</a>
-            <a class="nav-link" href="waste-guideline.html">Waste guidelines</a>
-            <div class="nav-title">Account</div>
-            <a class="nav-link" href="notifications.html">Notifications<span class="count hide">0</span></a>
-            <a class="nav-link" href="my-profile.html">My profile</a>
-            <a class="nav-link" href="settings.html">Settings</a>
-        </nav>
-        <div class="nav-space"></div>
-        <button class="nav-link" type="button" data-logout>Log out</button>
-    </aside>
-
-    <div class="main">
-
-        <!-- TOP BAR -->
-        <header class="topbar">
-            <a class="top-logo" href="dashboard.html"><span class="brand-mark">W</span>Waste Wise</a>
-            <div class="top-right">
-                <a class="bell" href="notifications.html" aria-label="Notifications">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-                    <span class="count hide">0</span>
-                </a>
-                <a class="profile-chip" href="my-profile.html" aria-label="My profile">
-                    <span class="avatar" data-initials></span>
-                    <span class="chip-text"><b data-name></b><small>Resident · Purok 4</small></span>
-                </a>
+        <div class="account-menu">
+            <button class="account-btn" id="accountBtn" type="button" aria-expanded="false" aria-haspopup="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="12" cy="8" r="3.2"/>
+                    <path d="M5.5 19.2c1.6-3.2 3.8-4.7 6.5-4.7s4.9 1.5 6.5 4.7"/>
+                </svg>
+                <span>Account</span>
+                <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+            </button>
+            <div class="account-dropdown" id="accountDropdown">
+                <a href="my-profile.html">My profile</a>
+                <a href="settings.html">Settings</a>
+                <a href="collection-point.html">Collection point</a>
+                <a href="announcements.html">Announcements</a>
+                <button type="button" data-logout>Log out</button>
             </div>
-        </header>
+        </div>
+    </div>
+</header>
 
-        <!-- PAGE CONTENT -->
-        <main class="content">
-            <p class="dashboard-kicker">WASTE WISE <span>•</span> RESIDENT DASHBOARD</p>
+<main class="content">
+<p class="dashboard-kicker">WASTEWISE <span>•</span> RESIDENT DASHBOARD</p>
             <p class="greet-small" id="greeting"></p>
             <h1 class="greet-name" id="firstName"></h1>
 
@@ -80,21 +85,21 @@
 
             <h2 class="section-title">What would you like to do?</h2>
             <div class="tiles">
-                <a class="tile tile-1" href="schedule-pickup.html">
+                <a class="tile tile-1" href="../html-guest/schedules.html">
                     <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></span>
-                    <b>Schedule a pickup</b><span>Request a collection</span>
+                    <b>View schedules</b><span>Check your regular collection day</span>
                 </a>
                 <a class="tile tile-2" href="collection-point.html">
                     <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-                    <b>Collection point</b><span>Where to bring your waste</span>
+                    <b>Collection point</b><span>See approved community locations</span>
                 </a>
                 <a class="tile tile-3" href="report-disposal.html">
                     <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg></span>
-                    <b>Report disposal</b><span>Tell us about dumped waste</span>
+                    <b>Report improper disposal</b><span>Tell us about dumped waste</span>
                 </a>
-                <a class="tile tile-4" href="waste-guideline.html">
+                <a class="tile tile-4" href="my-requests.html">
                     <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-8 0-13 3-13 9a5 5 0 0 0 5 5c6 0 8-6 8-14Z"/><path d="M3 21c3-5 7-8 12-11"/></svg></span>
-                    <b>Waste guidelines</b><span>How to prepare your waste</span>
+                    <b>My requests</b><span>Track pickup status and details</span>
                 </a>
             </div>
 
@@ -104,11 +109,10 @@
                     <div id="updatesList"></div>
                 </div>
                 <div class="stack">
-                    <div class="card">
-                        <p class="small-muted">Oct 10, 2026</p>
-                        <h3>Collection schedule for October</h3>
-                        <p class="muted">The barangay released the new schedule. Check your Purok day.</p>
-                        <a class="text-link" href="announcements.html">All announcements</a>
+                    <div class="card dashboard-map-card">
+                        <div class="card-head"><h2>Collection locations</h2><a class="text-link" href="collection-point.html">View map</a></div>
+                        <div id="residentMap" class="pin-map" role="application" aria-label="Map of public collection points"></div>
+                        <p class="small-muted">Public collection points in Minglanilla</p>
                     </div>
                     <div class="card tint">
                         <h3>Prepare your waste</h3>
@@ -117,24 +121,15 @@
                     </div>
                 </div>
             </div>
-        </main>
-    </div>
-</div>
+</main>
 
-<!-- TAB BAR (phones) -->
-<nav class="tabbar" aria-label="Main">
-        <a class="active" href="dashboard.html">Home</a>
-        <a class="" href="my-requests.html">Requests</a>
-        <a class="add" href="schedule-pickup.html" aria-label="Schedule pickup">+</a>
-        <a class="" href="notifications.html">Alerts<span class="count hide">0</span></a>
-        <a class="" href="menu.html">Menu</a>
-</nav>
-
+<footer class="footer">WASTEWISE © 2026 · Minglanilla, Cebu · Cleaner Communities, Healthier Tomorrow</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
     <script src="../js/api-client.js"></script>
+    <script src="../js/map-pin.js"></script>
     <script src="../jsresident/data.js"></script>
     <script src="../jsresident/common.js"></script>
+    <script src="../jsresident/shell.js"></script>
     <script src="../jsresident/dashboard.js"></script>
 </body>
 </html>

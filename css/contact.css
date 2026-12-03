@@ -14,7 +14,7 @@
 .contact-intro h1 {
     margin-bottom: 16px;
     color: #526B43;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display, "Bricolage Grotesque", "Segoe UI", sans-serif);
     font-size: clamp(32px, 3.5vw, 43px);
     font-weight: 800;
     line-height: 1.2;
@@ -77,7 +77,7 @@
 .contact-form-card > h2 {
     margin-bottom: 6px;
     color: #526B43;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display, "Bricolage Grotesque", "Segoe UI", sans-serif);
     font-size: 22px;
 }
 
@@ -118,7 +118,7 @@
     outline: none;
     background: rgba(255, 255, 255, .12);
     color: var(--text);
-    font-family: 'DM Sans', Arial, sans-serif;
+    font-family: var(--font-body, "Source Sans 3", "Segoe UI", sans-serif);
     font-size: 12px;
     transition: border-color .2s, box-shadow .2s;
 }

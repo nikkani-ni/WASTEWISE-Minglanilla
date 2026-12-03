@@ -1,0 +1,156 @@
+.site-nav {
+  position: sticky;
+  top: 0;
+  inset: auto;
+  z-index: 100;
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  padding: 0 clamp(18px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(145px,1fr) auto minmax(120px,1fr);
+  align-items: center;
+  gap: 22px;
+  flex-direction: row;
+  overflow: visible;
+  background: #649263;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(27,55,32,.12);
+}
+.site-nav .logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.site-nav .brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+}
+.site-nav .brand-mark svg { display: block; width: 22px; height: 22px; }
+.site-nav .nav-links {
+  grid-column: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  gap: clamp(18px,2.2vw,32px);
+}
+.site-nav .nav-links a {
+  position: relative;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255,255,255,.88);
+  font: 600 13px/1.2 "Source Sans 3", "Segoe UI", sans-serif;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+.site-nav .nav-links a::after {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 2px;
+  background: #fff;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .15s ease;
+}
+.site-nav .nav-links a:hover,
+.site-nav .nav-links a.active { color: #fff; background: transparent; }
+.site-nav .nav-links a:hover::after,
+.site-nav .nav-links a.active::after { transform: scaleX(1); }
+.site-nav .account-btn {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 8px;
+  background: rgba(255,255,255,.11);
+  color: #fff;
+  font: 600 12px "Source Sans 3", "Segoe UI", sans-serif;
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.site-nav .account-btn:hover { border-color: #fff; background: rgba(255,255,255,.2); }
+.site-nav .account-btn svg { width: 16px; height: 16px; }
+.site-nav .account-btn .chev { width: 11px; height: 11px; opacity: .8; }
+.site-nav .menu-toggle { display: none; }
+@media (max-width: 760px) {
+  .site-nav {
+    position: sticky;
+    grid-template-columns: minmax(0,1fr) 40px auto;
+    min-height: 58px;
+    gap: 10px;
+    padding: 0 18px;
+  }
+  .site-nav .logo { grid-column: 1; }
+  .site-nav .menu-toggle {
+    grid-column: 2;
+    display: block;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 7px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .site-nav .menu-toggle span {
+    display: block;
+    height: 2px;
+    margin: 5px 0;
+    border-radius: 2px;
+    background: #fff;
+  }
+  .site-nav .nav-links {
+    grid-column: auto;
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px 18px 14px;
+    background: #649263;
+    box-shadow: 0 10px 18px rgba(27,55,32,.15);
+  }
+  .site-nav .nav-links.open { display: flex; flex-direction: column; }
+  .site-nav .nav-links a { padding: 10px 8px; border-radius: 5px; }
+  .site-nav .nav-links a::after { display: none; }
+  .site-nav .nav-links a:hover,
+  .site-nav .nav-links a.active { background: rgba(255,255,255,.14); }
+  .site-nav .account-btn { grid-column: 3; min-height: 34px; padding: 5px 8px; }
+}
+@media (max-width: 380px) {
+  .site-nav { grid-template-columns: minmax(0,1fr) 36px auto; gap: 7px; padding: 0 12px; }
+  .site-nav .logo { gap: 6px; font-size: 12px; }
+  .site-nav .brand-mark { width: 28px; height: 28px; }
+  .site-nav .menu-toggle { width: 36px; height: 36px; }
+  .site-nav .account-btn { gap: 5px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .nav-links a, .site-nav .nav-links a::after, .site-nav .account-btn { transition: none; }
+}
+
