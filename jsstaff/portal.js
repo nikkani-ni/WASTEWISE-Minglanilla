@@ -648,6 +648,10 @@
     }
     regularForm.addEventListener("submit", async function (e) {
       e.preventDefault();
+      if (pin.attempted && pin.inBounds === false) {
+        showToast("Pickup locations must be within Minglanilla. Choose a place inside the outlined boundary.");
+        return;
+      }
       if (!pin.lat) {
         showToast("Tap the map to pin the collection spot");
         return;

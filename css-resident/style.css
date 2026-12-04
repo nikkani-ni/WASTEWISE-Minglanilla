@@ -539,6 +539,49 @@ input:focus, select:focus, textarea:focus {
 
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+.pin-map-status {
+    margin: 8px 0 0;
+    padding: 9px 12px;
+    border: 1px solid #D8D3C5;
+    border-radius: 9px;
+    background: #F8F7F1;
+    color: #4D5C50;
+    font-size: 13px;
+    line-height: 1.4;
+}
+.pin-map-status[data-state="success"] {
+    border-color: #C7D9BC;
+    background: #EDF4E8;
+    color: #31583A;
+}
+.pin-map-status[data-state="error"] {
+    border-color: #E5BDB4;
+    background: #FAECE8;
+    color: #873F35;
+}
+.leaflet-control-layers {
+    border: 1px solid rgba(27,43,35,.2) !important;
+    border-radius: 9px !important;
+    box-shadow: 0 3px 12px rgba(27,43,35,.16) !important;
+}
+.leaflet-control-layers label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+.leaflet-control-attribution { font-size: 10px !important; }
+.btn.btn-light {
+    border-color: var(--border);
+    background: var(--white);
+    color: var(--ink);
+}
+.btn.btn-light:hover {
+    border-color: var(--border);
+    background: var(--soft);
+    color: var(--ink);
+    box-shadow: none;
+}
+
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 900px) {
     .sidebar { display: none; }

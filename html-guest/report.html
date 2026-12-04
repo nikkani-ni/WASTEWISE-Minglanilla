@@ -12,7 +12,10 @@
 </head>
 <body>
   <header class="navbar site-nav">
-    <a href="../html/home.html" class="logo" aria-label="WASTEWISE home"><span class="brand-mark" aria-hidden="true">W</span><span>WASTEWISE</span></a>
+    <a href="../html/home.html" class="logo" aria-label="WASTEWISE home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/></svg></span>
+      <span>WASTEWISE</span>
+    </a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
       <a href="../html/home.html">Home</a><a href="../html/about.html">About</a>
@@ -46,6 +49,7 @@
       <p class="error-text" id="photoError">Photo must be under 5 MB.</p>
       <div>
         <span class="label">Optional map pin</span>
+        <p class="small-muted">Choose Satellite, zoom in, then tap or drag the pin. Pinned reports must be within Minglanilla.</p>
         <div id="pinMap" class="pin-map"></div>
       </div>
       <button class="btn" type="button" id="sendBtn">Send anonymous report</button>
@@ -57,7 +61,7 @@
   <script src="../js/map-pin.js"></script>
   <script>
     var reportType = "";
-    var pin = {};
+    var pin = { lat: null, lng: null, inBounds: null, attempted: false };
     var now = new Date();
     function pad(n){ return String(n).padStart(2,"0"); }
     document.getElementById("whenInput").value =
@@ -80,6 +84,10 @@
       var place = document.getElementById("placeInput").value.trim();
       document.getElementById("typeError").classList.toggle("show", !reportType);
       document.getElementById("placeError").classList.toggle("show", !place);
+      if (pin.attempted && pin.inBounds === false) {
+        document.getElementById("status").textContent = "This report can only be pinned within Minglanilla. Choose a place inside the outlined boundary.";
+        return;
+      }
       if (!reportType || !place) return;
 
       var form = new FormData();

@@ -23,6 +23,7 @@ const {
   isRequestOverdue
 } = require("./db");
 const { sendOtpEmail, showDevCode, isMailConfigured } = require("./mail");
+const { isInsideMinglanilla } = require("./location");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -441,6 +442,12 @@ app.post("/api/reports/disposal", authOptional, upload.single("photo"), (req, re
 
     if (!reportType) return res.status(400).json({ ok: false, error: "Choose what you saw." });
     if (!place) return res.status(400).json({ ok: false, error: "Tell us the place." });
+    if ((lat !== null || lng !== null) && (!Number.isFinite(lat) || !Number.isFinite(lng))) {
+      return res.status(400).json({ ok: false, error: "Please select a valid map location." });
+    }
+    if (lat !== null && !isInsideMinglanilla(lat, lng)) {
+      return res.status(400).json({ ok: false, error: "Reports can only be pinned within Minglanilla." });
+    }
 
     const id = "disp-" + Date.now();
     const photoUrl = req.file ? "/uploads/" + req.file.filename : null;
@@ -580,7 +587,8 @@ app.post("/api/requests", authRequired, (req, res) => {
     const pinLabel = String(req.body.pinLabel || "").trim();
 
     if (!wasteType || !date || !time) return res.status(400).json({ ok: false, error: "Waste type, date, and time are required." });
-    if (!lat || !lng) return res.status(400).json({ ok: false, error: "Please pin the collection location on the map." });
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return res.status(400).json({ ok: false, error: "Please pin the collection location on the map." });
+    if (!isInsideMinglanilla(lat, lng)) return res.status(400).json({ ok: false, error: "Pickup locations must be within Minglanilla." });
 
     const id = "req-" + Date.now();
     const code = nextRequestCode();
@@ -855,6 +863,12 @@ app.post("/api/reports/scattered", authRequired, requireRoles("Collector"), uplo
     const details = String(req.body.details || "").trim();
     const lat = req.body.lat !== undefined && req.body.lat !== "" ? Number(req.body.lat) : null;
     const lng = req.body.lng !== undefined && req.body.lng !== "" ? Number(req.body.lng) : null;
+    if ((lat !== null || lng !== null) && (!Number.isFinite(lat) || !Number.isFinite(lng))) {
+      return res.status(400).json({ ok: false, error: "Please select a valid map location." });
+    }
+    if (lat !== null && !isInsideMinglanilla(lat, lng)) {
+      return res.status(400).json({ ok: false, error: "Reports can only be pinned within Minglanilla." });
+    }
     if (!place) return res.status(400).json({ ok: false, error: "Place is required." });
 
     const id = "scat-" + Date.now();
@@ -897,6 +911,9 @@ app.post("/api/pins", authRequired, requireRoles("PurokHead", "BarangayOfficial"
   const lng = Number(req.body.lng);
   if (!title || Number.isNaN(lat) || Number.isNaN(lng)) {
     return res.status(400).json({ ok: false, error: "Title and map pin are required." });
+  }
+  if (!isInsideMinglanilla(lat, lng)) {
+    return res.status(400).json({ ok: false, error: "Collection points must be within Minglanilla." });
   }
   const id = "pin-" + Date.now();
   db.prepare(`

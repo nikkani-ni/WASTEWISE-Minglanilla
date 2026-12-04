@@ -49,6 +49,10 @@ $("sendBtn").addEventListener("click", async function () {
     $("placeInput").classList.toggle("invalid", noPlace);
     $("placeError").classList.toggle("show", noPlace);
     if (noType || noPlace) { return; }
+    if (pin.attempted && pin.inBounds === false) {
+        showToast("This report can only be pinned within Minglanilla. Choose a place inside the outlined boundary.");
+        return;
+    }
 
     var form = new FormData();
     form.append("reportType", reportType);

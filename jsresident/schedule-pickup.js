@@ -65,7 +65,16 @@ $("sendBtn").addEventListener("click", async function () {
     var noPin = !pin.lat || !pin.lng;
     $("pickDate").classList.toggle("invalid", invalid);
     $("dateError").classList.toggle("show", invalid);
-    if ($("pinError")) $("pinError").classList.toggle("show", noPin);
+    if ($("pinError")) {
+        $("pinError").textContent = pin.attempted && pin.inBounds === false
+            ? "Choose a place inside Minglanilla."
+            : "Tap the map to drop your pin.";
+        $("pinError").classList.toggle("show", noPin);
+    }
+    if (pin.attempted && pin.inBounds === false) {
+        showToast("Pickup locations must be within Minglanilla. Choose a place inside the outlined boundary.");
+        return;
+    }
     if (invalid || noPin) { return; }
 
     $("sendBtn").disabled = true;

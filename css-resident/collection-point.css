@@ -9,6 +9,7 @@
 .map-heading small { margin-top: 3px; color: var(--muted); font-size: 13px; }
 .map-pin { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 12px; background: var(--soft); color: var(--dark); font-size: 17px; }
 .location-map { display: block; width: 100%; height: 440px; border: 0; background: #E5EBDD; }
+.map-card .pin-map-status { margin: 0; border: 0; border-radius: 0; padding: 9px 20px; }
 .map-credit { display: flex; justify-content: space-between; padding: 12px 20px; color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none; }
 .map-credit:hover { text-decoration: underline; }
 
@@ -19,4 +20,5 @@
 @media (max-width: 560px) {
 	.location-map { height: 320px; }
 	.map-heading, .map-credit { padding-right: 16px; padding-left: 16px; }
+	.map-card .pin-map-status { padding-right: 16px; padding-left: 16px; }
 }

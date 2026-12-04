@@ -69,7 +69,7 @@
             <div class="two-col">
                                 <div class="card map-card">
                                         <div class="map-heading"><span class="map-pin" aria-hidden="true">●</span><div><b>Tungkop, Minglanilla</b><small>Cebu 6046 · Collection area</small></div></div>
-                                        <iframe class="location-map" title="Interactive map of Tungkop, Minglanilla, Cebu" src="https://www.openstreetmap.org/export/embed.html?bbox=123.7668%2C10.2170%2C123.8068%2C10.2470&amp;layer=mapnik&amp;marker=10.2320459%2C123.7868002" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                                        <div class="location-map pin-map" id="collectionPointMap" role="application" aria-label="Map showing the Tungkop collection point"></div>
                                         <a class="map-credit" href="https://www.openstreetmap.org/?mlat=10.2320459&amp;mlon=123.7868002#map=15/10.23205/123.78680" target="_blank" rel="noopener">View larger map <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="stack">
@@ -93,8 +93,22 @@
 <footer class="footer">WASTEWISE © 2026 · Minglanilla, Cebu · Cleaner Communities, Healthier Tomorrow</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="../js/api-client.js"></script>
+    <script src="../js/map-pin.js"></script>
     <script src="../jsresident/data.js"></script>
     <script src="../jsresident/common.js"></script>
     <script src="../jsresident/shell.js"></script>
+    <script>
+      WWMap.ready(function () {
+        WWMap.createPinMap({
+          el: "collectionPointMap",
+          interactive: false,
+          center: [10.2320459, 123.7868002],
+          lat: 10.2320459,
+          lng: 123.7868002,
+          zoom: 16,
+          pinTitle: "Barangay Clean Collection Point · Tungkop"
+        });
+      });
+    </script>
 </body>
 </html>
