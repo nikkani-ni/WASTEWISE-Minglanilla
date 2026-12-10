@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
+/* [ADJUST] Landing colors and fonts. Full map: ADJUST.txt */
 :root {
     --green: #1B2B23;
     --green-deep: #122018;
@@ -62,16 +63,17 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 78% 82%;
+    object-position: 78% 75%;
     display: block;
+    filter: brightness(.64) contrast(.98) saturate(.82);
 }
 
 .hero-scrim {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(180deg, rgba(14, 26, 20, 0.62) 0%, rgba(14, 26, 20, 0.2) 22%, rgba(14, 26, 20, 0.1) 42%, rgba(14, 26, 20, 0.38) 68%, rgba(14, 26, 20, 0.86) 100%),
-        linear-gradient(90deg, rgba(10, 18, 14, 0.48) 0%, rgba(10, 18, 14, 0.16) 36%, transparent 64%);
+        linear-gradient(180deg, rgba(8, 18, 14, 0.82) 0%, rgba(8, 18, 14, 0.58) 28%, rgba(8, 18, 14, 0.48) 55%, rgba(8, 18, 14, 0.70) 78%, rgba(8, 18, 14, 0.94) 100%),
+        linear-gradient(90deg, rgba(7, 16, 12, 0.72) 0%, rgba(7, 16, 12, 0.44) 42%, rgba(7, 16, 12, 0.16) 72%, transparent 100%);
 }
 
 /* —— Navbar —— */
@@ -131,10 +133,10 @@ a {
     position: relative;
     padding: 6px 0;
     color: rgba(247, 250, 245, 0.82);
-    font-size: 0.78rem;
+    font-size: 0.92rem;
     font-weight: 650;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
+    text-transform: none !important;
     transition: color 0.22s var(--ease-out);
 }
 
@@ -309,7 +311,7 @@ a {
 .hero-rail {
     position: absolute;
     z-index: 8;
-    top: 50%;
+    top: 40%;
     right: clamp(14px, 2.5vw, 28px);
     transform: translateY(-35%);
     display: flex;
@@ -395,15 +397,16 @@ a {
 }
 
 .feature-text strong {
-    font-family: var(--font-display);
+    font-family: "Montserrat", sans-serif !important;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 400;
     letter-spacing: -0.015em;
     line-height: 1.25;
 }
 
 .feature-text small {
     color: rgba(247, 250, 245, 0.78);
+    font-family: "Montserrat", sans-serif !important;
     font-size: 0.84rem;
     line-height: 1.4;
 }
@@ -581,4 +584,181 @@ a {
     .feature-text strong {
         font-size: 0.95rem;
     }
+}
+
+.home-landing { scroll-behavior: smooth; }
+.home-landing .hero-stage { min-height: 100vh; min-height: 100svh; padding-top: 92px; }
+.home-landing .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(14px, 2vw, 28px);
+    width: 100%;
+    min-height: 72px;
+    padding: 8px clamp(16px, 3vw, 42px);
+    border-radius: 0;
+    background: rgba(12, 28, 22, .30);
+    backdrop-filter: blur(22px) saturate(125%);
+    -webkit-backdrop-filter: blur(22px) saturate(125%);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+    z-index: 1200;
+    transition: background .2s ease, box-shadow .2s ease, border-radius .2s ease;
+}
+.home-landing .site-nav.is-scrolled,
+.home-landing .site-nav.menu-is-open { background: rgba(12, 28, 22, .30); box-shadow: 0 4px 18px rgba(0, 0, 0, .08); }
+.home-landing .site-nav .logo { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; min-width: max-content; }
+.home-landing .site-nav .brand-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
+.home-landing .site-nav .brand-name { color: #fff; font-size: 14px; font-weight: 750; line-height: 1.1; letter-spacing: .05em; }
+.home-landing .site-nav .brand-tagline { color: rgba(255,255,255,.92); font-size: 11px; font-weight: 500; line-height: 1.2; letter-spacing: .01em; text-shadow: 0 1px 3px rgba(13, 27, 19, .65); }
+.home-landing .site-nav .nav-links { position: static; display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; width: auto; margin-left: auto; gap: clamp(12px, 1.8vw, 26px); }
+.home-landing .site-nav .account-btn { flex: 0 0 auto; }
+.home-landing .hero-copy { padding-top: 10px; }
+.home-landing .hero-intro { max-width: 38rem; margin: -10px 0 22px; color: rgba(96, 99, 94, 0.86); font-size: clamp(1rem, 1.6vw, 1.15rem); }
+.home-landing .landing-content { background: #f7f9f5; color: #233127; }
+.landing-section { padding: clamp(58px, 8vw, 104px) 24px; scroll-margin-top: 92px; }
+.landing-section-inner { width: min(1120px, 100%); margin: 0 auto; }
+.landing-section h2 { max-width: 760px; margin: 0 0 14px; color: #24352a; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.035em; }
+.landing-kicker { margin-bottom: 10px; color: #5b8247; font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
+.landing-lead { max-width: 720px; margin: 0 0 28px; color: #617066; font-size: 1.08rem; }
+.about-section { background: #f7f9f5; }
+.benefit-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
+.benefit-grid article, .guide-grid article { padding: 22px; border: 1px solid #e1e9dd; border-radius: 16px; background: #fff; box-shadow: 0 10px 28px rgba(36, 61, 40, .045); }
+.benefit-grid article > span, .guide-grid article > b { color: #759b5d; font-size: .78rem; font-weight: 800; letter-spacing: .1em; }
+.benefit-grid h3, .guide-grid h3 { margin: 13px 0 7px; color: #293a2d; font-family: var(--font-display); font-size: 1.12rem; }
+.benefit-grid p, .guide-grid p { color: #667368; font-size: .94rem; }
+.guidelines-section { background: #edf3e9; }
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.schedule-section { background: #fff; }
+.landing-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.landing-secondary-link { flex: 0 0 auto; margin-bottom: 20px; color: #557d43; font-size: .92rem; font-weight: 700; }
+.landing-search { display: grid; gap: 7px; max-width: 440px; margin-bottom: 16px; color: #526357; font-size: .88rem; font-weight: 700; }
+.landing-search input { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #d5e0d1; border-radius: 10px; background: #fbfcfa; color: #233127; font: inherit; }
+.landing-schedule-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .92fr); gap: 16px; align-items: start; }
+.landing-schedule-list { display: grid; gap: 9px; max-height: 430px; overflow: auto; }
+.landing-schedule-list > p { padding: 22px; color: #667368; }
+.landing-schedule-card { display: grid; grid-template-columns: 90px minmax(0,1fr) auto; gap: 13px; align-items: center; width: 100%; padding: 14px; border: 1px solid #e2e9df; border-radius: 12px; background: #fff; color: inherit; text-align: left; cursor: pointer; transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+.landing-schedule-card:hover, .landing-schedule-card:focus-visible { border-color: #8eae79; box-shadow: 0 6px 20px rgba(45,76,45,.1); transform: translateY(-1px); outline: none; }
+.landing-day { padding: 10px 6px; border-radius: 9px; background: #edf4e9; color: #4c7540; font-size: .83rem; font-weight: 800; text-align: center; }
+.landing-schedule-detail { display: grid; min-width: 0; gap: 3px; }
+.landing-schedule-detail strong { color: #2b3c2f; }
+.landing-schedule-detail span, .landing-schedule-detail small { overflow: hidden; color: #657266; text-overflow: ellipsis; white-space: nowrap; }
+.landing-schedule-detail small { color: #668451; font-size: .78rem; }
+.landing-arrow { color: #719c55; font-size: 1.2rem; }
+.landing-map-wrap { overflow: hidden; border: 0; border-radius: 12px; background: #141c18; }
+#landingMap { width: 100%; height: 360px; }
+.landing-map-wrap > p { min-height: 40px; margin: 0; padding: 9px 12px; color: #58675a; font-size: .85rem; }
+.report-section { background: #719c55; color: #f7faf5; }
+.report-section h2 { color: #fff; }
+.report-section .landing-kicker { color: #b7d997; }
+.report-callout { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.report-callout > div { max-width: 690px; }
+.report-callout > div > p:last-child { color: rgba(247,250,245,.78); font-size: 1.05rem; }
+.report-callout .btn-explore { flex: 0 0 auto; }
+.home-landing .footer { margin-top: 0; background: #719c55; }
+@media (max-width: 900px) {
+    .benefit-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .landing-schedule-layout { grid-template-columns: 1fr; }
+    .landing-schedule-list { max-height: 350px; }
+}
+@media (max-width: 960px) {
+    .home-landing .site-nav {
+        gap: 12px;
+        height: 56px;
+        max-height: 56px;
+        min-height: 56px;
+        padding-right: 14px;
+        padding-left: 14px;
+        overflow: visible;
+        flex-wrap: nowrap;
+    }
+    .home-landing .hero-copy { justify-content: flex-start; padding-top: 0; }
+    .home-landing .site-nav .nav-links {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 12px;
+        left: auto;
+        display: none;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 2px;
+        width: min(240px, calc(100vw - 24px));
+        margin: 0;
+        padding: 8px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 12px;
+        background: rgba(12, 28, 22, .96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 12px 28px rgba(0,0,0,.35);
+    }
+    .home-landing .site-nav .nav-links.open { display: flex; }
+    .home-landing .site-nav .nav-links a { padding: 11px 12px; border-radius: 8px; }
+    .home-landing .site-nav .nav-links a::after { display: none; }
+    .home-landing .site-nav .nav-links a:hover,
+    .home-landing .site-nav .nav-links a.active { background: rgba(255,255,255,.14); }
+    .home-landing .site-nav .menu-toggle {
+        display: block;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        border: 1px solid rgba(255,255,255,.32);
+        border-radius: 8px;
+        background: transparent;
+    }
+    .home-landing .site-nav .menu-toggle span { display: block; height: 2px; margin: 5px 0; border-radius: 2px; background: #fff; }
+    .home-landing .site-nav .account-btn span,
+    .home-landing .site-nav .account-btn .chev { display: none; }
+    .home-landing .site-nav .account-btn { justify-content: center; width: 40px; min-height: 40px; padding: 0; }
+    .home-landing .hero-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 70% 60%;
+    }
+    .home-landing img:not(.hero-photo) {
+        max-width: 100%;
+        height: auto;
+    }
+}
+@media (max-width: 380px) {
+    .home-landing .site-nav { gap: 6px; width: 100%; padding-right: 10px; padding-left: 10px; }
+    .home-landing .site-nav .logo { gap: 6px; min-width: 0; }
+    .home-landing .site-nav .brand-mark { flex: 0 0 28px; width: 28px; height: 28px; }
+    .home-landing .site-nav .brand-name { font-size: 12px; }
+    .home-landing .site-nav .brand-tagline { max-width: 150px; font-size: 9px; white-space: normal; }
+    .home-landing .site-nav .menu-toggle,
+    .home-landing .site-nav .account-btn { flex-basis: 34px; width: 34px; height: 36px; }
+}
+@media (min-width: 381px) and (max-width: 420px) {
+    .home-landing .site-nav .logo { min-width: 0; }
+    .home-landing .site-nav .brand-copy { max-width: 154px; }
+    .home-landing .site-nav .brand-tagline { max-width: 154px; font-size: 10px; white-space: normal; }
+}
+@media (max-width: 620px) {
+    .home-landing .site-nav { min-height: 72px; }
+    .landing-section { padding: 58px 18px; }
+    .guide-grid, .benefit-grid { grid-template-columns: 1fr; }
+    .landing-section-heading, .report-callout { align-items: flex-start; flex-direction: column; }
+    .landing-secondary-link { margin: -4px 0 10px; }
+    .landing-schedule-card { grid-template-columns: 72px minmax(0,1fr) auto; padding: 10px; }
+    #landingMap,
+    #landingTrackerMap { height: 300px; }
+}
+
+@media (max-width: 480px) {
+    .landing-section { padding: 42px 14px; }
+    #landingMap,
+    #landingTrackerMap { height: 240px; }
+    .landing-schedule-card { grid-template-columns: 1fr; }
+    .report-callout .btn-explore { width: 100%; }
 }

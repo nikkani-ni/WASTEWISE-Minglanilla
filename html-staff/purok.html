@@ -3,122 +3,204 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1B2B23">
-  <title>Purok head | WASTEWISE</title>
+  <meta name="theme-color" content="#141c18">
+  <title>Overview | Purok head</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css-resident/style.css">
-  <link rel="stylesheet" href="../css-staff/portal.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
 </head>
-<body class="desk-app">
-
+<body class="desk-app desk-local desk-purok page-purok-sub page-purok-hub">
 <header class="navbar">
   <a href="purok.html" class="logo" aria-label="WASTEWISE Home">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/><path d="M18.2 9.5v1.4M16.3 13.4l1.2-.7M20.1 13.4l-1.2-.7" stroke="#F4F7F2" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-    <span>WASTEWISE</span>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
   </a>
-
-  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-    <span></span><span></span><span></span>
-  </button>
-
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-    <a href="purok.html" class="active" aria-current="page">Pickups</a>
-    <a href="../html-guest/schedules.html">Schedules</a>
-    <button class="nav-extra nav-text" type="button" data-logout>Log out</button>
+    <a href="purok.html" class="active" aria-current="page">Overview</a>
+    <a href="purok-schedule.html">Schedule</a>
+    <a href="purok-request.html">New pickup</a>
+    <a href="purok-requests.html">Requests</a>
+    <a href="purok-reports.html">Reports</a>
   </nav>
-
-  <div class="account-cluster">
-    <div class="account-menu">
-      <button class="account-btn" id="accountBtn" type="button" aria-expanded="false" aria-haspopup="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-          <circle cx="12" cy="8" r="3.2"/>
-          <path d="M5.5 19.2c1.6-3.2 3.8-4.7 6.5-4.7s4.9 1.5 6.5 4.7"/>
-        </svg>
-        <span>Account</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      </button>
-      <div class="account-dropdown" id="accountDropdown">
-        <button type="button" data-logout>Log out</button>
-      </div>
-    </div>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Purok head</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
   </div>
 </header>
-
 <main class="content" id="dashboard">
-<section class="portal-hero">
-        <h1>Pickup coordination</h1>
-        <p>Prepare a regular pickup request, pin the location, and follow its review.</p>
-      </section>
+  <!-- Community Coordinator Header -->
+  <div class="purok-hub-head">
+    <div class="purok-hub-head-copy">
+      <p class="portal-kicker">PUROK &amp; SUBDIVISION COORDINATOR &middot; <span data-barangay>MINGLANILLA</span></p>
+      <h1>Community collection hub</h1>
+      <p class="page-sub"><span id="purokGreeting">Good afternoon,</span> <span data-name>Purok head</span> &mdash; coordinate regular pickups, monitor published collection days, and track trucks entering your area.</p>
+    </div>
+    <div class="purok-hub-tools">
+      <form class="purok-hub-search" id="purokSearchForm" role="search">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="purokSearchInput" placeholder="Jump to schedule, requests, reports..." aria-label="Search Purok desk">
+      </form>
+      <a class="purok-primary-cta" href="purok-request.html">+ New regular pickup</a>
+    </div>
+  </div>
 
-      <div class="quick-actions" aria-label="Pickup coordination shortcuts">
-        <a class="quick-action" href="#regularForm"><span class="quick-action-icon">01</span><span><b>Regular pickup request</b><small>Prepare collection details</small></span></a>
-        <a class="quick-action" href="#pinMap"><span class="quick-action-icon">02</span><span><b>Pin collection point</b><small>Mark the exact location</small></span></a>
-        <a class="quick-action" href="#reportPanel"><span class="quick-action-icon">03</span><span><b>Improper disposal reports</b><small>Review resident submissions</small></span></a>
+  <!-- Compact 4-Metric Horizontal Ribbon -->
+  <section class="purok-metric-ribbon" aria-label="Purok desk summary">
+    <a class="purok-ribbon-item" href="purok-requests.html">
+      <div>
+        <span>Filed pickups</span>
+        <strong id="statTotal">0</strong>
       </div>
-      <section class="workflow-strip" aria-label="Regular pickup review steps">
-        <h2>Regular pickup workflow</h2>
-        <ol><li><b>Prepare request</b><span>Enter collection details</span></li><li><b>Pin exact location</b><span>Mark the collection point</span></li><li><b>Submit to Barangay Official</b><span>Request review and confirmation</span></li></ol>
-      </section>
+      <span class="purok-ribbon-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="purok-ribbon-item is-open" href="purok-requests.html">
+      <div>
+        <span>Open requests</span>
+        <strong id="statOpen">0</strong>
+      </div>
+      <span class="purok-ribbon-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="purok-ribbon-item is-done" href="purok-requests.html">
+      <div>
+        <span>Collected</span>
+        <strong id="statDone">0</strong>
+      </div>
+      <span class="purok-ribbon-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="purok-ribbon-item is-warn" href="purok-reports.html">
+      <div>
+        <span>Area reports</span>
+        <strong id="statReports">0</strong>
+      </div>
+      <span class="purok-ribbon-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </section>
 
-      <section class="panel">
-        <div class="panel-head">
-          <h2>Create pickup request</h2>
+  <!-- Top Hub Row: Active Community Pickup Tracker (Left) + Upcoming Barangay Schedule (Right) -->
+  <div class="purok-hub-top">
+    <section class="panel purok-panel purok-live-card">
+      <div class="purok-live-body" id="purokNext">
+        <p class="purok-card-kicker">ACTIVE COMMUNITY PICKUP</p>
+        <h2>Checking your open pickup&hellip;</h2>
+        <p class="page-sub">Regular collection requests and collector status appear here.</p>
+      </div>
+      <ol class="purok-hub-steps" id="purokHeroSteps" aria-label="Active pickup progress">
+        <li>Sent</li>
+        <li>Verified</li>
+        <li>Assigned</li>
+        <li>On the way</li>
+        <li>Collected</li>
+      </ol>
+    </section>
+
+    <section class="panel purok-panel purok-sched-card">
+      <div class="purok-card-head">
+        <div>
+          <p class="purok-card-kicker">PUBLISHED COLLECTION DAYS</p>
+          <h2>Upcoming schedule</h2>
         </div>
-        <form class="regular-request-form" id="regularForm">
-          <div class="regular-form-layout">
-            <div class="regular-fields">
-              <label>Barangay<input id="requestBarangay" value="Tungkop, Minglanilla" readonly></label>
-              <label>Purok / subdivision<input id="pinLabel" type="text" placeholder="Purok and nearby landmark" required></label>
-              <label>Pickup date<input id="date" type="date" required></label>
-              <label>Pickup time
-                <select id="time"><option>8:00 AM – 10:00 AM</option><option>10:00 AM – 12:00 NN</option><option>1:00 PM – 3:00 PM</option></select>
-              </label>
-              <label>Waste type
-                <select id="wasteType" required><option>Biodegradable</option><option>Recyclable</option><option>Residual</option><option>Bulky waste</option><option>Yard waste</option><option>Special waste</option></select>
-              </label>
-              <label>Estimated bags<input id="bags" type="number" min="1" max="200" value="20" required></label>
-              <label class="span-2">Note for barangay<textarea id="note" rows="2" placeholder="Access instructions or collection details (optional)"></textarea></label>
-            </div>
-            <div class="regular-map">
-              <span class="map-hint">Choose Satellite, zoom in, then tap or drag the pin. Pickup locations must be within Minglanilla.</span>
-              <div id="pinMap" class="pin-map"></div>
-              <p class="small-muted">Move the marker to the collection point. The pin is sent with your request.</p>
-            </div>
+        <a class="purok-link" href="purok-schedule.html">Full calendar &#8599;</a>
+      </div>
+      <div id="purokUpcomingSched" class="purok-feed">
+        <p class="purok-feed-empty">Loading barangay collection schedule&hellip;</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom 2-Column Balanced Community Operations Grid -->
+  <div class="purok-hub-grid">
+    <div class="purok-hub-col">
+      <section class="panel purok-panel track-map-card">
+        <div class="purok-card-head">
+          <div>
+            <p class="purok-card-kicker">LIVE TRUCK TRACKER</p>
+            <h2>Collectors near you</h2>
           </div>
-          <button class="btn submit-request" type="submit">Submit for barangay review</button>
-        </form>
-      </section>
-
-      <div class="stat-grid">
-        <div class="stat-card"><strong id="statTotal">0</strong><span>Total requests</span></div>
-        <div class="stat-card"><strong id="statOpen">0</strong><span>Open</span></div>
-        <div class="stat-card"><strong id="statDone">0</strong><span>Completed</span></div>
-      </div>
-
-      <section class="panel" id="requestPanel">
-        <div class="panel-head">
-          <h2>Your requests</h2>
-          <span class="panel-count" id="requestCount"></span>
+          <div class="purok-toolbar">
+            <button class="ww-track-btn is-primary" type="button" id="deskOpenRouteBtn">Open route</button>
+            <button class="ww-track-btn" type="button" id="deskTrackRefresh">Refresh</button>
+          </div>
         </div>
-        <div id="requestList"></div>
+        <div id="deskTrackMap" class="pin-map purok-hub-map" role="application" aria-label="Live collector tracker map"></div>
+        <p id="deskTrackStatus" class="ww-track-status" role="status">Live trucks and assigned stops appear here.</p>
       </section>
 
-      <section class="panel" id="reportPanel">
-        <div class="panel-head">
-          <h2>Disposal reports</h2>
-          <span class="panel-count" id="reportCount"></span>
+      <section class="panel purok-panel">
+        <div class="purok-card-head">
+          <div>
+            <p class="purok-card-kicker">QUICK NAVIGATION</p>
+            <h2>Purok actions</h2>
+          </div>
         </div>
-        <div id="reportList"></div>
+        <div class="purok-action-grid">
+          <a class="purok-action-tile" href="purok-request.html">
+            <strong>File new regular pickup</strong>
+            <span>Schedule a community collection</span>
+          </a>
+          <a class="purok-action-tile" href="purok-schedule.html">
+            <strong>Collection schedule</strong>
+            <span>View published pickup days</span>
+          </a>
+          <a class="purok-action-tile" href="purok-requests.html">
+            <strong>All sent requests</strong>
+            <span>Check approvals &amp; truck status</span>
+          </a>
+          <a class="purok-action-tile" href="purok-reports.html">
+            <strong>Barangay reports</strong>
+            <span>Review area disposal alerts</span>
+          </a>
+        </div>
       </section>
+    </div>
+
+    <div class="purok-hub-col">
+      <section class="panel purok-panel">
+        <div class="purok-card-head">
+          <div>
+            <p class="purok-card-kicker">RECENT PICKUPS</p>
+            <h2>Latest requests</h2>
+          </div>
+          <div class="purok-mini-tabs" id="purokHubReqTabs">
+            <button type="button" class="active" data-hub-req="all">All</button>
+            <button type="button" data-hub-req="open">Open</button>
+            <button type="button" data-hub-req="done">Done</button>
+          </div>
+        </div>
+        <div id="purokRecentRequests" class="purok-feed">
+          <p class="purok-feed-empty">Loading recent pickup requests&hellip;</p>
+        </div>
+        <div class="purok-card-foot">
+          <a class="purok-link" href="purok-requests.html">View all requests &#8599;</a>
+        </div>
+      </section>
+
+      <section class="panel purok-panel">
+        <div class="purok-card-head">
+          <div>
+            <p class="purok-card-kicker">COMMUNITY ALERTS</p>
+            <h2>Disposal reports</h2>
+          </div>
+          <a class="purok-link" href="purok-reports.html">See all &#8599;</a>
+        </div>
+        <div id="purokRecentReports" class="purok-feed">
+          <p class="purok-feed-empty">Loading barangay reports&hellip;</p>
+        </div>
+      </section>
+    </div>
+  </div>
 </main>
-
-<footer class="footer">WASTEWISE © 2026 · Minglanilla, Cebu · Cleaner Communities, Healthier Tomorrow</footer>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../jsresident/shell.js"></script>
+<link rel="stylesheet" href="../css/tracker.css?v=20261208f">
 <script src="../js/api-client.js"></script>
-<script src="../js/map-pin.js"></script>
-<script src="../jsstaff/portal.js"></script>
+<script src="../js/map-pin.js?v=20261208ak"></script>
+<script src="../js/tracker.js?v=20261208k"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208ci"></script>
 </body>
 </html>

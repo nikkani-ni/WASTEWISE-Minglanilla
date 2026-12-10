@@ -1,3 +1,4 @@
+/* [FILE] Resident and desk shell. [ADJUST] First :root below is the base palette. The later :root labeled "wins" overrides it. Full map: ADJUST.txt */
 /* WASTEWISE — shared resident + desk shell
    Direction: home landing language carried into Operate surfaces. */
 
@@ -40,15 +41,11 @@
 
 body {
     font-family: var(--font-body);
-    font-size: 16px;
+    font-size: 14.5px;
     line-height: 1.55;
     color: var(--ink);
-    background-color: var(--bg);
-    background-image:
-        radial-gradient(ellipse 80% 50% at 6% -6%, rgba(168, 208, 106, 0.18), transparent 55%),
-        radial-gradient(ellipse 70% 45% at 100% 0%, rgba(27, 43, 35, 0.08), transparent 48%),
-        linear-gradient(165deg, #F6F0E0 0%, #F3EBD8 48%, #EDE4D0 100%);
-    background-attachment: fixed;
+    background: #F3EBDD;
+    background-image: none;
 }
 
 ::selection {
@@ -73,10 +70,10 @@ button, input, select, textarea { font-family: inherit; font-size: 16px; color: 
 .pin-map {
     width: 100%;
     height: 260px;
-    border: 1px solid var(--border);
+    border: 0;
     border-radius: var(--radius);
     overflow: hidden;
-    background: #d9e2cf;
+    background: #141c18;
     z-index: 1;
 }
 
@@ -540,36 +537,87 @@ input:focus, select:focus, textarea:focus {
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .pin-map-status {
+    display: none;
     margin: 8px 0 0;
-    padding: 9px 12px;
-    border: 1px solid #D8D3C5;
-    border-radius: 9px;
-    background: #F8F7F1;
-    color: #4D5C50;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #f0a8a2;
     font-size: 13px;
     line-height: 1.4;
 }
-.pin-map-status[data-state="success"] {
-    border-color: #C7D9BC;
-    background: #EDF4E8;
-    color: #31583A;
+.pin-map-status[data-state="error"]:not([hidden]) {
+    display: block;
+    background: transparent;
+    border: 0;
+    color: #f0a8a2;
 }
-.pin-map-status[data-state="error"] {
-    border-color: #E5BDB4;
-    background: #FAECE8;
-    color: #873F35;
+.pin-map-status[data-state="success"],
+.pin-map-status[data-state="info"] {
+    display: none !important;
+    background: transparent !important;
+    border: 0 !important;
 }
+.leaflet-control-attribution { display: none !important; }
+
+.leaflet-bar,
 .leaflet-control-layers {
-    border: 1px solid rgba(27,43,35,.2) !important;
-    border-radius: 9px !important;
-    box-shadow: 0 3px 12px rgba(27,43,35,.16) !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
 }
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+    width: 30px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    border: 0 !important;
+    border-bottom: 0 !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(16, 26, 20, 0.85);
+}
+
+.leaflet-control-layers:not(.leaflet-control-layers-expanded) {
+    background: transparent !important;
+}
+
+.leaflet-control-layers-expanded,
+.leaflet-control-layers-list,
+.leaflet-control-layers-base label {
+    background: rgba(20, 28, 24, 0.92) !important;
+    color: #f6f3ec !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
 .leaflet-control-layers label {
     margin: 0;
     font-size: 13px;
     font-weight: 600;
 }
-.leaflet-control-attribution { font-size: 10px !important; }
+
+.leaflet-control-layers-toggle {
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 8.5 12 4.5 21 8.5 12 12.5 3 8.5Z'/%3E%3Cpath d='M3 12.5 12 16.5 21 12.5'/%3E%3Cpath d='M3 16.5 12 20.5 21 16.5'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-size: 20px 20px !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    filter: drop-shadow(0 1px 2px rgba(16, 26, 20, 0.85));
+}
+
+.leaflet-container.map-base-dark .leaflet-tile-pane {
+    filter: brightness(0.82) contrast(1.1) sepia(0.35) hue-rotate(52deg) saturate(1.45);
+}
+
+.leaflet-container.map-base-satellite .leaflet-tile-pane {
+    filter: brightness(0.9) contrast(1.05) saturate(1.02);
+}
 .btn.btn-light {
     border-color: var(--border);
     background: var(--white);
@@ -652,11 +700,22 @@ input:focus, select:focus, textarea:focus {
     .tabbar a.add:before { content: none; }
 }
 
+@media (max-width: 900px) {
+    .two-col, .equal-2 { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 560px) {
     .card { padding: 16px; }
     .choices { grid-template-columns: 1fr; }
     .page-sub { font-size: 1rem; }
     .two-col, .equal-2 { grid-template-columns: 1fr; }
+    .pin-map { height: 220px; }
+}
+
+@media (max-width: 480px) {
+    .content, main.content { padding-left: 12px; padding-right: 12px; }
+    .pin-map { height: 200px; }
+    .stat-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -667,7 +726,7 @@ input:focus, select:focus, textarea:focus {
     }
 }
 
-/* Prototype alignment: calm sage navigation, white work area, compact hierarchy. */
+/* [ADJUST] This :root wins over the one at the top of this file. */
 :root {
     --green: #5F8F5E;
     --green-deep: #477447;
@@ -749,7 +808,7 @@ h3 { font-size: 1rem; }
     padding: 16px 12px;
     overflow-y: auto;
     color: #fff;
-    background: #649263;
+    background: #719c55;
     box-shadow: 2px 0 8px rgba(30,55,34,.08);
 }
 .logo {
@@ -832,7 +891,7 @@ h3 { font-size: 1rem; }
     .nav-links {
         display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0;
         max-height: calc(100vh - 64px); overflow-y: auto; padding: 10px 14px 14px;
-        background: #649263; box-shadow: 0 8px 12px rgba(30,55,34,.14);
+        background: #719c55; box-shadow: 0 8px 12px rgba(30,55,34,.14);
     }
     .nav-links.open { display: flex; }
     .account-cluster { margin: 0; padding: 0; }
@@ -879,3 +938,53 @@ h3 { font-size: 1rem; }
 .list-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 12px 4px 2px; color: var(--muted); font-size: 12.5px; }
 .list-pagination .btn, .list-pagination .text-link { flex: 0 0 auto; }
 @media (max-width: 600px) { .list-pagination { align-items: flex-start; flex-wrap: wrap; } }
+
+/* Universal Resident Responsive Hardening (Tablet & Mobile) */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img, svg, canvas, video {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid,
+  .detail-grid,
+  .two-col,
+  .split-grid,
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .card,
+  .panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  main.content {
+    padding: 16px 12px 32px !important;
+  }
+
+  .pin-map,
+  #detailMap,
+  #dashTrackMap {
+    height: 280px !important;
+    min-height: 260px !important;
+  }
+
+  .btn,
+  .ww-track-btn {
+    min-height: 40px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

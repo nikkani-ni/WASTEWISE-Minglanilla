@@ -1,40 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- [ADJUST] Resident dashboard. Look: css-resident/dashboard.css. Cards: jsresident/dashboard.js. Shared shell: css-resident/style.css, menu in jsresident/shell.js. Full map: ADJUST.txt -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1B2B23">
+    <meta name="theme-color" content="#719c55">
     <title>Dashboard | WASTEWISE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css-resident/style.css">
-    <link rel="stylesheet" href="../css-resident/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+    <link rel="stylesheet" href="../css-resident/dashboard.css?v=20261208a">
+    <link rel="stylesheet" href="../css/text-system.css">
+    <link rel="stylesheet" href="../css-resident/portal.css?v=20261208bw">
 </head>
-<body>
+<body class="resident-workspace page-overview">
 
 <header class="navbar">
     <a href="dashboard.html" class="logo" aria-label="WASTEWISE Home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/><path d="M18.2 9.5v1.4M16.3 13.4l1.2-.7M20.1 13.4l-1.2-.7" stroke="#F4F7F2" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-        <span>WASTEWISE</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+        <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
     </a>
-
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-    </button>
-
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <button class="rail-collapse" id="railCollapse" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 9 12l5.5 6"/></svg></button>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-    <a href="dashboard.html" class="active" aria-current="page">Home</a>
-    <a href="schedule-pickup.html">Schedule</a>
-    <a href="my-requests.html">Requests</a>
-    <a href="report-disposal.html">Report</a>
-    <a href="waste-guideline.html">Guidelines</a>
-    <a class="nav-extra" href="collection-point.html">Collection point</a>
-    <a class="nav-extra" href="announcements.html">Announcements</a>
-    <a class="nav-extra" href="notifications.html">Notifications</a>
-    <a class="nav-extra" href="my-profile.html">My profile</a>
-    <a class="nav-extra" href="settings.html">Settings</a>
-        <button class="nav-extra nav-text" type="button" data-logout>Log out</button>
+      <a class="nav-item" href="dashboard.html" data-tip="Overview"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg></span><span class="nav-label">Overview</span></a>
+      <div class="nav-group is-open" data-nav-group="general">
+        <button class="nav-group-toggle" type="button" aria-expanded="true" data-tip="General">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5V5.5Z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"/></svg></span><span class="nav-label">General</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="about.html#about" data-tip="About"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5V5.5Z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"/></svg></span><span class="nav-label">About</span></a><a class="nav-item" href="about.html#guidelines" data-tip="Guidelines"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg></span><span class="nav-label">Guidelines</span></a></div>
+      </div>
+      <div class="nav-group is-open" data-nav-group="regular">
+        <button class="nav-group-toggle" type="button" aria-expanded="true" data-tip="Regular pickup">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/></svg></span><span class="nav-label">Regular pickup</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="view-schedule.html" data-tip="Schedule"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/></svg></span><span class="nav-label">Schedule</span></a></div>
+      </div>
+      <div class="nav-group is-open" data-nav-group="special">
+        <button class="nav-group-toggle" type="button" aria-expanded="true" data-tip="Special pickup">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5h10.5V16H3V7.5Z"/><path d="M13.5 10.5H17l3.2 3.2V16H13.5v-5.5Z"/><circle cx="7" cy="17.6" r="1.5"/><circle cx="17.2" cy="17.6" r="1.5"/></svg></span><span class="nav-label">Special pickup</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="schedule-pickup.html" data-tip="Request"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5h10.5V16H3V7.5Z"/><path d="M13.5 10.5H17l3.2 3.2V16H13.5v-5.5Z"/><circle cx="7" cy="17.6" r="1.5"/><circle cx="17.2" cy="17.6" r="1.5"/></svg></span><span class="nav-label">Request</span></a><a class="nav-item" href="my-requests.html" data-tip="My requests"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg></span><span class="nav-label">My requests</span></a></div>
+      </div>
+      <div class="nav-group is-open" data-nav-group="report">
+        <button class="nav-group-toggle" type="button" aria-expanded="true" data-tip="Report">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 21V4.5h9.5l-1.2 3.2 1.2 3.3H5"/></svg></span><span class="nav-label">Report</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="report-disposal.html" data-tip="Submit report"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 21V4.5h9.5l-1.2 3.2 1.2 3.3H5"/></svg></span><span class="nav-label">Submit report</span></a></div>
+      </div>
+      <div class="nav-group" data-nav-group="account">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" data-tip="Account">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.4-3.2 3.6-4.8 6.5-4.8s5.1 1.6 6.5 4.8"/></svg></span><span class="nav-label">Account</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="notifications.html" data-tip="Notifications"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="nav-label">Notifications</span></a><a class="nav-item" href="my-profile.html" data-tip="Profile"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.4-3.2 3.6-4.8 6.5-4.8s5.1 1.6 6.5 4.8"/></svg></span><span class="nav-label">Profile</span></a><a class="nav-item" href="settings.html" data-tip="Settings"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span><span class="nav-label">Settings</span></a></div>
+      </div>
+      <div class="nav-group" data-nav-group="leave">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" data-tip="Leave">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 7V5.5A1.5 1.5 0 0 1 11.5 4h7A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 10 18.5V17"/><path d="M14 12H4m0 0 3-3M4 12l3 3"/></svg></span><span class="nav-label">Leave</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="../html/home.html" data-tip="Main page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg></span><span class="nav-label">Main page</span></a><button class="nav-item nav-text" type="button" data-logout data-tip="Log out" hidden><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 7V5.5A1.5 1.5 0 0 1 11.5 4h7A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 10 18.5V17"/><path d="M14 12H4m0 0 3-3M4 12l3 3"/></svg></span><span class="nav-label">Log out</span></button><a class="nav-item guest-only" href="../html/login.html" data-tip="Login" hidden><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.4-3.2 3.6-4.8 6.5-4.8s5.1 1.6 6.5 4.8"/></svg></span><span class="nav-label">Login</span></a><a class="nav-item guest-only" href="../html/register.html" data-tip="Register" hidden><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.4-3.2 3.6-4.8 6.5-4.8s5.1 1.6 6.5 4.8"/></svg></span><span class="nav-label">Register</span></a></div>
+      </div>
     </nav>
 
     <div class="account-cluster">
@@ -63,61 +95,105 @@
 </header>
 
 <main class="content">
-<p class="dashboard-kicker">WASTEWISE <span>•</span> RESIDENT DASHBOARD</p>
-            <p class="greet-small" id="greeting"></p>
-            <h1 class="greet-name" id="firstName"></h1>
+            <section class="hero hero-eco">
+                <div class="hero-top-bar">
+                    <div class="hero-greet-wrap">
+                        <p class="greet-small" id="greeting"></p>
+                        <h1 class="greet-name" id="firstName"></h1>
+                    </div>
+                    <div class="hero-top-actions">
+                        <form class="hero-search" id="heroSearchForm" role="search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <input type="search" id="heroSearchInput" placeholder="Search schedules, requests..." aria-label="Search WasteWise">
+                        </form>
+                        <a class="hero-notif-btn" href="notifications.html" aria-label="Notifications" title="Notifications">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                            <span class="hero-notif-dot count hide" id="heroNotifCount">0</span>
+                        </a>
+                    </div>
+                </div>
 
-            <section class="hero">
-                <p class="hero-label" id="heroLabel">Your next pickup</p>
-                <h2 class="hero-date" id="heroDate"></h2>
-                <p class="hero-info" id="heroInfo"></p>
-                <a class="btn btn-white" id="heroBtn" href="schedule-pickup.html">Track this request</a>
-                <ol class="steps" id="heroSteps" aria-label="Request progress">
-                    <li>Sent</li><li>Verified</li><li>Assigned</li><li>On the way</li><li>Collected</li>
-                </ol>
+                <div class="hero-mid-row">
+                    <div class="hero-pickup-col">
+                        <p class="hero-label" id="heroLabel">Your next pickup</p>
+                        <h2 class="hero-date" id="heroDate"></h2>
+                        <p class="hero-info" id="heroInfo"></p>
+                        <a class="btn btn-white hero-track-cta" id="heroBtn" href="schedule-pickup.html">Track this request</a>
+                    </div>
+                </div>
+
+                <div class="hero-bottom-row">
+                    <ol class="steps" id="heroSteps" aria-label="Request progress">
+                        <li>Sent</li><li>Verified</li><li>Assigned</li><li>On the way</li><li>Collected</li>
+                    </ol>
+                    <div class="hero-stats-pill" aria-label="Request summary">
+                        <div class="hero-stat-item"><strong id="statTotal">0</strong><span>Total</span></div>
+                        <div class="hero-stat-item"><strong id="statOpen">0</strong><span>Open</span></div>
+                        <div class="hero-stat-item"><strong id="statDone">0</strong><span>Completed</span></div>
+                    </div>
+                </div>
             </section>
 
-            <div class="card stats">
-                <div><strong id="statTotal">0</strong><span>Total requests</span></div>
-                <div><strong id="statOpen">0</strong><span>Open requests</span></div>
-                <div><strong id="statDone">0</strong><span>Completed pickups</span></div>
-            </div>
-
-            <h2 class="section-title">What would you like to do?</h2>
+            <h2 class="section-title">Services</h2>
             <div class="tiles">
-                <a class="tile tile-1" href="../html-guest/schedules.html">
-                    <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></span>
-                    <b>View schedules</b><span>Check your regular collection day</span>
+                <a class="tile" href="view-schedule.html">
+                    <span class="tile-top"><span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+                    <b>View schedules</b>
+                    <span>Regular collection day and time</span>
                 </a>
-                <a class="tile tile-2" href="collection-point.html">
-                    <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-                    <b>Collection point</b><span>See approved community locations</span>
+                <a class="tile" href="collection-point.html">
+                    <span class="tile-top"><span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+                    <b>Collection point</b>
+                    <span>Approved community locations</span>
                 </a>
-                <a class="tile tile-3" href="report-disposal.html">
-                    <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg></span>
-                    <b>Report improper disposal</b><span>Tell us about dumped waste</span>
+                <a class="tile" href="report-disposal.html">
+                    <span class="tile-top"><span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4.5h9.5l-1.2 3.2 1.2 3.3H5"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+                    <b>Report improper disposal</b>
+                    <span>Location, photo, and waste type</span>
                 </a>
-                <a class="tile tile-4" href="my-requests.html">
-                    <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-8 0-13 3-13 9a5 5 0 0 0 5 5c6 0 8-6 8-14Z"/><path d="M3 21c3-5 7-8 12-11"/></svg></span>
-                    <b>My requests</b><span>Track pickup status and details</span>
+                <a class="tile" href="my-requests.html">
+                    <span class="tile-top"><span class="tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7.5h10.5V16H3V7.5Z"/><path d="M13.5 10.5H17l3.2 3.2V16H13.5v-5.5Z"/><circle cx="7" cy="17.6" r="1.5"/><circle cx="17.2" cy="17.6" r="1.5"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span></span>
+                    <b>My requests</b>
+                    <span>Special pickup status</span>
                 </a>
             </div>
 
             <div class="two-col dash-bottom">
-                <div class="card list-card">
-                    <div class="card-head"><h2>Recent updates</h2><a class="text-link" href="notifications.html">See all</a></div>
-                    <div id="updatesList"></div>
-                </div>
-                <div class="stack">
-                    <div class="card dashboard-map-card">
-                        <div class="card-head"><h2>Collection locations</h2><a class="text-link" href="collection-point.html">View map</a></div>
-                        <div id="residentMap" class="pin-map" role="application" aria-label="Map of public collection points"></div>
-                        <p class="small-muted">Public collection points in Minglanilla</p>
+                <div class="card dashboard-map-card">
+                    <div class="card-head">
+                        <div>
+                            <p class="dash-card-kicker">LIVE TRACKING</p>
+                            <h2>Track collectors</h2>
+                        </div>
+                        <a class="text-link" href="collection-point.html">Collection points ↗</a>
                     </div>
-                    <div class="card tint">
-                        <h3>Prepare your waste</h3>
-                        <p class="muted" style="margin:6px 0 16px">Tie your bags, rinse containers and flatten boxes before pickup.</p>
-                        <a class="btn btn-light" href="waste-guideline.html">Read the guidelines</a>
+                    <div id="residentMap" class="pin-map" role="application" aria-label="Map of collectors and collection points"></div>
+                    <div class="ww-track-panel">
+                        <button class="ww-track-btn is-primary" type="button" id="residentTrackBtn">Track my collector</button>
+                        <button class="ww-track-btn" type="button" id="residentRouteBtn">Open route</button>
+                    </div>
+                    <p id="residentTrackStatus" class="ww-track-status" role="status">When your collector is on the way, track the truck and open the route for distance.</p>
+                </div>
+
+                <div class="stack dash-right-col">
+                    <div class="card list-card">
+                        <div class="card-head">
+                            <div>
+                                <p class="dash-card-kicker">ACTIVITY</p>
+                                <h2>Recent updates</h2>
+                            </div>
+                            <a class="text-link" href="notifications.html">See all ↗</a>
+                        </div>
+                        <div id="updatesList"></div>
+                    </div>
+
+                    <div class="card tint dash-prep-card">
+                        <div class="dash-prep-copy">
+                            <p class="dash-card-kicker">REMINDER</p>
+                            <h3>Prepare your waste</h3>
+                            <p class="muted">Tie your bags, rinse containers, and flatten boxes before pickup.</p>
+                        </div>
+                        <a class="btn btn-light dash-prep-btn" href="about.html#guidelines">Read guidelines →</a>
                     </div>
                 </div>
             </div>
@@ -125,11 +201,13 @@
 
 <footer class="footer">WASTEWISE © 2026 · Minglanilla, Cebu · Cleaner Communities, Healthier Tomorrow</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <link rel="stylesheet" href="../css/tracker.css?v=20261208f">
     <script src="../js/api-client.js"></script>
-    <script src="../js/map-pin.js"></script>
+    <script src="../js/map-pin.js?v=20261208aj"></script>
+    <script src="../js/tracker.js?v=20261208k"></script>
     <script src="../jsresident/data.js"></script>
     <script src="../jsresident/common.js"></script>
-    <script src="../jsresident/shell.js"></script>
-    <script src="../jsresident/dashboard.js"></script>
+    <script src="../jsresident/shell.js?v=20261208bp"></script>
+    <script src="../jsresident/dashboard.js?v=20261208d"></script>
 </body>
 </html>

@@ -3,183 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1B2B23">
-  <title>Staff desk | WASTEWISE</title>
+  <meta name="theme-color" content="#141c18">
+  <title>Overview | Staff</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css-resident/style.css">
-  <link rel="stylesheet" href="../css-staff/portal.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
 </head>
-<body class="desk-app">
-
+<body class="desk-app desk-local desk-staff page-purok-sub page-staff-overview">
 <header class="navbar">
   <a href="staff.html" class="logo" aria-label="WASTEWISE Home">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/><path d="M18.2 9.5v1.4M16.3 13.4l1.2-.7M20.1 13.4l-1.2-.7" stroke="#F4F7F2" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-    <span>WASTEWISE</span>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
   </a>
-
-  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-    <span></span><span></span><span></span>
-  </button>
-
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-    <a href="staff.html" class="active" aria-current="page">Dashboard</a>
-    <a href="../html-guest/schedules.html">Schedules</a>
-    <button class="nav-extra nav-text" type="button" data-logout>Log out</button>
+    <a href="staff.html" class="active" aria-current="page">Overview</a>
+    <a href="staff-requests.html">Requests</a>
+    <a href="staff-schedule.html">Schedule</a>
+    <a href="staff-collectors.html">Collectors</a>
+    <a href="staff-reports.html">Reports</a>
+    <a href="staff-map.html">Map</a>
   </nav>
-
-  <div class="account-cluster">
-    <div class="account-menu">
-      <button class="account-btn" id="accountBtn" type="button" aria-expanded="false" aria-haspopup="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-          <circle cx="12" cy="8" r="3.2"/>
-          <path d="M5.5 19.2c1.6-3.2 3.8-4.7 6.5-4.7s4.9 1.5 6.5 4.7"/>
-        </svg>
-        <span>Account</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      </button>
-      <div class="account-dropdown" id="accountDropdown">
-        <button type="button" data-logout>Log out</button>
-      </div>
-    </div>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Staff</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
   </div>
 </header>
-
 <main class="content" id="dashboard">
-<section class="portal-hero">
-        <h1>Welcome, <span data-name></span></h1>
-        <p>Review pickup requests, coordinate collection, and monitor progress.</p>
+  <div class="purok-page-head role-top-bar">
+    <div>
+      <p class="portal-kicker">MUNICIPAL DISPATCH CENTER &middot; 19 BARANGAYS</p>
+      <h1>Collection dispatch console</h1>
+      <p class="page-sub"><span id="purokGreeting">Good morning,</span> <span data-name>Staff</span> &mdash; verify approved requests, assign collectors, and monitor active trucks across Minglanilla.</p>
+    </div>
+    <div class="role-top-tools">
+      <form class="purok-search role-inline-search" id="staffSearchForm" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="staffHeroSearch" placeholder="Jump to queue, schedule, crew, map..." aria-label="Search Staff desk">
+      </form>
+      <a class="purok-secondary-cta" href="staff-schedule.html">+ Schedule</a>
+      <a class="purok-primary-cta" href="staff-requests.html">Open queue &rarr;</a>
+    </div>
+  </div>
+
+  <!-- 4-Step Monochrome Operations Pipeline Strip -->
+  <section class="staff-pipeline" aria-label="Dispatch workflow pipeline">
+    <a class="staff-pipe-step" href="staff-requests.html">
+      <span class="pipe-num">01</span>
+      <div>
+        <strong id="statPending">0</strong>
+        <span>Waiting to verify</span>
+      </div>
+    </a>
+    <span class="pipe-sep" aria-hidden="true">&rarr;</span>
+    <a class="staff-pipe-step" href="staff-requests.html">
+      <span class="pipe-num">02</span>
+      <div>
+        <strong id="statAssigned">0</strong>
+        <span>Assigned / on route</span>
+      </div>
+    </a>
+    <span class="pipe-sep" aria-hidden="true">&rarr;</span>
+    <a class="staff-pipe-step" href="staff-requests.html">
+      <span class="pipe-num">03</span>
+      <div>
+        <strong id="statDone">0</strong>
+        <span>Collected</span>
+      </div>
+    </a>
+    <span class="pipe-sep" aria-hidden="true">&middot;</span>
+    <a class="staff-pipe-step" href="staff-reports.html">
+      <span class="pipe-num">04</span>
+      <div>
+        <strong id="statReports">0</strong>
+        <span>Open disposal reports</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Asymmetric Dispatch Command Grid: Dominant Map Left, Live Action Rail Right -->
+  <div class="staff-cmd-grid">
+    <div class="staff-cmd-left">
+      <section class="panel purok-panel track-map-card">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">LIVE MUNICIPAL FLEET</p>
+            <h2>Track collectors</h2>
+          </div>
+          <div class="purok-toolbar">
+            <button class="ww-track-btn is-primary" type="button" id="deskOpenRouteBtn">Open route</button>
+            <button class="ww-track-btn" type="button" id="deskTrackRefresh">Refresh</button>
+          </div>
+        </div>
+        <div id="deskTrackMap" class="pin-map staff-cmd-map" role="application" aria-label="Live collector tracker map"></div>
+        <p id="deskTrackStatus" class="ww-track-status" role="status">Live trucks and assigned stops appear here. Open route shows distance with direction arrows.</p>
       </section>
 
-      <div class="stat-grid management-stats">
-        <div class="stat-card"><strong id="statTotal">0</strong><span>Total pickup requests</span></div>
-        <div class="stat-card"><strong id="statPending">0</strong><span>Pending requests</span></div>
-        <div class="stat-card"><strong id="statCollectors">0</strong><span>Waste collectors</span></div>
-        <div class="stat-card"><strong id="statDone">0</strong><span>Completed pickups</span></div>
-      </div>
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <h2>Quick tools</h2>
+        </div>
+        <div class="staff-mini-grid">
+          <a href="staff-requests.html"><b>Pickup queue</b><span>Verify &amp; assign</span></a>
+          <a href="staff-schedule.html"><b>Schedules</b><span>Publish weekly days</span></a>
+          <a href="staff-collectors.html"><b>Crew roster</b><span>Live availability</span></a>
+          <a href="staff-map.html"><b>Full ops map</b><span>All pins &amp; stops</span></a>
+        </div>
+      </section>
+    </div>
 
-      <nav class="desk-tabs" aria-label="Operations sections">
-        <button type="button" class="desk-tab active" data-desk-tab="overview">Overview</button>
-        <button type="button" class="desk-tab" data-desk-tab="schedules">Schedules</button>
-        <button type="button" class="desk-tab" data-desk-tab="requests">Requests</button>
-        <button type="button" class="desk-tab" data-desk-tab="collectors">Collectors</button>
-        <button type="button" class="desk-tab" data-desk-tab="reports">Reports</button>
-      </nav>
+    <div class="staff-cmd-right">
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">ACTION NEEDED</p>
+            <h2>Verify &amp; dispatch</h2>
+          </div>
+          <a class="purok-link" href="staff-requests.html">All &#8599;</a>
+        </div>
+        <div id="staffQueueFeed" class="purok-feed">
+          <p class="purok-feed-empty">Loading pending dispatch queue&hellip;</p>
+        </div>
+      </section>
 
-      <div class="desk-tab-panel active" data-desk-panel="overview">
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Pickup request records</h2>
-            <button type="button" class="text-link" data-open-tab="requests">Open request queue</button>
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">MUNICIPAL ALERTS</p>
+            <h2>Open disposal reports</h2>
           </div>
-          <div class="table-scroll">
-            <table class="ops-table">
-              <thead><tr><th>Request ID</th><th>Location</th><th>Schedule</th><th>Status</th></tr></thead>
-              <tbody id="recentRequestList"><tr><td colspan="4" class="muted">Loading requests…</td></tr></tbody>
-            </table>
-          </div>
-        </section>
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Operations map</h2>
-            <span class="panel-count">Pickups · disposal · points</span>
-          </div>
-          <div id="opsMap" class="pin-map ops-map"></div>
-          <p class="map-legend">
-            <span class="legend-dot pickup"></span> Pickup
-            <span class="legend-dot overdue"></span> Overdue
-            <span class="legend-dot report"></span> Disposal report
-            <span class="legend-dot point"></span> Collection point
-          </p>
-        </section>
-
-        <section class="panel" id="workloadPanel">
-          <div class="panel-head">
-            <h2>Collector workload</h2>
-          </div>
-          <div id="workloadList"></div>
-        </section>
-      </div>
-
-      <div class="desk-tab-panel" data-desk-panel="schedules">
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Official collection schedules</h2>
-            <span class="panel-count" id="scheduleCount"></span>
-          </div>
-          <form class="form-grid" id="scheduleForm">
-            <label>Service area <input id="schedArea" required placeholder="Purok 1–2, Tungkop"></label>
-            <label>Day of week
-              <select id="schedDay" required>
-                <option>Monday</option>
-                <option>Tuesday</option>
-                <option>Wednesday</option>
-                <option>Thursday</option>
-                <option>Friday</option>
-                <option>Saturday</option>
-                <option>Sunday</option>
-              </select>
-            </label>
-            <label>Waste category
-              <select id="schedCategory" required>
-                <option>Biodegradable</option>
-                <option>Recyclable</option>
-                <option>Residual</option>
-                <option>Bulky waste</option>
-                <option>Yard waste</option>
-                <option>Special waste</option>
-              </select>
-            </label>
-            <label>Time window <input id="schedTime" required placeholder="8:00 AM – 12:00 NN" value="8:00 AM – 12:00 NN"></label>
-            <label class="span-2">Notes <input id="schedNotes" placeholder="Optional guidance for residents"></label>
-            <button class="btn span-2" type="submit">Add schedule</button>
-          </form>
-          <div id="scheduleList" class="schedule-list"></div>
-        </section>
-      </div>
-
-      <div class="desk-tab-panel" data-desk-panel="requests">
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Pickup requests</h2>
-            <span class="panel-count" id="requestCount"></span>
-          </div>
-          <div id="requestList"></div>
-        </section>
-      </div>
-
-      <div class="desk-tab-panel" data-desk-panel="collectors">
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Waste collector records</h2>
-            <span class="panel-count" id="collectorCount">Loading…</span>
-          </div>
-          <div class="table-scroll">
-            <table class="ops-table">
-              <thead><tr><th>Collector</th><th>Assigned area</th><th>Open pickups</th><th>Availability</th></tr></thead>
-              <tbody id="collectorList"><tr><td colspan="4" class="muted">Loading collectors…</td></tr></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <div class="desk-tab-panel" data-desk-panel="reports">
-        <section class="panel">
-          <div class="panel-head">
-            <h2>Disposal reports</h2>
-            <span class="panel-count" id="reportCount"></span>
-          </div>
-          <div id="reportList"></div>
-        </section>
-      </div>
+          <a class="purok-link" href="staff-reports.html">All &#8599;</a>
+        </div>
+        <div id="staffReportsFeed" class="purok-feed">
+          <p class="purok-feed-empty">Loading disposal reports&hellip;</p>
+        </div>
+      </section>
+    </div>
+  </div>
 </main>
-
-<footer class="footer">WASTEWISE © 2026 · Minglanilla, Cebu · Cleaner Communities, Healthier Tomorrow</footer>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../jsresident/shell.js"></script>
+<link rel="stylesheet" href="../css/tracker.css?v=20261208f">
 <script src="../js/api-client.js"></script>
-<script src="../js/map-pin.js"></script>
-<script src="../jsstaff/portal.js"></script>
+<script src="../js/map-pin.js?v=20261208ak"></script>
+<script src="../js/tracker.js?v=20261208k"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208cq"></script>
 </body>
 </html>

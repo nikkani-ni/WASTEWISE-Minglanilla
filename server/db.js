@@ -1,3 +1,10 @@
+/* ================================================================
+   WASTEWISE DATABASE
+   [FILE] Database. Search for [ADJUST]. Full map: ADJUST.txt
+   Purpose: SQLite setup, table definitions, seed data, and data mapping
+   ================================================================ */
+
+/* ---------- 1. Imports and database file setup ---------- */
 const { DatabaseSync } = require("node:sqlite");
 const path = require("path");
 const fs = require("fs");
@@ -24,6 +31,7 @@ function ensureColumn(table, column, ddl) {
   }
 }
 
+/* [ADJUST] Tables. New columns on an existing database also need ensureColumn below. */
 db.exec(`
   PRAGMA foreign_keys = ON;
 
@@ -93,11 +101,23 @@ db.exec(`
     FOREIGN KEY (user_id) REFERENCES users(id)
   );
 
+  CREATE TABLE IF NOT EXISTS collector_locations (
+    collector_id TEXT PRIMARY KEY,
+    lat REAL NOT NULL,
+    lng REAL NOT NULL,
+    heading REAL,
+    accuracy REAL,
+    active INTEGER NOT NULL DEFAULT 1,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (collector_id) REFERENCES users(id)
+  );
+
   CREATE TABLE IF NOT EXISTS disposal_reports (
     id TEXT PRIMARY KEY,
     reporter_id TEXT,
     report_type TEXT NOT NULL,
     place TEXT NOT NULL,
+    responsible_name TEXT DEFAULT '',
     details TEXT DEFAULT '',
     when_seen TEXT,
     photo_url TEXT,
@@ -166,6 +186,7 @@ db.exec(`
   );
 `);
 
+/* [ADJUST] Columns added after the first database file */
 ensureColumn("pickup_requests", "staff_status", "staff_status TEXT DEFAULT 'pending'");
 ensureColumn("pickup_requests", "staff_remark", "staff_remark TEXT DEFAULT ''");
 ensureColumn("pickup_requests", "failed", "failed INTEGER NOT NULL DEFAULT 0");
@@ -173,10 +194,18 @@ ensureColumn("pickup_requests", "failed_reason", "failed_reason TEXT DEFAULT ''"
 ensureColumn("pickup_requests", "proof_url", "proof_url TEXT");
 ensureColumn("pickup_requests", "collected_at", "collected_at TEXT");
 ensureColumn("disposal_reports", "review_note", "review_note TEXT DEFAULT ''");
+ensureColumn("disposal_reports", "responsible_name", "responsible_name TEXT DEFAULT ''");
 ensureColumn("disposal_reports", "reviewed_by", "reviewed_by TEXT");
 ensureColumn("disposal_reports", "reviewed_at", "reviewed_at TEXT");
 ensureColumn("disposal_reports", "resolution", "resolution TEXT DEFAULT ''");
+ensureColumn("collection_schedules", "run_status", "run_status TEXT DEFAULT 'scheduled'");
+ensureColumn("pickup_requests", "payment_session", "payment_session TEXT");
+ensureColumn("pickup_requests", "payment_method", "payment_method TEXT");
+ensureColumn("collector_locations", "place_name", "place_name TEXT DEFAULT ''");
+ensureColumn("collector_locations", "tracking_status", "tracking_status TEXT NOT NULL DEFAULT 'inactive'");
+ensureColumn("collector_locations", "assigned_request_id", "assigned_request_id TEXT");
 
+/* [ADJUST] Waste types shown on forms */
 const WASTE_CATEGORIES = [
   { id: "Biodegradable", examples: "Food scraps, leaves, vegetable waste" },
   { id: "Recyclable", examples: "Plastic bottles, cardboard, metal cans" },
@@ -188,6 +217,7 @@ const WASTE_CATEGORIES = [
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
+/* [SECTION] Overdue rule, status words, row shaping, collector suggestion, dashboard math */
 function isRequestOverdue(row) {
   if (!row || row.cancelled || row.failed || row.stage >= 4) return false;
   const today = new Date().toISOString().slice(0, 10);
@@ -266,12 +296,21 @@ function mapRequest(row) {
   if (row.collector_id) {
     collector = publicUser(db.prepare("SELECT * FROM users WHERE id = ?").get(row.collector_id));
   }
+  let requester = null;
+  if (row.requester_id) {
+    requester = db.prepare("SELECT full_name, email, phone, barangay, role FROM users WHERE id = ?").get(row.requester_id);
+  }
   const overdue = isRequestOverdue(row);
   return {
     id: row.id,
     code: row.code,
     type: row.type,
     requesterId: row.requester_id,
+    requesterName: requester ? requester.full_name : "",
+    requesterEmail: requester ? (requester.email || "") : "",
+    requesterPhone: requester ? (requester.phone || "") : "",
+    requesterBarangay: requester ? (requester.barangay || "") : "",
+    requesterRole: requester ? (requester.role || "") : "",
     wasteType: row.waste_type,
     bags: row.bags,
     date: row.pickup_date,
@@ -292,6 +331,8 @@ function mapRequest(row) {
     collector,
     feeAmount: row.fee_amount,
     feePaid: Boolean(row.fee_paid),
+    paymentMethod: row.payment_method || "",
+    paymentSession: row.payment_session || "",
     barangayStatus: row.barangay_status,
     proofUrl: row.proof_url || null,
     collectedAt: row.collected_at || null,
@@ -309,6 +350,7 @@ function mapSchedule(row) {
     wasteCategory: row.waste_category,
     timeWindow: row.time_window,
     notes: row.notes || "",
+    runStatus: row.run_status === "on_the_way" || row.run_status === "collected" ? row.run_status : "scheduled",
     active: Boolean(row.active),
     createdBy: row.created_by,
     createdAt: row.created_at,
@@ -322,6 +364,7 @@ function mapDisposalReport(row) {
     id: row.id,
     reportType: row.report_type,
     place: row.place,
+    responsibleName: row.responsible_name || "",
     details: row.details,
     whenSeen: row.when_seen,
     photoUrl: row.photo_url,
@@ -466,6 +509,7 @@ function findRecurringDisposal(lat, lng, place) {
   return { recurring: count >= 2, count, radiusKm: 0.15 };
 }
 
+/* ---------- [ADJUST] 2. Seed data: demo accounts (password demo1234) and starter pins ---------- */
 function seedIfEmpty() {
   const count = db.prepare("SELECT COUNT(*) AS c FROM users").get().c;
   if (count > 0) return;
@@ -529,10 +573,7 @@ function seedIfEmpty() {
     VALUES (?, ?, ?, ?, ?, ?, 1, 'user-staff', ?, ?)
   `);
   const scheduleSeed = [
-    ["sched-1", "Purok 1–2, Tungkop", "Monday", "Biodegradable", "8:00 AM – 12:00 NN", "Bring sealed wet waste to the collection point."],
-    ["sched-2", "Purok 3–4, Tungkop", "Wednesday", "Recyclable", "8:00 AM – 12:00 NN", "Flatten boxes; rinse bottles and cans."],
-    ["sched-3", "Purok 5–6, Tungkop", "Friday", "Residual", "8:00 AM – 12:00 NN", "Residual only — no bulky items on this day."],
-    ["sched-4", "All Tungkop", "Saturday", "Yard waste", "7:00 AM – 11:00 AM", "Bundle branches; no special/hazardous waste."]
+    ["sched-3", "Purok 5–6, Tungkop", "Friday", "Residual", "8:00 AM – 12:00 NN", "Residual only — no bulky items on this day."]
   ];
   for (const s of scheduleSeed) {
     scheduleInsert.run(s[0], s[1], s[2], s[3], s[4], s[5], now, now);
@@ -549,18 +590,37 @@ function seedSchedulesIfEmpty() {
     VALUES (?, ?, ?, ?, ?, ?, 1, 'user-staff', ?, ?)
   `);
   const scheduleSeed = [
-    ["sched-1", "Purok 1–2, Tungkop", "Monday", "Biodegradable", "8:00 AM – 12:00 NN", "Bring sealed wet waste to the collection point."],
-    ["sched-2", "Purok 3–4, Tungkop", "Wednesday", "Recyclable", "8:00 AM – 12:00 NN", "Flatten boxes; rinse bottles and cans."],
-    ["sched-3", "Purok 5–6, Tungkop", "Friday", "Residual", "8:00 AM – 12:00 NN", "Residual only — no bulky items on this day."],
-    ["sched-4", "All Tungkop", "Saturday", "Yard waste", "7:00 AM – 11:00 AM", "Bundle branches; no special/hazardous waste."]
+    ["sched-3", "Purok 5–6, Tungkop", "Friday", "Residual", "8:00 AM – 12:00 NN", "Residual only — no bulky items on this day."]
   ];
   for (const s of scheduleSeed) {
     scheduleInsert.run(s[0], s[1], s[2], s[3], s[4], s[5], now, now);
   }
 }
 
+function seedAdminIfMissing() {
+  const existing = db.prepare("SELECT id FROM users WHERE role = 'Admin' OR email = 'admin@wastewise.com'").get();
+  if (existing) return;
+  const now = new Date().toISOString();
+  const hash = bcrypt.hashSync("demo1234", 10);
+  db.prepare(`
+    INSERT INTO users (id, full_name, email, phone, password_hash, role, barangay, address, bio, email_verified, created_at)
+    VALUES (?, ?, ?, ?, ?, 'Admin', ?, ?, ?, 1, ?)
+  `).run(
+    "user-admin",
+    "System Admin",
+    "admin@wastewise.com",
+    "09171110000",
+    hash,
+    "Municipal",
+    "Municipal Hall, Minglanilla",
+    "System administrator",
+    now
+  );
+}
+
 seedIfEmpty();
 seedSchedulesIfEmpty();
+seedAdminIfMissing();
 
 module.exports = {
   db,

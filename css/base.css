@@ -1,4 +1,4 @@
-/* WASTEWISE - shared styles for every landing page: colors, navbar, buttons, footer, hero illustration */
+/* [FILE] Shared landing styles. [ADJUST] Colors and fonts are the :root block below. Full map: ADJUST.txt */
 :root {
     --green: #1E2F27;
     --dark-green: #15241E;
@@ -61,7 +61,7 @@ a {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: #1E2F27;
+    background: #719c55;
     color: var(--white);
     border-bottom: 1px solid #15241E;
 }
@@ -354,7 +354,7 @@ a {
         flex-direction: column;
         align-items: stretch;
         gap: 2px;
-        background: #78966A;
+        background: #719c55;
         box-shadow: 0 14px 24px rgba(33, 76, 61, .2);
     }
 
@@ -391,7 +391,7 @@ body {
     background: #F8FAF7;
     background-image: none;
 }
-.navbar { background: #649263; color: #fff; border: 0; }
+.navbar { background: #719c55; color: #fff; border: 0; }
 .logo { color: #fff; }
 .nav-links a { color: rgba(255,255,255,.86); }
 .nav-links a:hover, .nav-links a.active { color: #fff; border-bottom-color: #fff; }

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Disposal reports | Purok head</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-purok page-purok-sub page-purok-reports">
+<header class="navbar">
+  <a href="purok.html" class="logo" aria-label="WASTEWISE Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="purok.html">Overview</a>
+    <a href="purok-schedule.html">Schedule</a>
+    <a href="purok-request.html">New pickup</a>
+    <a href="purok-requests.html">Requests</a>
+    <a href="purok-reports.html" class="active" aria-current="page">Reports</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Purok head</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content">
+  <div class="purok-page-head">
+    <div>
+      <p class="portal-kicker">PUROK REPORTS &middot; <span data-barangay>MINGLANILLA</span></p>
+      <h1>Improper disposal</h1>
+      <p class="page-sub">View disposal reports strictly within your purok, sitio, or subdivision, or log an incident for barangay review.</p>
+    </div>
+    <a class="purok-secondary-cta" href="purok.html">&larr; Back to overview</a>
+  </div>
+
+  <section class="purok-sub-kpis" aria-label="Report summary">
+    <div class="purok-sub-kpi"><span>In your purok</span><strong id="repTotalCount">0</strong></div>
+    <div class="purok-sub-kpi is-warn"><span>Open / Reviewing</span><strong id="repOpenCount">0</strong></div>
+    <div class="purok-sub-kpi is-done"><span>Resolved</span><strong id="repDoneCount">0</strong></div>
+  </section>
+
+  <div class="purok-sub-split">
+    <section class="panel purok-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Purok disposal reports</h2>
+          <span class="panel-count" id="reportCount"></span>
+        </div>
+        <div class="purok-toolbar">
+          <div class="list-filters">
+            <button type="button" class="active" data-report-view="all" aria-pressed="true">All</button>
+            <button type="button" data-report-view="open" aria-pressed="false">Open</button>
+            <button type="button" data-report-view="done" aria-pressed="false">Resolved</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="purok-rep-filterbar">
+        <div class="purok-rep-place-wrap">
+          <label for="purokRepPlaceFilter">Purok / sitio / subdivision</label>
+          <select id="purokRepPlaceFilter" aria-label="Filter by purok, sitio, or subdivision">
+            <option value="">All puroks in barangay</option>
+          </select>
+        </div>
+        <div class="purok-rep-search-wrap">
+          <label for="purokRepSearch">Search reports</label>
+          <input id="purokRepSearch" class="purok-filter-input" type="search" placeholder="Search landmark, waste type, note...">
+        </div>
+      </div>
+
+      <div id="reportList"></div>
+    </section>
+
+    <aside class="purok-sub-aside purok-sticky-aside">
+      <section class="panel purok-panel">
+        <p class="purok-card-kicker">REPORT AN INCIDENT</p>
+        <h2 class="purok-aside-title">File purok disposal report</h2>
+        <p class="page-sub">Select your purok, sitio, or subdivision and log the issue directly to the barangay review queue.</p>
+        <form id="purokQuickReportForm" class="purok-quick-report">
+          <label>Purok or sitio / subdivision
+            <select id="pRepPlacePick" required>
+              <option value="">Select a purok, sitio, or subdivision</option>
+            </select>
+          </label>
+          <label>Exact street / landmark <span class="purok-opt-tag">(optional)</span>
+            <input id="pRepPlace" type="text" placeholder="e.g., Corner chapel or near main gate">
+          </label>
+          <label>Issue type
+            <select id="pRepType" required>
+              <option value="Illegal dumping">Illegal dumping</option>
+              <option value="Overflowing bin / heap">Overflowing bin / heap</option>
+              <option value="Unsegregated waste">Unsegregated waste</option>
+              <option value="Blocked drainage waste">Blocked drainage waste</option>
+              <option value="Open burning">Open burning</option>
+            </select>
+          </label>
+          <label>Details
+            <textarea id="pRepDetails" rows="3" required placeholder="Describe the volume, waste type, or landmark..."></textarea>
+            <div class="purok-rep-chips" id="pRepQuickChips" aria-label="Quick detail tags">
+              <button type="button" data-rep-chip="Blocking roadside / sidewalk.">Blocking sidewalk</button>
+              <button type="button" data-rep-chip="Foul odor and health hazard.">Foul odor</button>
+              <button type="button" data-rep-chip="Near school, chapel, or market.">Near landmark</button>
+              <button type="button" data-rep-chip="Needs truck cleanup crew.">Needs truck</button>
+            </div>
+          </label>
+          <label>Photo evidence <span class="purok-opt-tag">(optional)</span>
+            <span class="purok-file-drop">
+              <input id="pRepPhoto" type="file" accept="image/*">
+              <span id="pRepPhotoName">Choose a photo (JPG, PNG, WebP)</span>
+            </span>
+          </label>
+          <button class="purok-primary-cta purok-cta-full" type="submit">Submit disposal report</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/api-client.js"></script>
+<script src="../js/minglanilla-places.js"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208cm"></script>
+</body>
+</html>

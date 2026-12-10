@@ -1,6 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
+/* [ADJUST] Login page colors. Register imports this file. Full map: ADJUST.txt */
 :root {
     --green: #1E2F27;
     --dark-green: #15241E;
@@ -521,10 +522,6 @@ footer {
         display: flex;
     }
 
-    .nav-links.open {
-        display: flex;
-    }
-
     .nav-links a {
         width: 100%;
         padding: 11px 12px;
@@ -597,6 +594,7 @@ footer {
         font-size: 11px;
     }
 }
+/* [ADJUST] These login colors win over the :root at the top of this file. */
 :root {
     --green: #4F8B55;
     --dark-green: #3D7444;

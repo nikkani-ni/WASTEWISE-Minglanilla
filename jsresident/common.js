@@ -1,4 +1,6 @@
-// WASTE WISE helpers used by resident + staff pages
+/* [FILE] Shared resident helpers: dates, badges, toasts, profile fill.
+   [ADJUST] Badge words — statusOf and statusLabel
+   Full map: ADJUST.txt */
 
 function $(id) { return document.getElementById(id); }
 
@@ -20,6 +22,7 @@ function toISODate(d) {
 
 function bagsText(n) { return n + (n === 1 ? " bag" : " bags"); }
 
+/* [ADJUST] Which badge a request gets */
 function statusOf(r) {
     if (r.staffStatus === "rejected" || (r.cancelled && r.staffStatus === "rejected")) { return "cancelled"; }
     if (r.cancelled) { return "cancelled"; }
@@ -128,6 +131,13 @@ async function saveUserProfile(changes) {
 
 function fillPage() {
     if (!user) return;
+    if (user.guest) {
+        document.querySelectorAll("[data-name]").forEach(function (item) { item.textContent = "Not signed in"; });
+        document.querySelectorAll("[data-initials]").forEach(function (item) { item.textContent = "—"; });
+        document.querySelectorAll("[data-email], [data-phone]").forEach(function (item) { item.textContent = "Not provided"; });
+        document.querySelectorAll("[data-address]").forEach(function (item) { item.textContent = "Barangay, street, and purok are saved after you sign in"; });
+        return;
+    }
     var hasEmail = (user.email || "").indexOf("@") !== -1;
     var phone = user.phone || (!hasEmail && user.email) || "Not provided";
     var email = hasEmail ? user.email : "Not provided";

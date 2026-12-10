@@ -3,86 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1B2B23">
-  <title>Barangay review | WASTEWISE</title>
+  <meta name="theme-color" content="#141c18">
+  <title>Overview | Barangay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css-resident/style.css">
-  <link rel="stylesheet" href="../css-staff/portal.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
 </head>
-<body class="desk-app">
-
+<body class="desk-app desk-local desk-barangay page-purok-sub page-brgy-overview">
 <header class="navbar">
   <a href="barangay.html" class="logo" aria-label="WASTEWISE Home">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/><path d="M18.2 9.5v1.4M16.3 13.4l1.2-.7M20.1 13.4l-1.2-.7" stroke="#F4F7F2" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-    <span>WASTEWISE</span>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
   </a>
-
-  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-    <span></span><span></span><span></span>
-  </button>
-
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-    <a href="barangay.html" class="active" aria-current="page">Dashboard</a>
-    <a href="../html-guest/schedules.html">Schedules</a>
-    <button class="nav-extra nav-text" type="button" data-logout>Log out</button>
+    <a href="barangay.html" class="active" aria-current="page">Overview</a>
+    <a href="barangay-review.html">Review</a>
+    <a href="barangay-requests.html">Requests</a>
+    <a href="barangay-reports.html">Reports</a>
+    <a href="barangay-schedule.html">Schedule</a>
   </nav>
-
-  <div class="account-cluster">
-    <div class="account-menu">
-      <button class="account-btn" id="accountBtn" type="button" aria-expanded="false" aria-haspopup="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-          <circle cx="12" cy="8" r="3.2"/>
-          <path d="M5.5 19.2c1.6-3.2 3.8-4.7 6.5-4.7s4.9 1.5 6.5 4.7"/>
-        </svg>
-        <span>Account</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
-      </button>
-      <div class="account-dropdown" id="accountDropdown">
-        <button type="button" data-logout>Log out</button>
-      </div>
-    </div>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Barangay official</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
   </div>
 </header>
-
 <main class="content" id="dashboard">
-<section class="portal-hero">
-        <h1>Pickup request review</h1>
-        <p>Confirm pinned locations, then forward approved regular pickups to staff.</p>
-      </section>
+  <div class="purok-page-head role-top-bar">
+    <div>
+      <p class="portal-kicker">BARANGAY OVERSIGHT DESK &middot; <span data-barangay>MINGLANILLA</span></p>
+      <h1><span id="purokGreeting">Good morning,</span> <span data-name>Barangay Official</span></h1>
+      <p class="page-sub">Verify pinned pickup locations, monitor approved runs, and act on disposal reports within your barangay.</p>
+    </div>
+    <div class="role-top-tools">
+      <form class="purok-search role-inline-search" id="brgySearchForm" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="brgyHeroSearch" placeholder="Jump to review, requests, reports..." aria-label="Search Barangay desk">
+      </form>
+      <a class="purok-primary-cta" href="barangay-review.html">Review queue &rarr;</a>
+    </div>
+  </div>
 
-      <div class="stat-grid">
-        <div class="stat-card"><strong id="statTotal">0</strong><span>Total requests</span></div>
-        <div class="stat-card"><strong id="statOpen">0</strong><span>Open</span></div>
-        <div class="stat-card"><strong id="statDone">0</strong><span>Completed</span></div>
-      </div>
-      <section class="workflow-strip review-strip" aria-label="Barangay review process">
-        <h2>Review and confirm collection location</h2>
-        <ol><li><b>Review request</b><span>Check the submitted details</span></li><li><b>Confirm location</b><span>Verify the map pin</span></li><li><b>Forward request</b><span>Send approved pickups to staff</span></li></ol>
-      </section>
+  <!-- Clean Monochrome 4-Column Summary Strip -->
+  <section class="brgy-stat-strip" aria-label="Barangay metrics">
+    <a class="brgy-stat-cell" href="barangay-review.html">
+      <span class="brgy-stat-label">Waiting for review</span>
+      <strong id="statWaiting">0</strong>
+      <span class="brgy-stat-sub">Location check required</span>
+    </a>
+    <a class="brgy-stat-cell" href="barangay-requests.html">
+      <span class="brgy-stat-label">Approved &amp; active</span>
+      <strong id="statMoving">0</strong>
+      <span class="brgy-stat-sub">Forwarded to staff</span>
+    </a>
+    <a class="brgy-stat-cell" href="barangay-requests.html">
+      <span class="brgy-stat-label">Collected</span>
+      <strong id="statDone">0</strong>
+      <span class="brgy-stat-sub">Completed runs</span>
+    </a>
+    <a class="brgy-stat-cell" href="barangay-reports.html">
+      <span class="brgy-stat-label">Open reports</span>
+      <strong id="statReports">0</strong>
+      <span class="brgy-stat-sub">Disposal issues</span>
+    </a>
+  </section>
 
-      <section class="panel" id="requestPanel">
+  <!-- 2-Column Oversight Split: Queues Left, Live Map & Shortcuts Right -->
+  <div class="brgy-ov-grid">
+    <div class="brgy-ov-main">
+      <section class="panel purok-panel">
         <div class="panel-head">
-          <h2>Waiting for review</h2>
-          <span class="panel-count" id="requestCount"></span>
+          <div>
+            <p class="purok-card-kicker">LOCATION CHECK</p>
+            <h2>Pending review queue</h2>
+          </div>
+          <a class="purok-link" href="barangay-review.html">Open inbox &#8599;</a>
         </div>
-        <div id="requestList"></div>
+        <div id="brgyPendingFeed" class="purok-feed">
+          <p class="purok-feed-empty">Loading pending requests&hellip;</p>
+        </div>
       </section>
 
-      <section class="panel" id="reportPanel">
+      <section class="panel purok-panel">
         <div class="panel-head">
-          <h2>Disposal reports</h2>
-          <span class="panel-count" id="reportCount"></span>
+          <div>
+            <p class="purok-card-kicker">COMMUNITY ALERTS</p>
+            <h2>Open disposal reports</h2>
+          </div>
+          <a class="purok-link" href="barangay-reports.html">Manage reports &#8599;</a>
         </div>
-        <div id="reportList"></div>
+        <div id="brgyReportsFeed" class="purok-feed">
+          <p class="purok-feed-empty">Loading barangay reports&hellip;</p>
+        </div>
       </section>
+
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">PUBLISHED RUNS</p>
+            <h2>Barangay collection schedule</h2>
+          </div>
+          <a class="purok-link" href="barangay-schedule.html">Full schedule &#8599;</a>
+        </div>
+        <div id="brgySchedFeed" class="purok-feed">
+          <p class="purok-feed-empty">Loading published collection days&hellip;</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="brgy-ov-side">
+      <section class="panel purok-panel track-map-card">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">LIVE TRACKING</p>
+            <h2>Collectors in area</h2>
+          </div>
+          <div class="purok-toolbar">
+            <button class="ww-track-btn is-primary" type="button" id="deskOpenRouteBtn">Open route</button>
+            <button class="ww-track-btn" type="button" id="deskTrackRefresh">Refresh</button>
+          </div>
+        </div>
+        <div id="deskTrackMap" class="pin-map brgy-compact-map" role="application" aria-label="Live collector tracker map"></div>
+        <p id="deskTrackStatus" class="ww-track-status" role="status">Live trucks and assigned stops appear here.</p>
+      </section>
+
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <h2>Desk shortcuts</h2>
+        </div>
+        <div class="role-shortcut-list">
+          <a href="barangay-review.html"><span>Review pickup inbox</span><span>&rarr;</span></a>
+          <a href="barangay-requests.html"><span>All barangay requests</span><span>&rarr;</span></a>
+          <a href="barangay-reports.html"><span>Resolve disposal reports</span><span>&rarr;</span></a>
+          <a href="barangay-schedule.html"><span>Published collection days</span><span>&rarr;</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
 </main>
-
-<footer class="footer">WASTEWISE © 2026 · Minglanilla, Cebu · Cleaner Communities, Healthier Tomorrow</footer>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../jsresident/shell.js"></script>
+<link rel="stylesheet" href="../css/tracker.css?v=20261208f">
 <script src="../js/api-client.js"></script>
-<script src="../jsstaff/portal.js"></script>
+<script src="../js/map-pin.js?v=20261208ak"></script>
+<script src="../js/tracker.js?v=20261208k"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208cp"></script>
 </body>
 </html>

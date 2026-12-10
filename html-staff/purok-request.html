@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Create pickup | Purok head</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-purok page-purok-sub page-purok-request">
+<header class="navbar">
+  <a href="purok.html" class="logo" aria-label="WASTEWISE Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="purok.html">Overview</a>
+    <a href="purok-schedule.html">Schedule</a>
+    <a href="purok-request.html" class="active" aria-current="page">New pickup</a>
+    <a href="purok-requests.html">Requests</a>
+    <a href="purok-reports.html">Reports</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Purok head</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content">
+  <div class="purok-page-head">
+    <div>
+      <p class="portal-kicker">REGULAR PICKUP &middot; <span data-barangay>MINGLANILLA</span></p>
+      <h1>Create a pickup</h1>
+      <p class="page-sub">Choose your purok, sitio, or subdivision, set the date and time, then verify the red map pin.</p>
+    </div>
+    <a class="purok-secondary-cta" href="purok-requests.html">View requests &rarr;</a>
+  </div>
+
+  <section class="panel purok-panel">
+    <form class="regular-request-form" id="regularForm">
+      <div class="regular-form-layout">
+        <div class="regular-fields">
+          <select id="barangayPick" hidden aria-hidden="true"></select>
+          <label class="span-2">Purok or sitio / subdivision
+            <select id="placePick" required disabled><option value="">Loading puroks &amp; subdivisions...</option></select>
+          </label>
+          <label>Pickup date
+            <input id="date" type="date" required>
+            <div class="purok-date-presets" aria-label="Quick date presets">
+              <button type="button" data-quick-date="1">Tomorrow</button>
+              <button type="button" data-quick-date="2">In 2 days</button>
+              <button type="button" data-quick-date="7">Next week</button>
+            </div>
+          </label>
+          <label>Pickup time
+            <select id="time" required><option>8:00 AM – 10:00 AM</option><option>10:00 AM – 12:00 NN</option><option>1:00 PM – 3:00 PM</option></select>
+          </label>
+          <label class="span-2">Waste type
+            <select id="wasteType" required><option>Biodegradable</option><option>Recyclable</option><option>Residual</option><option>Bulky waste</option><option>Yard waste</option><option>Special waste</option></select>
+          </label>
+          <label class="span-2">Note
+            <textarea id="note" rows="3" placeholder="Gate, landmark, or how the waste will be set out (optional)"></textarea>
+            <div class="purok-date-presets" id="purokNoteChips" aria-label="Quick note presets">
+              <button type="button" data-quick-note="Bags stacked by main gate.">By main gate</button>
+              <button type="button" data-quick-note="Placed at sitio corner landmark.">At sitio corner</button>
+              <button type="button" data-quick-note="Heavy load, extra crew helpful.">Heavy load</button>
+              <button type="button" data-quick-note="Segregated into labeled sacks.">Segregated sacks</button>
+            </div>
+          </label>
+        </div>
+        <div class="regular-map">
+          <div class="purok-map-box">
+            <span class="map-hint">The red pin moves when you choose a place. Drag it if the pickup point needs to be more exact.</span>
+            <div id="pinMap" class="pin-map"></div>
+          </div>
+          <div class="purok-req-summary" id="purokReqSummary" aria-live="polite">
+            <h3>Pickup summary</h3>
+            <dl>
+              <div><dt>Area</dt><dd id="pSumArea">&mdash;</dd></div>
+              <div><dt>Schedule</dt><dd id="pSumWhen">&mdash;</dd></div>
+              <div><dt>Waste type</dt><dd id="pSumWaste">Biodegradable</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="purok-form-foot">
+        <button class="btn submit-request" type="submit">Send pickup request</button>
+      </div>
+    </form>
+  </section>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/api-client.js"></script>
+<script src="../js/minglanilla-places.js"></script>
+<script src="../js/map-pin.js?v=20261208ak"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208cn"></script>
+</body>
+</html>

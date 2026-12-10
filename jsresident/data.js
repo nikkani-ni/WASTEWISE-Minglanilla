@@ -1,6 +1,8 @@
-// WASTE WISE (resident + shared) — loads your stuff from the server brain
-var TIME_SLOTS = ["8:00 AM – 10:00 AM", "10:00 AM – 12:00 NN", "1:00 PM – 3:00 PM"];
-var SPECIAL_FEE = 150;
+/* [FILE] Resident session, pickup times, and the fee shown on the form.
+   [ADJUST] TIME_SLOTS and SPECIAL_FEE (keep SPECIAL_FEE equal to server/index.js)
+   Full map: ADJUST.txt */
+var TIME_SLOTS = ["8:00 AM – 10:00 AM", "10:00 AM – 12:00 NN", "1:00 PM – 3:00 PM"]; /* [ADJUST] Pickup time choices */
+var SPECIAL_FEE = 200; /* [ADJUST] Fee shown on the form. Must match SPECIAL_FEE in server/index.js */
 
 function getLoggedInUser() {
     return window.WWApi ? WWApi.getUser() : null;
@@ -11,10 +13,8 @@ var needsAuth = !/\/html\/(home|about|contact|login|register)\.html$/i.test(loca
     && !/guest-/i.test(location.pathname)
     && location.pathname.indexOf("/html-guest/") === -1;
 
-if (needsAuth && (user === null || !(window.WWApi && WWApi.getToken()))) {
-    document.documentElement.style.visibility = "hidden";
-    window.location.replace("../html/login.html");
-    user = { id: "guest", fullName: "Guest", email: "", phone: "", role: "Resident" };
+if (!user || !(window.WWApi && WWApi.getToken())) {
+    user = { id: "guest", fullName: "", email: "", phone: "", role: "Resident", guest: true };
 }
 
 var data = {
@@ -51,6 +51,7 @@ function mapApiRequest(r) {
         pinLabel: r.pinLabel || "",
         feeAmount: r.feeAmount,
         feePaid: Boolean(r.feePaid),
+        paymentMethod: r.paymentMethod || "",
         barangayStatus: r.barangayStatus
     };
 }
@@ -76,8 +77,12 @@ async function whenDataReady(callback) {
     } catch (e) {
         console.warn("Could not refresh data", e);
     }
-    if (typeof callback === "function") callback();
-    document.dispatchEvent(new CustomEvent("ww-data-ready"));
+    function publish() {
+        if (typeof callback === "function") callback();
+        document.dispatchEvent(new CustomEvent("ww-data-ready"));
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", publish);
+    else publish();
 }
 
 whenDataReady();

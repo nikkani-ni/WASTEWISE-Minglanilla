@@ -1,0 +1,73 @@
+WASTEWISE — where to change things
+Search the project for [ADJUST]. Every labeled spot is something you can edit
+without hunting through the whole file.
+
+LOOK (colors, type, spacing)
+  Landing page colors .............. css/home.css          (the :root block)
+  Landing page layout .............. css/landing-final.css (sections already named)
+  Landing report form .............. css/home-report.css
+  Shared landing colors ............ css/base.css          (the :root block)
+  Login look ....................... css/login.css
+  Register look .................... css/register.css      (imports login.css)
+  About look ....................... css/about.css
+  Contact look ..................... css/contact.css
+  Type size and shared palette ..... css/text-system.css   (the :root block)
+  Top menu ......................... css/site-nav.css
+  Resident + desk shell ............ css-resident/style.css
+                                     First :root is the base.
+                                     Second :root (near the bottom) is the one that wins.
+  One resident page only ........... css-resident/<page>.css
+  Staff / purok / barangay / collector desks
+                                   css-staff/portal.css
+  Guest schedule board ............. css/guest-schedules.css
+  Guest report form ................ css/guest-report.css
+
+WORDS ON THE PAGE
+  Landing copy ..................... html/home.html        (sections are labeled)
+  Other pages ...................... the matching html file
+                                     Each page has an [ADJUST] note under <head>
+                                     naming its CSS and JS.
+
+MENUS
+  Resident sidebar ................. jsresident/shell.js   [ADJUST] Resident sidebar links
+  Staff, purok, barangay, collector  jsresident/shell.js   [ADJUST] desk menu links
+  Landing menu open/close .......... js/home.js
+
+MONEY, TIMES, WASTE TYPES
+  Special pickup fee (saved) ....... server/index.js       SPECIAL_FEE
+  Special pickup fee (shown) ....... jsresident/data.js    SPECIAL_FEE
+                                     Keep those two numbers the same.
+  Pickup time choices .............. jsresident/data.js    TIME_SLOTS
+  Waste type list .................. server/db.js          WASTE_CATEGORIES
+  Demo accounts and password ....... server/db.js          seedIfEmpty (password demo1234)
+  Starter collection days .......... server/db.js          seedSchedulesIfEmpty
+
+ACCOUNTS AND EMAIL
+  Register, login, OTP routes ...... server/index.js       section Auth
+  Password rules ................... server/index.js       isValidPassword
+  Gmail code email text ............ server/mail.js
+  Gmail address and app password ... server/.env           (not in git)
+
+PICKUPS AND REPORTS
+  Request buttons on staff desks ... jsstaff/portal.js     buildActions
+  Ops map pin colors ............... jsstaff/portal.js     loadOpsMap
+  Status badge words ............... jsresident/common.js  statusOf / statusLabel
+  Server status words .............. server/db.js          statusLabel
+  Pickup routes (pay, verify,
+    assign, collect, cancel) ....... server/index.js       section Pickup requests
+  Disposal reports ................. server/index.js       section Reports
+  Official collection days ......... server/index.js       section Schedules
+  Dashboard counts and ops map ..... server/index.js       section Dashboard & GIS
+
+MAP
+  Town boundary shape .............. data/minglanilla-boundary.geojson
+  "Is this pin inside town?" ....... server/location.js
+  Map on the page .................. js/map-pin.js
+
+DATABASE SHAPE
+  Tables ........................... server/db.js          the CREATE TABLE block
+  Columns added later .............. server/db.js          ensureColumn calls
+
+SERVER
+  Port and host .................... server/index.js       PORT and HOST
+  Start command .................... server folder, npm start

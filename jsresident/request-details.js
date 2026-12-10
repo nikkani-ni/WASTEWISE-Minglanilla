@@ -1,3 +1,4 @@
+/* [FILE] One resident request. Full map: ADJUST.txt */
 var id = new URLSearchParams(window.location.search).get("id");
 var request = null;
 
@@ -22,7 +23,11 @@ function showRequest() {
     $("dNote").textContent = request.note || "";
 
     if ($("dFee")) {
-        $("dFee").textContent = request.feePaid ? ("Paid ₱" + request.feeAmount) : ("Unpaid ₱" + (request.feeAmount || SPECIAL_FEE));
+        $("dFee").textContent = request.feePaid
+            ? ("Paid ₱" + request.feeAmount)
+            : (request.paymentMethod === "cash"
+                ? ("Cash on pickup · Unpaid ₱" + (request.feeAmount || SPECIAL_FEE))
+                : ("Unpaid ₱" + (request.feeAmount || SPECIAL_FEE)));
     }
     if ($("dCollector")) {
         $("dCollector").textContent = request.collector || "Not assigned yet";
@@ -58,8 +63,8 @@ function showRequest() {
     }
 
     $("cancelBtn").classList.toggle("hide", request.cancelled || request.stage !== 0);
-    if ($("payBtn")) {
-        $("payBtn").classList.toggle("hide", request.cancelled || request.feePaid || request.type === "regular");
+    if ($("payActions")) {
+        $("payActions").classList.toggle("hide", request.cancelled || request.feePaid || request.type === "regular");
     }
 
     if ($("route")) {
@@ -73,13 +78,56 @@ function showRequest() {
 
     if (request.lat && request.lng && window.WWMap) {
         WWMap.ready(function () {
-            WWMap.createPinMap({
+            var mapApi = WWMap.createPinMap({
                 el: "detailMap",
                 interactive: false,
                 lat: request.lat,
                 lng: request.lng,
-                center: [request.lat, request.lng]
+                center: [request.lat, request.lng],
+                darkBase: true,
+                placeLabels: true,
+                showAttribution: false
             });
+            if (!window.WWTrack || !mapApi || !mapApi.map) return;
+            var track = WWTrack.attach(mapApi.map, {
+                statusEl: "detailTrackStatus",
+                emptyText: "Collector is not sharing a live location yet.",
+                fit: false
+            });
+            var trackBtn = document.getElementById("detailTrackBtn");
+            var routeBtn = document.getElementById("detailRouteBtn");
+            function openDetailRoute() {
+                var list = track.getCollectors();
+                var match = list.find(function (c) {
+                    return (c.jobs || []).some(function (j) {
+                        return String(j.id) === String(request.dbId || request.id) || String(j.code) === String(request.id);
+                    });
+                }) || list[0];
+                if (match && match.lat != null && match.lng != null) {
+                    track.openRoute({
+                        fromLat: match.lat,
+                        fromLng: match.lng,
+                        toLat: request.lat,
+                        toLng: request.lng,
+                        requestId: request.dbId || request.id,
+                        collectorId: match.collectorId,
+                        label: (match.fullName || "Collector") + " → stop"
+                    });
+                    return;
+                }
+                var stLabel = match && match.trackingStatusLabel ? match.trackingStatusLabel : "Inactive";
+                track.setStatus("Collector GPS: " + stLabel + " — live route will appear once the collector shares their GPS location.");
+            }
+            if (trackBtn) {
+                trackBtn.addEventListener("click", async function () {
+                    await track.refresh();
+                    var mapEl = document.getElementById("detailMap") || document.querySelector(".pin-map");
+                    if (mapEl) mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                    openDetailRoute();
+                });
+            }
+            if (routeBtn) routeBtn.addEventListener("click", openDetailRoute);
+            if (request.stage >= 2 && !request.cancelled) track.refresh();
         });
     }
 }
@@ -111,19 +159,59 @@ document.addEventListener("ww-data-ready", function () {
         showToast("Request cancelled");
     });
 
-    if ($("payBtn")) {
-        $("payBtn").addEventListener("click", async function () {
-            var result = await WWApi.api("/api/requests/" + encodeURIComponent(request.dbId || request.id) + "/pay", { method: "POST", body: {} });
+    if ($("payActions")) {
+        $("payActions").addEventListener("click", async function (event) {
+            var button = event.target.closest("[data-method]");
+            if (!button) return;
+            button.disabled = true;
+            var result = await WWApi.api("/api/requests/" + encodeURIComponent(request.dbId || request.id) + "/pay", {
+                method: "POST",
+                body: { method: button.getAttribute("data-method"), page: "request-details.html" }
+            });
+            button.disabled = false;
             if (!result.ok) {
-                showToast(result.error || "Payment failed");
+                showToast(result.error || "Could not start payment");
                 return;
             }
-            await refreshData();
-            request = findRequest(id);
-            showRequest();
-            showToast("Demo payment recorded");
+            if (result.paid || result.cashPending) {
+                await refreshData();
+                request = findRequest(id);
+                showRequest();
+                showToast(result.cashPending ? "Cash on pickup selected — collector will mark paid upon receiving cash" : "Payment recorded");
+                return;
+            }
+            if (result.checkoutUrl && result.hosted) {
+                window.location.href = result.checkoutUrl;
+                return;
+            }
+            if (result.checkoutUrl) {
+                window.open(result.checkoutUrl, "_blank", "noopener");
+                showToast(button.getAttribute("data-method") === "gcash" ? "GCash is open in a new tab." : "PayMongo is open in a new tab.");
+            }
         });
     }
+
+    (function confirmCheckoutReturn() {
+        var params = new URLSearchParams(window.location.search);
+        if (!window.WWApi || !WWApi.getToken()) return;
+        if (params.get("checkout") === "cancel") {
+            showToast("Payment cancelled. The request stays unpaid.");
+            return;
+        }
+        if (params.get("checkout") !== "success") return;
+        var requestKey = request.dbId || request.id;
+        WWApi.api("/api/requests/" + encodeURIComponent(requestKey) + "/confirm-payment", { method: "POST", body: {} })
+            .then(async function (result) {
+                if (!result.ok) {
+                    showToast(result.error || "Payment is not confirmed yet.");
+                    return;
+                }
+                await refreshData();
+                request = findRequest(id);
+                showRequest();
+                showToast("Payment confirmed");
+            });
+    })();
 
     showRequest();
 });

@@ -1,10 +1,14 @@
+/* [FILE] Notification list. Full map: ADJUST.txt */
 var notificationPageSize = 20;
 var visibleNotificationCount = notificationPageSize;
 
 function showNotifications() {
     var list = data.notifications;
     if (list.length === 0) {
-        $("groupsBox").innerHTML = '<div class="card empty">You are all caught up.</div>';
+        var guest = !window.WWApi || !WWApi.getToken();
+        $("groupsBox").innerHTML = '<div class="card empty">' +
+            (guest ? "Pickup updates appear here after you request a special pickup and sign in." : "You are all caught up.") +
+            "</div>";
         return;
     }
 

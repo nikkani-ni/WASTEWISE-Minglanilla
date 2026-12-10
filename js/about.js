@@ -1,3 +1,5 @@
+/* [FILE] About page motion. html/about.html does not load this file yet.
+   Menu behavior is js/menu.js. Full map: ADJUST.txt */
 
 document.addEventListener("DOMContentLoaded", function () {
 

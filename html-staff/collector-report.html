@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Report | Collector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-collector page-purok-sub">
+<header class="navbar">
+  <a href="collector.html" class="logo" aria-label="WASTEWISE Collector Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="collector.html">Overview</a>
+    <a href="collector-jobs.html">Assignments</a>
+    <a href="collector-map.html">Map</a>
+    <a href="collector-report.html" class="active" aria-current="page">Report</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Collector</b><span data-barangay>Minglanilla</span><span data-phone></span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content">
+  <div class="purok-page-head">
+    <div>
+      <p class="portal-kicker">ON THE ROUTE &middot; FIELD INCIDENT</p>
+      <h1>Report scattered waste</h1>
+      <p class="page-sub">Alert Municipal Staff immediately when you encounter illegal dumping, overflowing bins, or blocked collection access along your route.</p>
+    </div>
+    <a class="purok-secondary-cta" href="collector.html">&larr; Back to route</a>
+  </div>
+
+  <div class="purok-sub-split">
+    <section class="panel purok-panel col-report-panel">
+      <div class="panel-head">
+        <div>
+          <p class="purok-card-kicker">NEW FIELD REPORT</p>
+          <h2>Log roadside incident</h2>
+        </div>
+        <button type="button" class="purok-secondary-cta" id="colUseGpsBtn">Use my GPS</button>
+      </div>
+      <form class="purok-quick-report" id="scatteredForm">
+        <input type="hidden" name="lat" id="colRepLat">
+        <input type="hidden" name="lng" id="colRepLng">
+        <label>Location / landmark
+          <input name="place" id="colRepPlace" list="collectorPlaceList" required placeholder="Street, purok, or nearby landmark">
+          <datalist id="collectorPlaceList"></datalist>
+        </label>
+        <div>
+          <span class="col-field-label">Quick issue tags</span>
+          <div class="brgy-note-chips" aria-label="Quick field issue tags">
+            <button type="button" class="brgy-note-chip" data-field-tag="Uncollected roadside pile / illegal dumping">Illegal dumping</button>
+            <button type="button" class="brgy-note-chip" data-field-tag="Overflowing public collection bin">Overflowing bin</button>
+            <button type="button" class="brgy-note-chip" data-field-tag="Mixed unsegregated waste left curbside">Unsegregated waste</button>
+            <button type="button" class="brgy-note-chip" data-field-tag="Road or alley blocked for truck entry">Blocked access</button>
+          </div>
+        </div>
+        <label>Details
+          <textarea name="details" id="colReportDetails" rows="4" placeholder="Describe what you found along the route..."></textarea>
+        </label>
+        <label>Photo evidence <span class="purok-opt-tag">(optional)</span>
+          <input name="photo" type="file" accept="image/*">
+        </label>
+        <button class="purok-primary-cta purok-cta-full" type="submit">Send field report to staff</button>
+      </form>
+    </section>
+
+    <aside class="purok-sub-aside">
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">FIELD LOG</p>
+            <h2>Recent disposal reports</h2>
+          </div>
+          <span class="panel-count" id="reportCount"></span>
+        </div>
+        <div id="reportList"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/api-client.js?v=20261208c"></script>
+<script src="../js/minglanilla-places.js"></script>
+<script src="../jsresident/shell.js?v=20261208bq"></script>
+<script src="../jsstaff/portal.js?v=20261208cw"></script>
+</body>
+</html>

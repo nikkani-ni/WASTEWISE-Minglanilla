@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Overview | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css/tracker.css?v=20261208f">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-admin page-purok-sub page-admin-overview">
+<header class="navbar">
+  <a href="admin.html" class="logo" aria-label="WASTEWISE Admin Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="admin.html" class="active" aria-current="page">Overview</a>
+    <a href="admin-special.html">Special &amp; Payments</a>
+    <a href="admin-users.html">Users &amp; Roles</a>
+    <a href="admin-roles.html">Role Requests</a>
+    <a href="admin-announcements.html">Announcements</a>
+    <a href="admin-requests.html">All Requests</a>
+    <a href="admin-ops.html">Ops Map &amp; Reports</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>System Admin</b><span data-barangay>Municipal</span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content" id="adminOverview">
+  <div class="purok-page-head role-top-bar">
+    <div>
+      <p class="portal-kicker">EXECUTIVE GOVERNANCE &middot; MUNICIPALITY OF MINGLANILLA</p>
+      <h1>System administration</h1>
+      <p class="page-sub">Oversee special pickup revenue, user accounts, role approvals, public announcements, and municipal fleet activity.</p>
+    </div>
+    <div class="role-top-tools">
+      <a class="purok-secondary-cta" href="admin-roles.html">Role requests</a>
+      <a class="purok-primary-cta" href="admin-announcements.html">+ Post announcement</a>
+    </div>
+  </div>
+
+  <!-- 2-Tier Executive Analytics Bento -->
+  <section class="admin-bento-top" aria-label="Primary financial and user metrics">
+    <a class="admin-hero-metric metric-olive" href="admin-special.html">
+      <div>
+        <span class="admin-metric-kicker">SPECIAL PICKUP REVENUE</span>
+        <strong id="statRevenue">&#8369;0</strong>
+        <p>Verified resident special pickup payments collected</p>
+      </div>
+      <span class="admin-metric-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+    <a class="admin-hero-metric metric-dark" href="admin-users.html">
+      <div>
+        <span class="admin-metric-kicker">REGISTERED ACCOUNTS</span>
+        <strong id="statUsers">0</strong>
+        <p>Residents, Purok Heads, Barangay Officials, Staff &amp; Collectors</p>
+      </div>
+      <span class="admin-metric-arrow" aria-hidden="true">&#8599;</span>
+    </a>
+  </section>
+
+  <section class="admin-bento-sub" aria-label="Operational counts">
+    <a class="admin-mini-stat" href="admin-special.html">
+      <strong id="statSpecial">0</strong>
+      <span>Special pickups</span>
+    </a>
+    <a class="admin-mini-stat" href="admin-special.html">
+      <strong id="statUnpaid">0</strong>
+      <span>Unpaid special</span>
+    </a>
+    <a class="admin-mini-stat" href="admin-roles.html">
+      <strong id="statRoleReq">0</strong>
+      <span>Pending role requests</span>
+    </a>
+    <a class="admin-mini-stat" href="admin-ops.html">
+      <strong id="statOpenReports">0</strong>
+      <span>Open disposal reports</span>
+    </a>
+  </section>
+
+  <!-- 2-Column Governance Workspace -->
+  <div class="admin-gov-grid">
+    <div class="admin-gov-main">
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">ACCESS DISTRIBUTION</p>
+            <h2>Users by role</h2>
+          </div>
+          <a class="purok-link" href="admin-users.html">Manage users &#8599;</a>
+        </div>
+        <div class="admin-role-grid" id="roleBreakdown"></div>
+      </section>
+
+      <section class="panel purok-panel track-map-card">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">MUNICIPAL FLEET</p>
+            <h2>Live collector tracking</h2>
+          </div>
+          <div class="purok-toolbar">
+            <button class="ww-track-btn is-primary" type="button" id="deskOpenRouteBtn">Show route</button>
+            <button class="ww-track-btn" type="button" id="deskTrackRefresh">Refresh</button>
+          </div>
+        </div>
+        <p class="ww-track-status" id="deskTrackStatus">Checking live trucks&hellip;</p>
+        <div class="map-frame admin-track-map" id="deskTrackMap"></div>
+      </section>
+    </div>
+
+    <aside class="admin-gov-rail">
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">GOVERNANCE</p>
+            <h2>Admin modules</h2>
+          </div>
+        </div>
+        <div class="role-shortcut-list">
+          <a href="admin-special.html"><span>Special pickups &amp; payments</span><span>&rarr;</span></a>
+          <a href="admin-users.html"><span>User directory &amp; roles</span><span>&rarr;</span></a>
+          <a href="admin-roles.html"><span>Pending role requests</span><span>&rarr;</span></a>
+          <a href="admin-announcements.html"><span>Public announcements</span><span>&rarr;</span></a>
+          <a href="admin-requests.html"><span>All municipal requests</span><span>&rarr;</span></a>
+          <a href="admin-ops.html"><span>Operations map &amp; reports</span><span>&rarr;</span></a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/api-client.js?v=20261208c"></script>
+<script src="../js/map-pin.js?v=20261208ak"></script>
+<script src="../js/tracker.js?v=20261208k"></script>
+<script src="../jsresident/shell.js?v=20261208bq"></script>
+<script src="../jsstaff/admin.js?v=20261208b"></script>
+</body>
+</html>

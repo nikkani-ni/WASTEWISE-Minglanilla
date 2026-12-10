@@ -1,3 +1,7 @@
+/* [FILE] Gmail verification email.
+   [ADJUST] Subject and message text — sendOtpEmail
+   Address and app password live in server/.env
+   Full map: ADJUST.txt */
 require("dotenv").config({ path: require("path").join(__dirname, ".env") });
 const nodemailer = require("nodemailer");
 

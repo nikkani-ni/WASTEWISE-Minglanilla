@@ -1,4 +1,4 @@
-/* Staff desks — home language in Operate mode */
+/* [FILE] Staff, purok, barangay, and collector desk look. Shared colors: css-resident/style.css. Full map: ADJUST.txt */
 
 .portal-hero {
   display: grid;
@@ -62,7 +62,8 @@
   vertical-align: middle;
 }
 
-.legend-dot.pickup { background: #2F4F3E; }
+.legend-dot.pickup { background: #C9A227; }
+.legend-dot.collector { background: #3A4E2D; }
 .legend-dot.overdue { background: #A85B52; }
 .legend-dot.report { background: #A07A28; }
 .legend-dot.point { background: #3A5F7A; }
@@ -414,7 +415,9 @@
 .pin-map {
   height: 240px;
   border-radius: var(--radius);
-  border: 1px solid var(--border);
+  border: 0;
+  box-shadow: none;
+  background: #141c18;
 }
 
 @media (max-width: 1100px) {
@@ -649,7 +652,7 @@ body.desk-app .content {
   box-shadow: none;
 }
 .desk-tab { min-height: 40px; padding: 8px 17px; }
-.desk-tab.active { color: #fff; background: #294A36; box-shadow: none; }
+.desk-tab.active { color: #fff; background: #719c55; box-shadow: none; }
 .desk-tab:focus-visible,
 .quick-action:focus-visible,
 .action-row .btn:focus-visible,
@@ -735,6 +738,13 @@ body.desk-app .content {
   .panel-head .text-link, .panel-head .panel-count { text-align: right; }
   .ops-map { height: 260px; }
   .ops-table th, .ops-table td { padding: 10px 9px; }
+}
+@media (max-width: 480px) {
+  body.desk-app .content { padding: 16px 12px 36px; }
+  .stat-grid, .stat-grid-wide, .management-stats { grid-template-columns: 1fr; }
+  .ops-map { height: 220px; }
+  .form-grid, .regular-form-layout { grid-template-columns: 1fr; }
+  .ops-table { display: block; overflow-x: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .desk-tab-panel.active { animation: none; }

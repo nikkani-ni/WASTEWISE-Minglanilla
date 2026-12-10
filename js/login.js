@@ -1,4 +1,11 @@
+/* [FILE] Login form submit and error text. Full map: ADJUST.txt */
 document.addEventListener("DOMContentLoaded", function () {
+    var nextQuery = new URLSearchParams(location.search).get("next") || "";
+    if (/^\.\.\/html-resident\/[\w.-]+\.html$/.test(nextQuery)) {
+        document.querySelectorAll('a[href="register.html"]').forEach(function (link) {
+            link.href = "register.html?next=" + encodeURIComponent(nextQuery);
+        });
+    }
     const authForm = document.getElementById("autoForm");
 
     const formTitle = document.getElementById("formTitle");
@@ -255,7 +262,8 @@ document.addEventListener("DOMContentLoaded", function () {
                             formMessage.textContent = result.error;
                             return;
                         }
-                        window.location.href = WW.homeForUser(result.user);
+                        var next = new URLSearchParams(location.search).get("next") || "";
+                        window.location.href = /^\.\.\/html-resident\/[\w.-]+\.html$/.test(next) ? next : WW.homeForUser(result.user);
                     })
                     .catch(function () {
                         formMessage.textContent = "Unable to log in. Check your browser storage settings and try again.";

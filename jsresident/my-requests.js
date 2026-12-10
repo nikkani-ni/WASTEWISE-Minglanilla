@@ -1,3 +1,4 @@
+/* [FILE] Resident request list. Full map: ADJUST.txt */
 var filter = "all";
 var requestPageSize = 10;
 var visibleRequestCount = requestPageSize;
@@ -38,7 +39,9 @@ function showRequests() {
     if (cards.length === 0) {
         $("tableCard").classList.add("hide");
         $("emptyCard").classList.remove("hide");
-        $("emptyText").textContent = "No " + (filter === "all" ? "" : filter + " ") + "requests yet.";
+        $("emptyText").textContent = (!window.WWApi || !WWApi.getToken())
+            ? "No request to track yet. A special pickup appears here after you pay ₱200."
+            : "No " + (filter === "all" ? "" : filter + " ") + "requests yet.";
     } else {
         $("tableCard").classList.remove("hide");
         $("emptyCard").classList.add("hide");

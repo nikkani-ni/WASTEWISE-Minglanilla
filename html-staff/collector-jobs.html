@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Assignments | Collector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css/tracker.css?v=20261208f">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-collector page-purok-sub">
+<header class="navbar">
+  <a href="collector.html" class="logo" aria-label="WASTEWISE Collector Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="collector.html">Overview</a>
+    <a href="collector-jobs.html" class="active" aria-current="page">Assignments</a>
+    <a href="collector-map.html">Map</a>
+    <a href="collector-report.html">Report</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Collector</b><span data-barangay>Minglanilla</span><span data-phone></span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content">
+  <div class="purok-page-head">
+    <div>
+      <p class="portal-kicker">YOUR STOPS &middot; ROUTE QUEUE</p>
+      <h1>Assignments</h1>
+      <p class="page-sub">Mark each stop on the way, then collected. If waste is missing or blocked, record a brief reason.</p>
+    </div>
+    <div class="role-top-tools">
+      <button class="purok-primary-cta" type="button" id="shareLocationBtn">Share my location</button>
+      <a class="purok-secondary-cta" href="collector-report.html">Report waste &rarr;</a>
+    </div>
+  </div>
+
+  <section class="purok-sub-kpis" aria-label="Assignment counts">
+    <div class="purok-sub-kpi"><span>Total assigned</span><strong id="reqTotalCount">0</strong></div>
+    <div class="purok-sub-kpi"><span>Open stops</span><strong id="reqOpenCount">0</strong></div>
+    <div class="purok-sub-kpi"><span>Collected / closed</span><strong id="reqDoneCount">0</strong></div>
+  </section>
+
+  <div class="purok-sub-split">
+    <section class="panel purok-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Assigned stops</h2>
+          <span class="panel-count" id="requestCount"></span>
+        </div>
+        <div class="purok-toolbar">
+          <input id="colJobSearch" class="purok-filter-input" type="search" placeholder="Search #code, area, or waste..." aria-label="Search assigned stops">
+        </div>
+      </div>
+      <div class="purok-day-pills list-filters">
+        <button type="button" class="active" data-request-view="open" aria-pressed="true">Open</button>
+        <button type="button" data-request-view="done" aria-pressed="false">Finished</button>
+        <button type="button" data-request-view="all" aria-pressed="false">All</button>
+      </div>
+      <div id="requestList"></div>
+    </section>
+
+    <aside class="purok-sub-aside purok-sticky-aside">
+      <section class="panel purok-panel">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">STOP LOCATIONS</p>
+            <h2>Assigned pickup map</h2>
+          </div>
+          <button class="ww-track-btn is-primary" type="button" id="openAssignedRouteBtn">Route + distance</button>
+        </div>
+        <div id="opsMap" class="pin-map purok-aside-map" role="application" aria-label="Assigned pickup locations map"></div>
+        <p id="collectorTrackStatus" class="ww-track-status" role="status">Tap View pin location on any stop to focus its pin.</p>
+        <div class="map-legend staff-map-legend" style="margin-top:10px;">
+          <span><span class="legend-dot collector"></span> Your truck</span>
+          <span><span class="legend-dot pickup"></span> Pinned pickup</span>
+          <span><span class="legend-dot overdue"></span> Overdue</span>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/api-client.js?v=20261208c"></script>
+<script src="../js/map-pin.js?v=20261208ak"></script>
+<script src="../js/tracker.js?v=20261208k"></script>
+<script src="../jsresident/shell.js?v=20261208bq"></script>
+<script src="../jsstaff/portal.js?v=20261208cw"></script>
+</body>
+</html>

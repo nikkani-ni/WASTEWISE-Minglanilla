@@ -1,3 +1,4 @@
+/* [FILE] Resident disposal report form. Full map: ADJUST.txt */
 var reportType = "";
 var pin = { lat: null, lng: null };
 

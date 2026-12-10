@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Review | Barangay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-barangay page-purok-sub">
+<header class="navbar">
+  <a href="barangay.html" class="logo" aria-label="WASTEWISE Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="barangay.html">Overview</a>
+    <a href="barangay-review.html" class="active" aria-current="page">Review</a>
+    <a href="barangay-requests.html">Requests</a>
+    <a href="barangay-reports.html">Reports</a>
+    <a href="barangay-schedule.html">Schedule</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Barangay official</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content">
+  <div class="purok-page-head">
+    <div>
+      <p class="portal-kicker">LOCATION CHECK</p>
+      <h1>Waiting for review</h1>
+      <p class="page-sub">Inspect the pinned location, confirm it is within your barangay, then approve to forward to Municipal Staff. Rejections require a remark.</p>
+    </div>
+    <a class="purok-secondary-cta" href="barangay-requests.html">All requests &rarr;</a>
+  </div>
+
+  <div class="brgy-split-grid">
+    <section class="panel purok-panel">
+      <div class="panel-head">
+        <h2>Review inbox</h2>
+        <div class="purok-toolbar">
+          <input id="brgyReviewSearch" class="purok-filter-input" type="search" placeholder="Search #code, area, or waste..." aria-label="Search review inbox">
+          <span class="panel-count" id="requestCount"></span>
+        </div>
+      </div>
+      <div id="requestList"></div>
+    </section>
+
+    <section class="panel purok-panel brgy-map-sticky">
+      <div class="panel-head">
+        <h2>Pinned pickup map</h2>
+        <span class="panel-count">Tap a request or pin</span>
+      </div>
+      <div id="opsMap" class="ops-map" aria-label="Pinned pickup locations map"></div>
+    </section>
+  </div>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/api-client.js"></script>
+<script src="../js/map-pin.js?v=20261208ak"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208ce"></script>
+</body>
+</html>

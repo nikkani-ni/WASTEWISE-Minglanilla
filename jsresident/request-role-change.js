@@ -1,3 +1,4 @@
+/* [FILE] Role-change form. Full map: ADJUST.txt */
 $("sendBtn").addEventListener("click", async function () {
     var noRole = $("roleSelect").value === "";
     var noReason = $("reasonInput").value.trim() === "";

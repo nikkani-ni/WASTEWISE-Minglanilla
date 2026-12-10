@@ -1,20 +1,21 @@
-/* WASTEWISE — little messenger that talks to the server brain */
+/* [FILE] Browser calls to the API. Token storage keys are TOKEN_KEY and USER_KEY.
+   Full map: ADJUST.txt */
 (function (global) {
   var TOKEN_KEY = "ww_token";
   var USER_KEY = "loggedInUser";
 
   function apiBase() {
     if (global.WW_API_BASE) return global.WW_API_BASE;
-    // If you open the site with Live Server / file:// on this computer, still talk to the real brain.
-    // For forwarded or LAN addresses, use the current origin so another device does not
-    // try to reach its own localhost.
     try {
       var port = String(location.port || "");
       var protocol = location.protocol || "";
       var hostname = String(location.hostname || "").toLowerCase();
       var isLocalhost = hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
-      if (protocol === "file:" || (isLocalhost && port && port !== "3000")) {
-        return "http://localhost:3000";
+      var isPrivateLan = /^10\./.test(hostname) || /^192\.168\./.test(hostname) || /^172\.(1[6-9]|2\d|3[01])\./.test(hostname);
+
+      if (protocol === "file:") return "http://localhost:3000";
+      if ((isLocalhost || isPrivateLan) && port && port !== "3000") {
+        return "http://" + (isLocalhost ? "localhost" : hostname) + ":3000";
       }
     } catch (e) { /* ignore */ }
     return "";
@@ -61,15 +62,23 @@
     }
     var url = apiBase() + path;
     var res;
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timeoutId = controller ? setTimeout(function () { controller.abort(); }, options.timeoutMs || 15000) : null;
     try {
-      res = await fetch(url, Object.assign({}, options, { headers: headers }));
+      var fetchOpts = Object.assign({}, options, { headers: headers });
+      if (controller && !fetchOpts.signal) fetchOpts.signal = controller.signal;
+      res = await fetch(url, fetchOpts);
     } catch (e) {
+      if (timeoutId) clearTimeout(timeoutId);
       return {
         ok: false,
-        error: "Cannot reach the server. Start it with npm start in the server folder, then open http://localhost:3000",
+        error: e && e.name === "AbortError"
+          ? "Request timed out. Refresh the page or check the server."
+          : "Cannot reach the server. Start it with npm start in the server folder, then open http://localhost:3000",
         status: 0
       };
     }
+    if (timeoutId) clearTimeout(timeoutId);
     var text = "";
     try {
       text = await res.text();
@@ -93,6 +102,7 @@
   }
 
   function homeForRole(role) {
+    if (role === "Admin") return "/html-staff/admin.html";
     if (role === "PurokHead") return "/html-staff/purok.html";
     if (role === "BarangayOfficial") return "/html-staff/barangay.html";
     if (role === "Staff") return "/html-staff/staff.html";

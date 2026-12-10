@@ -1,4 +1,6 @@
-/* WASTEWISE – auth helpers now talk to the real API (email OR phone). */
+/* [FILE] Browser login and register calls.
+   Password rules that the server enforces are in server/index.js isValidPassword.
+   Full map: ADJUST.txt */
 const WW = (function () {
     function isValidContact(value) {
         const input = String(value || "").trim();

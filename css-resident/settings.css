@@ -1,3 +1,4 @@
+/* [FILE] Settings, menu, and role-change pages. Full map: ADJUST.txt */
 /* Waste Wise - Settings, Menu and Request role change pages */
 .menu-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
 .menu-row:last-child { border-bottom: 0; }

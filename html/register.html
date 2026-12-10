@@ -1,223 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- [ADJUST] Register page. Look: css/auth-shell.css and css/text-system.css. Form: js/register.js. Account rules: js/auth.js. Full map: ADJUST.txt -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#649263">
-    <title>WASTEWISE | Register</title>
-    <link rel="stylesheet" href="../css/register.css">
-    <link rel="stylesheet" href="../css/site-nav.css">
-    <script src="../js/api-client.js"></script>
+    <meta name="theme-color" content="#141c18">
+    <title>WASTEWISE | Create account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/home.css?v=20261208bs">
+    <link rel="stylesheet" href="../css/site-nav.css?v=20261208e">
+    <link rel="stylesheet" href="../css/text-system.css?v=20261208bo">
+    <link rel="stylesheet" href="../css/landing-final.css?v=20261208co">
+    <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+    <link rel="stylesheet" href="../css/auth-shell.css?v=20261208h">
+    <script src="../js/api-client.js?v=20261208c"></script>
+    <script src="../js/home.js?v=20261208d" defer></script>
+    <script src="../jsresident/shell.js?v=20261208bu" defer></script>
     <script src="../js/auth.js" defer></script>
     <script src="../js/register.js" defer></script>
 </head>
-<body>
+<body class="home-landing auth-page">
 
     <header class="navbar site-nav">
-            <a href="home.html" class="logo">
-                <span class="brand-mark" aria-hidden="true"><svg class="brand-icon" viewBox="0 0 24 24"
-                fill="none"
-                stroke="#F0E6CE"
-                stroke-width="1.7">
-                <path d="M20 4C11 4 5 7 5 14a5 5 0 0 0 5 5c7 0 10-7 10-15Z"/>
-                <path d="M3 21c3-6 7-9 12-12"/>
-                </svg></span>
-            <span>WASTEWISE</span>
+        <a href="home.html" class="logo" aria-label="WASTEWISE Home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/>
+                </svg>
+            </span>
+            <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
         </a>
-
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu"
-                aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span><span></span>
-            </button>
-
-            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-                <a href="home.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </nav>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+            <a href="home.html#home">Home</a>
+            <a href="home.html#about">About</a>
+            <a href="home.html#guidelines">Guidelines</a>
+            <a href="home.html#schedule">Schedule</a>
+            <a href="home.html#report">Report</a>
+        </nav>
     </header>
 
     <main class="container" id="home">
-
-        <section class="welcome-section" id="about">
-            <div class="left-logo" aria-hidden="true">
-                <svg class="brand-icon" viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#F0E6CE"
-                    stroke-width="1.7"
-                    aria-hidden="true">
-                    <path d="M20 4C11 4 5 7 5 14a5 5 0 0 0 5 5c7 0 10-7 10-15Z"/>
-                    <path d="M3 21c3-6 7-9 12-12"/>
-                </svg>
-            </div>
-            <h1>WASTEWISE</h1>
-
-            <p class="tagline">
-                Cleaner Communities, Healthier Tomorrow
-            </p>
-
-            <div class="divider" aria-hidden="true">
-                <span></span>
-                <span class="divider-icon">✦</span>
-                <span></span>
-            </div>
-
-            <p class="welcome-text">
-                Together, we can build cleaner, safer,
-                and more sustainable communities.
-            </p>
-
-        </section>
-
-    <section class="form-card">
-        <div class="tabs">
-            <a href="login.html" class="tab">Login</a>
-            <a href="register.html" class="tab active">Register</a>
-        </div>
-
-        <div class="form-heading" id="formHeading">
-            <h2 id="formTitle">Create Your Account</h2>
-            <p id="formSubtitle">JOIN WASTEWISE FOR A CLEANER COMMUNITY</p>
-        </div>
-
-        <div class="reg-steps" aria-hidden="true">
-            <span class="reg-step is-active" data-step-indicator="1">1 · Details</span>
-            <span class="reg-step" data-step-indicator="2">2 · Verify OTP</span>
-        </div>
-
-        <form id="registerForm" novalidate>
-
-            <div class="form-group">
-                <label for="fullName">Full Name</label>
-                <div class="input-box">
-                    <input type="text" id="fullName" name="fullName"
-                           placeholder="Enter your full name"
-                           autocomplete="name">
-                </div>
-                <small class="error" id="nameError"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email or Phone Number</label>
-                <div class="input-box">
-                    <input type="text" id="email" name="email"
-                           placeholder="you@gmail.com or 09xxxxxxxxx"
-                           autocomplete="username">
-                </div>
-                <small class="error" id="emailError"></small>
-            </div>
-
-            <div class="form-group hide" id="verifyEmailGroup">
-                <label for="verifyEmail">Gmail for verification code</label>
-                <div class="input-box">
-                    <input type="email" id="verifyEmail" name="verifyEmail"
-                           placeholder="Needed if you register with a phone number"
-                           autocomplete="email">
-                </div>
-                <small class="error" id="verifyEmailError"></small>
-                <small style="display:block;margin-top:6px;opacity:.8">
-                    Phone sign-up still needs Gmail so we can send your 6-digit code.
-                </small>
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-                <div class="input-box">
-                    <input type="password" id="password" name="password"
-                           placeholder="Enter your password"
-                           autocomplete="new-password">
-
-                    <button type="button" class="show-password"
-                            data-target="password"
-                            aria-label="Show password"
-                            aria-pressed="false">
-                        <svg class="eye-icon" viewBox="0 0 24 24">
-                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-                            <circle cx="12" cy="12" r="3"/>
+        <div class="auth-shell">
+            <aside class="auth-visual" aria-label="WasteWise Minglanilla">
+                <div class="auth-visual-top">
+                    <span class="auth-visual-logo" aria-hidden="true">
+                        <svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/>
                         </svg>
-                    </button>
-                </div>
-                <small class="error" id="passwordError"></small>
-            </div>
-
-            <div class="form-group">
-                <label for="confirmPassword">Confirm Password</label>
-                <div class="input-box">
-                    <input type="password" id="confirmPassword"
-                           name="confirmPassword"
-                           placeholder="Confirm your password"
-                           autocomplete="new-password">
-
-                    <button type="button" class="show-password"
-                            data-target="confirmPassword"
-                            aria-label="Show password"
-                            aria-pressed="false">
-                        <svg class="eye-icon" viewBox="0 0 24 24">
-                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </button>
-                </div>
-                <small class="error" id="confirmPasswordError"></small>
-            </div>
-
-            <div class="terms-group">
-                <label class="terms-label">
-                    <input type="checkbox" id="agreeTerms">
-                    <span>
-                        I agree to the
-                        <a href="#" id="termsLink">Terms</a>
-                        and
-                        <a href="#" id="privacyLink">Privacy Policy</a>.
                     </span>
-                </label>
-                <small class="error" id="termsError"></small>
-            </div>
-
-            <p class="message" id="formMessage" role="status"></p>
-
-            <button type="submit" class="submit-button" id="registerSubmit">
-                Send verification code
-            </button>
-        </form>
-
-        <form id="otpForm" class="hide" novalidate>
-            <p class="otp-hint" id="otpHint">Enter the 6-digit code we sent to your email.</p>
-            <p id="devCodeBox" class="message hide" role="status"></p>
-
-            <div class="form-group">
-                <label for="otpCode">Verification code</label>
-                <div class="input-box">
-                    <input type="text" id="otpCode" name="otpCode"
-                           inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
-                           placeholder="6-digit code"
-                           autocomplete="one-time-code">
+                    <span class="auth-visual-brand">WASTEWISE</span>
                 </div>
-                <small class="error" id="otpError"></small>
-            </div>
+                <div class="auth-visual-body">
+                    <p class="auth-visual-kicker">RESIDENT ACCESS</p>
+                    <h2>Join your barangay waste portal.</h2>
+                    <p class="auth-visual-copy">Book special pickups, receive collection reminders, and track every request from dispatch to completion.</p>
+                </div>
+                <div class="auth-visual-foot">Municipality of Minglanilla &middot; Solid Waste Management</div>
+            </aside>
 
-            <p class="message" id="otpMessage" role="status"></p>
+            <section class="auth-panel" aria-label="Account registration">
+                <nav class="auth-tabs" aria-label="Account options">
+                    <a href="login.html" class="auth-tab">Sign in</a>
+                    <a href="register.html" class="auth-tab active" aria-current="page">Create account</a>
+                </nav>
 
-            <button type="submit" class="submit-button" id="otpSubmit">
-                Verify &amp; create account
-            </button>
-            <button type="button" class="submit-button otp-resend" id="resendBtn">
-                Resend code
-            </button>
-            <button type="button" class="text-back" id="backToDetails">← Edit registration details</button>
-        </form>
+                <div class="auth-heading" id="formHeading">
+                    <h1 id="formTitle">Create your account</h1>
+                    <p id="formSubtitle">Fill in your details and verify with a 6-digit code.</p>
+                </div>
 
-        <p class="switch-text">
-            Already have an account?
-            <a href="login.html">Login here</a>
-        </p>
-    </section>
+                <div class="reg-steps" aria-hidden="true">
+                    <span class="reg-step is-active" data-step-indicator="1">1 &middot; Account details</span>
+                    <span class="reg-step" data-step-indicator="2">2 &middot; Verify OTP</span>
+                </div>
 
-</main>
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Full name</label>
+                        <div class="input-box">
+                            <input type="text" id="fullName" name="fullName" placeholder="Juan Dela Cruz" autocomplete="name">
+                        </div>
+                        <small class="error" id="nameError"></small>
+                    </div>
 
-<footer>
-    WASTEWISE © 2026 | Cleaner Communities, Healthier Tomorrow
-</footer>
+                    <div class="form-group">
+                        <label for="email">Email or phone number</label>
+                        <div class="input-box">
+                            <input type="text" id="email" name="email" placeholder="you@gmail.com or 09xxxxxxxxx" autocomplete="username">
+                        </div>
+                        <small class="error" id="emailError"></small>
+                    </div>
+
+                    <div class="form-group hide" id="verifyEmailGroup">
+                        <label for="verifyEmail">Gmail for verification code</label>
+                        <div class="input-box">
+                            <input type="email" id="verifyEmail" name="verifyEmail" placeholder="you@gmail.com" autocomplete="email">
+                        </div>
+                        <small class="error" id="verifyEmailError"></small>
+                        <small class="auth-field-hint">Phone sign-up needs a Gmail address for your 6-digit code.</small>
+                    </div>
+
+                    <div class="auth-pass-grid">
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="input-box">
+                                <input type="password" id="password" name="password" placeholder="Create password" autocomplete="new-password">
+                                <button type="button" class="show-password" data-target="password" aria-label="Show password" aria-pressed="false">
+                                    <svg class="eye-icon" viewBox="0 0 24 24">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <small class="error" id="passwordError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm password</label>
+                            <div class="input-box">
+                                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+                                <button type="button" class="show-password" data-target="confirmPassword" aria-label="Show password" aria-pressed="false">
+                                    <svg class="eye-icon" viewBox="0 0 24 24">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <small class="error" id="confirmPasswordError"></small>
+                        </div>
+                    </div>
+
+                    <div class="terms-group">
+                        <label class="terms-label">
+                            <input type="checkbox" id="agreeTerms">
+                            <span>
+                                I agree to the <a href="#" id="termsLink">Terms</a> and <a href="#" id="privacyLink">Privacy Policy</a>.
+                            </span>
+                        </label>
+                        <small class="error" id="termsError"></small>
+                    </div>
+
+                    <p class="message" id="formMessage" role="status"></p>
+
+                    <button type="submit" class="auth-submit" id="registerSubmit">Send verification code</button>
+                </form>
+
+                <form id="otpForm" class="hide" novalidate>
+                    <p class="otp-hint" id="otpHint">Enter the 6-digit code sent to your email.</p>
+                    <p id="devCodeBox" class="message hide" role="status"></p>
+
+                    <div class="form-group">
+                        <label for="otpCode">Verification code</label>
+                        <div class="input-box">
+                            <input type="text" id="otpCode" name="otpCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" autocomplete="one-time-code">
+                        </div>
+                        <small class="error" id="otpError"></small>
+                    </div>
+
+                    <p class="message" id="otpMessage" role="status"></p>
+
+                    <button type="submit" class="auth-submit" id="otpSubmit">Verify &amp; create account</button>
+                    <button type="button" class="auth-submit otp-resend" id="resendBtn">Resend code</button>
+                    <button type="button" class="text-back" id="backToDetails">&larr; Edit registration details</button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="login.html">Sign in</a>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer>WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
 
 </body>
 </html>

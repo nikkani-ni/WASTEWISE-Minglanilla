@@ -1,3 +1,5 @@
+/* [FILE] Shared landing menu for About, Contact, and guest pages.
+   Full map: ADJUST.txt */
 // WASTEWISE - shared by every landing page.
 // 1) opens and closes the mobile menu
 // 2) shows a warning if the CSS files were not found (wrong folder names)

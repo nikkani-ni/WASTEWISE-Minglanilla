@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Schedule | Staff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-staff page-purok-sub page-staff-schedule page-staff-clean">
+<header class="navbar">
+  <a href="staff.html" class="logo" aria-label="WASTEWISE Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="staff.html">Overview</a>
+    <a href="staff-requests.html">Requests</a>
+    <a href="staff-schedule.html" class="active" aria-current="page">Schedule</a>
+    <a href="staff-collectors.html">Collectors</a>
+    <a href="staff-reports.html">Reports</a>
+    <a href="staff-map.html">Map</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Staff</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content">
+  <div class="purok-page-head">
+    <div>
+      <p class="portal-kicker">PUBLISHED DAYS &middot; 19 BARANGAYS</p>
+      <h1>Collection schedules</h1>
+      <p class="page-sub">Publish weekly collection days for any Minglanilla barangay, update live run status, or remove inactive days.</p>
+    </div>
+    <a class="purok-secondary-cta" href="staff-requests.html">Pickup queue &rarr;</a>
+  </div>
+
+  <div class="staff-sched-grid">
+    <section class="panel purok-panel">
+      <div class="panel-head">
+        <h2>Publish a collection day</h2>
+      </div>
+      <form class="form-grid staff-sched-form" id="scheduleForm">
+        <label>Barangay
+          <select id="schedBarangay" required><option value="">Select a barangay</option></select>
+        </label>
+        <label>Purok, sitio, or subdivision
+          <select id="schedArea" disabled><option value="">Select a barangay first</option></select>
+        </label>
+        <label>Day of week
+          <select id="schedDay" required>
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+        </label>
+        <label>Waste category
+          <select id="schedCategory" required>
+            <option>Biodegradable</option><option>Recyclable</option><option>Residual</option>
+            <option>Bulky waste</option><option>Yard waste</option><option>Special waste</option>
+          </select>
+        </label>
+        <div class="span-2">
+          <label>Time window
+            <input id="schedTime" required value="8:00 AM – 12:00 NN">
+          </label>
+          <div class="brgy-note-chips staff-time-chips" aria-label="Quick time windows">
+            <button type="button" class="brgy-note-chip" data-time-preset="6:00 AM – 10:00 AM">6:00 AM – 10:00 AM</button>
+            <button type="button" class="brgy-note-chip" data-time-preset="8:00 AM – 12:00 NN">8:00 AM – 12:00 NN</button>
+            <button type="button" class="brgy-note-chip" data-time-preset="1:00 PM – 5:00 PM">1:00 PM – 5:00 PM</button>
+          </div>
+        </div>
+        <label class="span-2">Notes
+          <input id="schedNotes" placeholder="Optional guidance for residents (e.g. place bins curbside by 7:30 AM)">
+        </label>
+        <button class="btn span-2 staff-submit-btn" type="submit">+ Publish collection day</button>
+      </form>
+    </section>
+
+    <section class="panel purok-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Published schedules</h2>
+          <span class="panel-count" id="scheduleCount"></span>
+        </div>
+        <div class="purok-toolbar">
+          <input id="staffSchedSearch" class="purok-filter-input" type="search" placeholder="Search barangay, day, or waste..." aria-label="Search published schedules">
+        </div>
+      </div>
+      <div class="purok-day-pills" id="purokDayPills" aria-label="Filter schedules by day">
+        <button type="button" class="active" data-sched-day="all">All days</button>
+        <button type="button" data-sched-day="monday">Mon</button>
+        <button type="button" data-sched-day="tuesday">Tue</button>
+        <button type="button" data-sched-day="wednesday">Wed</button>
+        <button type="button" data-sched-day="thursday">Thu</button>
+        <button type="button" data-sched-day="friday">Fri</button>
+        <button type="button" data-sched-day="saturday">Sat</button>
+        <button type="button" data-sched-day="sunday">Sun</button>
+      </div>
+      <div id="scheduleList" class="schedule-list"></div>
+    </section>
+  </div>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/api-client.js"></script>
+<script src="../js/minglanilla-places.js"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208cs"></script>
+</body>
+</html>

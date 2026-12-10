@@ -1,40 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- [ADJUST] Resident disposal report. Look: css-resident/report-disposal.css. Form: jsresident/report-disposal.js. Full map: ADJUST.txt -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1B2B23">
+    <meta name="theme-color" content="#719c55">
     <title>Report disposal | WASTEWISE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css-resident/style.css">
-    <link rel="stylesheet" href="../css-resident/report-disposal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+    <link rel="stylesheet" href="../css/guest-report.css?v=20261208a">
+    <link rel="stylesheet" href="../css/home-report.css?v=20261208aj">
+    <link rel="stylesheet" href="../css/text-system.css">
+    <link rel="stylesheet" href="../css-resident/portal.css?v=20261208cf">
 </head>
-<body>
+<body class="resident-workspace page-report-disposal">
 
 <header class="navbar">
     <a href="dashboard.html" class="logo" aria-label="WASTEWISE Home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M22.5 5.5c-7.2 0-12.2 2.6-12.2 8.4a4.4 4.4 0 0 0 4.4 4.4c5.6 0 8.2-5.2 8.2-12.2Z" fill="#7CB342"/><path d="M7 25.5c2.4-4.8 5.8-7.4 10-9.8" stroke="#F4F7F2" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.2" cy="12.2" r="3.1" stroke="#F4F7F2" stroke-width="1.35"/><path d="M18.2 9.5v1.4M16.3 13.4l1.2-.7M20.1 13.4l-1.2-.7" stroke="#F4F7F2" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-        <span>WASTEWISE</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+        <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
     </a>
-
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-    </button>
-
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    <button class="rail-collapse" id="railCollapse" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 9 12l5.5 6"/></svg></button>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-    <a href="dashboard.html">Home</a>
-    <a href="schedule-pickup.html">Schedule</a>
-    <a href="my-requests.html">Requests</a>
-    <a href="report-disposal.html" class="active" aria-current="page">Report</a>
-    <a href="waste-guideline.html">Guidelines</a>
-    <a class="nav-extra" href="collection-point.html">Collection point</a>
-    <a class="nav-extra" href="announcements.html">Announcements</a>
-    <a class="nav-extra" href="notifications.html">Notifications</a>
-    <a class="nav-extra" href="my-profile.html">My profile</a>
-    <a class="nav-extra" href="settings.html">Settings</a>
-        <button class="nav-extra nav-text" type="button" data-logout>Log out</button>
+      <a class="nav-item" href="dashboard.html" data-tip="Overview"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg></span><span class="nav-label">Overview</span></a>
+      <div class="nav-group is-open" data-nav-group="general">
+        <button class="nav-group-toggle" type="button" aria-expanded="true" data-tip="General">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5V5.5Z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"/></svg></span><span class="nav-label">General</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="about.html#about" data-tip="About"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5V5.5Z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"/></svg></span><span class="nav-label">About</span></a><a class="nav-item" href="about.html#guidelines" data-tip="Guidelines"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg></span><span class="nav-label">Guidelines</span></a></div>
+      </div>
+      <div class="nav-group is-open" data-nav-group="regular">
+        <button class="nav-group-toggle" type="button" aria-expanded="true" data-tip="Regular pickup">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/></svg></span><span class="nav-label">Regular pickup</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="view-schedule.html" data-tip="Schedule"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/></svg></span><span class="nav-label">Schedule</span></a></div>
+      </div>
+      <div class="nav-group is-open" data-nav-group="special">
+        <button class="nav-group-toggle" type="button" aria-expanded="true" data-tip="Special pickup">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5h10.5V16H3V7.5Z"/><path d="M13.5 10.5H17l3.2 3.2V16H13.5v-5.5Z"/><circle cx="7" cy="17.6" r="1.5"/><circle cx="17.2" cy="17.6" r="1.5"/></svg></span><span class="nav-label">Special pickup</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="schedule-pickup.html" data-tip="Request"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7.5h10.5V16H3V7.5Z"/><path d="M13.5 10.5H17l3.2 3.2V16H13.5v-5.5Z"/><circle cx="7" cy="17.6" r="1.5"/><circle cx="17.2" cy="17.6" r="1.5"/></svg></span><span class="nav-label">Request</span></a><a class="nav-item" href="my-requests.html" data-tip="My requests"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg></span><span class="nav-label">My requests</span></a></div>
+      </div>
+      <div class="nav-group is-open" data-nav-group="report">
+        <button class="nav-group-toggle" type="button" aria-expanded="true" data-tip="Report">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 21V4.5h9.5l-1.2 3.2 1.2 3.3H5"/></svg></span><span class="nav-label">Report</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="report-disposal.html" data-tip="Submit report"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 21V4.5h9.5l-1.2 3.2 1.2 3.3H5"/></svg></span><span class="nav-label">Submit report</span></a></div>
+      </div>
+      <div class="nav-group" data-nav-group="account">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" data-tip="Account">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.4-3.2 3.6-4.8 6.5-4.8s5.1 1.6 6.5 4.8"/></svg></span><span class="nav-label">Account</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="notifications.html" data-tip="Notifications"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="nav-label">Notifications</span></a><a class="nav-item" href="my-profile.html" data-tip="Profile"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.4-3.2 3.6-4.8 6.5-4.8s5.1 1.6 6.5 4.8"/></svg></span><span class="nav-label">Profile</span></a><a class="nav-item" href="settings.html" data-tip="Settings"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span><span class="nav-label">Settings</span></a></div>
+      </div>
+      <div class="nav-group" data-nav-group="leave">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" data-tip="Leave">
+          <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 7V5.5A1.5 1.5 0 0 1 11.5 4h7A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 10 18.5V17"/><path d="M14 12H4m0 0 3-3M4 12l3 3"/></svg></span><span class="nav-label">Leave</span>
+          <span class="nav-chev" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5 8 6 4 9.5"/></svg></span>
+        </button>
+        <div class="nav-tree"><a class="nav-item" href="../html/home.html" data-tip="Main page"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg></span><span class="nav-label">Main page</span></a><button class="nav-item nav-text" type="button" data-logout data-tip="Log out" hidden><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 7V5.5A1.5 1.5 0 0 1 11.5 4h7A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 10 18.5V17"/><path d="M14 12H4m0 0 3-3M4 12l3 3"/></svg></span><span class="nav-label">Log out</span></button><a class="nav-item guest-only" href="../html/login.html" data-tip="Login" hidden><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.4-3.2 3.6-4.8 6.5-4.8s5.1 1.6 6.5 4.8"/></svg></span><span class="nav-label">Login</span></a><a class="nav-item guest-only" href="../html/register.html" data-tip="Register" hidden><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3"/><path d="M5.5 19.5c1.4-3.2 3.6-4.8 6.5-4.8s5.1 1.6 6.5 4.8"/></svg></span><span class="nav-label">Register</span></a></div>
+      </div>
     </nav>
 
     <div class="account-cluster">
@@ -63,62 +96,103 @@
 </header>
 
 <main class="content">
-<h1>Report improper disposal</h1>
-            <p class="page-sub">Spotted dumped or burned waste? Tell us. Your report is anonymous and goes to the barangay office.</p>
-
-            <div class="two-col">
-                <div class="card">
-                    <div class="field">
-                        <h3 style="margin-bottom:12px">What did you see?</h3>
-                        <div class="choices" id="typeChoices">
-                            <button type="button" class="choice" data-value="Illegal dumping"><b>Illegal dumping</b></button>
-                            <button type="button" class="choice" data-value="Burning waste"><b>Burning waste</b></button>
-                            <button type="button" class="choice" data-value="Overflowing bin"><b>Overflowing bin</b></button>
-                            <button type="button" class="choice" data-value="Waste in waterway"><b>Waste in waterway</b></button>
-                            <button type="button" class="choice" data-value="Other"><b>Other</b></button>
-                        </div>
-                        <p class="error-text" id="typeError">Choose what you saw.</p>
+    <div class="home-landing">
+        <section class="report-page-section" id="report">
+          <div class="guest-report-wrap">
+            <p class="report-kicker">Guest report</p>
+            <h2>Report improper disposal</h2>
+            <p class="page-sub">Send the location and photo evidence to the authorized barangay and waste-management personnel. No account is needed.</p>
+            <div class="report-layout">
+              <aside class="report-prep">
+                <h3>Before you submit</h3>
+                <ul>
+                  <li>Pin the exact spot on the map.</li>
+                  <li>Take a clear photo of the waste.</li>
+                  <li>Choose the type of waste.</li>
+                  <li>Describe what happened.</li>
+                </ul>
+                <p>Reports are reviewed by your barangay, then followed up by waste-management staff.</p>
+              </aside>
+              <form class="guest-report-card" id="reportForm" novalidate>
+                <section class="report-step">
+                  <h3><span class="step-num" aria-hidden="true">1</span> Where it happened</h3>
+                  <div class="report-field">
+                    <label for="placeInput" class="field-title">Location <b aria-hidden="true">*</b></label>
+                    <div class="place-picks">
+                        <label>Barangay
+                            <select id="barangayPick"><option value="">Select</option></select>
+                        </label>
+                        <label>Purok or sitio
+                            <select id="purokPick" disabled><option value="">Select</option></select>
+                        </label>
+                        <label>Subdivision
+                            <select id="subdivisionPick" disabled><option value="">Select</option></select>
+                        </label>
                     </div>
-                    <div class="field">
-                        <label for="placeInput">Where is it?</label>
-                        <input type="text" id="placeInput" placeholder="Street, landmark or Purok">
-                        <p class="error-text" id="placeError">Add a location so staff can find it.</p>
+                    <div class="location-search-row">
+                      <input id="placeInput" type="search" placeholder="Search a street, landmark, or Purok" autocomplete="off" required>
+                      <button class="btn btn-light" type="button" id="searchLocation">Find location</button>
                     </div>
-                    <div class="field">
-                        <label for="whenInput">When did you see it?</label>
-                        <input type="datetime-local" id="whenInput">
+                    <p class="report-hint">Choose all three. Use None when that place has no purok, sitio, or subdivision. The map pins when the row is complete.</p>
+                    <div id="pinMap" class="pin-map" aria-label="Select a location within Minglanilla"></div>
+                    <p id="locationStatus" class="report-pin-state" role="status" aria-live="polite">No location pinned yet.</p>
                     </div>
-                    <div class="field">
-                        <label for="detailsInput">Details <span class="hint">(optional)</span></label>
-                        <textarea id="detailsInput" placeholder="Describe what you saw."></textarea>
+                </section>
+                <section class="report-step">
+                  <h3><span class="step-num" aria-hidden="true">2</span> What you saw</h3>
+                  <label class="report-field">
+                    <span class="field-title">Type of waste <b aria-hidden="true">*</b></span>
+                    <select id="typeInput" required>
+                      <option value="">Select the waste type</option>
+                      <option>Biodegradable / food waste</option>
+                      <option>Plastic</option>
+                      <option>Paper and cardboard</option>
+                      <option>Glass or metal</option>
+                      <option>Construction debris</option>
+                      <option>Hazardous waste</option>
+                      <option>Mixed / other waste</option>
+                    </select>
+                  </label>
+                  <label class="report-field">
+                    <span class="field-title">Photo evidence <b aria-hidden="true">*</b></span>
+                    <span class="report-file">
+                      <input id="photoInput" type="file" accept="image/*" required>
+                    </span>
+                    <small>Upload a photo of the improper disposal (maximum 5 MB).</small>
+                  </label>
+                  <img id="photoPreview" class="photo-preview" alt="Preview of selected report evidence" hidden>
+                  <label class="report-field">
+                    <span class="field-title">Description <b aria-hidden="true">*</b></span>
+                    <textarea id="detailsInput" rows="4" minlength="10" maxlength="2000" placeholder="Describe what happened and any helpful details." required></textarea>
+                  </label>
+                </section>
+                <section class="report-step">
+                  <h3><span class="step-num" aria-hidden="true">3</span> Optional details</h3>
+                  <div class="report-optional">
+                    <label class="report-field">Name of person responsible
+                      <input id="responsibleInput" type="text" maxlength="120" placeholder="Name, if known">
+                    </label>
+                    <label class="report-field">When did you see it?
+                      <input id="whenInput" type="datetime-local">
+                    </label>
                     </div>
-                </div>
-
-                    <div class="stack">
-                    <div class="card">
-                        <span class="label">Photo evidence</span>
-                        <label class="upload" for="photoInput" id="uploadBox"><b>Add a photo</b><span class="hint">JPG or PNG, up to 5 MB</span></label>
-                        <input type="file" id="photoInput" accept="image/jpeg,image/png" class="hide">
-                        <p class="error-text" id="photoError">That file is too large. Choose one under 5 MB.</p>
-                    </div>
-                    <div class="card">
-                        <span class="label">Optional map pin</span>
-                        <div id="pinMap" class="pin-map"></div>
-                        <p class="small-muted">Choose Satellite, zoom in, then tap or drag the pin. Reports must be within Minglanilla.</p>
-                    </div>
-                    <div class="note-box">Your name is never shown to anyone who reviews this report.</div>
-                    <button class="btn" type="button" id="sendBtn">Send report</button>
-                </div>
+                </section>
+                <button class="btn report-submit" type="submit" id="sendBtn">Submit report</button>
+                <p id="status" class="report-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </section>
             </div>
 </main>
 
 <footer class="footer">WASTEWISE © 2026 · Minglanilla, Cebu · Cleaner Communities, Healthier Tomorrow</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="../js/api-client.js"></script>
-    <script src="../js/map-pin.js"></script>
+    <script src="../js/map-pin.js?v=20261208aj"></script>
     <script src="../jsresident/data.js"></script>
     <script src="../jsresident/common.js"></script>
-    <script src="../jsresident/shell.js"></script>
-    <script src="../jsresident/report-disposal.js"></script>
+    <script src="../jsresident/shell.js?v=20261208bp"></script>
+    <script src="../js/guest-report.js?v=20261208af"></script>
 </body>
 </html>

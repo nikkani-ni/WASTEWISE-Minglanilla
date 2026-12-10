@@ -1,5 +1,12 @@
+/* [FILE] Register form steps and error text. Full map: ADJUST.txt */
 
 document.addEventListener("DOMContentLoaded", function () {
+    var nextQuery = new URLSearchParams(location.search).get("next") || "";
+    if (/^\.\.\/html-resident\/[\w.-]+\.html$/.test(nextQuery)) {
+        document.querySelectorAll('a[href="login.html"]').forEach(function (link) {
+            link.href = "login.html?next=" + encodeURIComponent(nextQuery);
+        });
+    }
 
     const registerForm = document.getElementById("registerForm");
 
@@ -496,7 +503,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 sessionStorage.removeItem("ww_pending_email");
                 sessionStorage.removeItem("ww_pending_dev_code");
                 showOtpMessage("Verified. Opening your dashboard…", "success");
-                window.location.href = WWApi.homeForRole(result.user.role);
+                var next = new URLSearchParams(location.search).get("next") || "";
+                window.location.href = /^\.\.\/html-resident\/[\w.-]+\.html$/.test(next) ? next : WWApi.homeForRole(result.user.role);
             }).catch(function () {
                 showOtpMessage("Unable to reach the server. Try again.", "error");
             }).finally(function () {

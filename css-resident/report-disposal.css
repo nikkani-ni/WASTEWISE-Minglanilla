@@ -1,3 +1,4 @@
+/* [FILE] Resident report page only. Full map: ADJUST.txt */
 /* Waste Wise - Report improper disposal page */
 .upload { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 170px; padding: 26px; border: 2px dashed var(--border); border-radius: 18px; background: var(--white); color: var(--muted); text-align: center; cursor: pointer; }
 .upload:hover { border-color: var(--accent); }

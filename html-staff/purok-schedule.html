@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Schedules | Purok head</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-purok page-purok-sub page-purok-schedule">
+<header class="navbar">
+  <a href="purok.html" class="logo" aria-label="WASTEWISE Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="purok.html">Overview</a>
+    <a href="purok-schedule.html" class="active" aria-current="page">Schedule</a>
+    <a href="purok-request.html">New pickup</a>
+    <a href="purok-requests.html">Requests</a>
+    <a href="purok-reports.html">Reports</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Purok head</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content">
+  <div class="purok-page-head">
+    <div>
+      <p class="portal-kicker">PUBLISHED DAYS &middot; <span data-barangay>MINGLANILLA</span></p>
+      <h1>Collection schedules</h1>
+      <p class="page-sub">Check published collection days for your barangay or browse all Minglanilla schedules.</p>
+    </div>
+    <a class="purok-primary-cta" href="purok-request.html">+ Request pickup</a>
+  </div>
+
+  <div class="purok-sub-split">
+    <section class="panel purok-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Published schedule</h2>
+          <span class="panel-count" id="scheduleCount"></span>
+        </div>
+        <div class="purok-toolbar">
+          <div class="list-filters" id="purokSchedScope" aria-label="Schedule scope">
+            <button type="button" class="active" data-sched-scope="barangay">My barangay</button>
+            <button type="button" data-sched-scope="all">All Minglanilla</button>
+          </div>
+          <input id="purokSchedSearch" class="purok-filter-input" type="search" placeholder="Search area, day, or time...">
+        </div>
+      </div>
+      <div class="purok-day-pills" id="purokDayPills" aria-label="Filter by day">
+        <button type="button" class="active" data-sched-day="all">All days</button>
+        <button type="button" data-sched-day="monday">Mon</button>
+        <button type="button" data-sched-day="tuesday">Tue</button>
+        <button type="button" data-sched-day="wednesday">Wed</button>
+        <button type="button" data-sched-day="thursday">Thu</button>
+        <button type="button" data-sched-day="friday">Fri</button>
+        <button type="button" data-sched-day="saturday">Sat</button>
+        <button type="button" data-sched-day="sunday">Sun</button>
+      </div>
+      <div id="scheduleList" class="schedule-list"></div>
+    </section>
+
+    <aside class="purok-sub-aside">
+      <section class="panel purok-panel">
+        <p class="purok-card-kicker">NEED AN EXTRA RUN?</p>
+        <h2 class="purok-aside-title">Request a community pickup</h2>
+        <p class="page-sub">If your sitio or subdivision has piled-up waste outside the published schedule, file a regular pickup request for barangay approval.</p>
+        <a class="purok-primary-cta purok-cta-full" href="purok-request.html">+ File regular pickup</a>
+      </section>
+
+      <section class="panel purok-panel">
+        <p class="purok-card-kicker">SEGREGATION REMINDER</p>
+        <h2 class="purok-aside-title">Prep guide for residents</h2>
+        <ul class="purok-guide-list">
+          <li><strong>Biodegradable</strong><span>Food scraps, leaves, garden trimmings &mdash; sealed bags or compost bins.</span></li>
+          <li><strong>Recyclable</strong><span>Clean plastics, bottles, paper, cardboard, and cans &mdash; dry and bundled.</span></li>
+          <li><strong>Residual</strong><span>Non-recyclable wrappers, diapers, sanitary items &mdash; tied securely.</span></li>
+          <li><strong>Bulky / Special</strong><span>Furniture or yard loads &mdash; file a dedicated pickup request ahead of time.</span></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/api-client.js"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208cj"></script>
+</body>
+</html>

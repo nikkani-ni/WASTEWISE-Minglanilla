@@ -1,3 +1,4 @@
+/* [FILE] Profile page only. Full map: ADJUST.txt */
 /* Waste Wise - My profile page */
 .profile-top { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-bottom: 28px; }
 .profile-top .avatar { width: 76px; height: 76px; font-size: 26px; }

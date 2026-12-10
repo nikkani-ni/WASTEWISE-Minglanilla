@@ -1,3 +1,4 @@
+/* [FILE] Settings checkboxes and password change. Full map: ADJUST.txt */
 // WASTE WISE (resident) - saved notification preferences and account security.
 $("emailSwitch").checked = Boolean(data.emailOn);
 $("pushSwitch").checked = Boolean(data.pushOn);
@@ -37,7 +38,15 @@ function resetPasswordForm() {
     $("passwordFormStatus").textContent = "";
 }
 
+if (user.guest) {
+    document.querySelector(".page-sub").textContent = "Sign in to change your password, email, role, and pickup notification preferences.";
+}
+
 $("changePasswordBtn").addEventListener("click", function () {
+    if (user.guest) {
+        window.location.href = "../html/login.html?next=" + encodeURIComponent("../html-resident/settings.html");
+        return;
+    }
     resetPasswordForm();
     if (typeof passwordDialog.showModal === "function") { passwordDialog.showModal(); }
     else { passwordDialog.setAttribute("open", ""); }

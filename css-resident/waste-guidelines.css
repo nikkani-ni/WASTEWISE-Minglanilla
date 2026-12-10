@@ -1,4 +1,5 @@
-/* Waste Wise - Waste guidelines page */
+/* [FILE] Waste guidelines & About page (matches Home design). Full map: ADJUST.txt */
+/* Waste Wise - Resident About & Guidelines (Home-matched) */
 .do-card { background: #CFE3D4; }
 .dont-card { background: #F4D3CF; }
 
@@ -7,3 +8,264 @@
 .guide-list li:before { content: counter(n); width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-size: 14px; font-weight: 800; }
 .do-card .guide-list li:before { background: #2F6B3F; }
 .dont-card .guide-list li:before { background: var(--red); }
+
+/* ================================
+   RESIDENT ABOUT & GUIDELINES — MATCH HOME
+   ================================ */
+body.page-about-guide .guide-block-next {
+  border-top: 0 !important;
+  padding-top: 28px !important;
+  margin-top: 44px !important;
+}
+
+/* ABOUT — centered header + 5 transparent icon role columns */
+body.page-about-guide .home-match-about {
+  padding-top: 44px !important;
+}
+
+body.page-about-guide .home-match-about .portal-kicker,
+body.page-about-guide .home-match-about h1,
+body.page-about-guide .home-match-about .page-sub {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+body.page-about-guide .home-match-about .page-sub {
+  max-width: 640px;
+}
+
+body.page-about-guide .benefit-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  margin-top: 28px !important;
+}
+
+body.page-about-guide .benefit-grid article {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  min-height: 210px !important;
+  padding: 12px 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+body.page-about-guide .benefit-grid article > .role-icon {
+  display: grid !important;
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 auto 14px !important;
+  place-items: center;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+body.page-about-guide .benefit-grid article > .role-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+}
+
+body.page-about-guide .benefit-grid h3 {
+  min-height: 2.6em !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  color: #EAF2E5 !important;
+  font-family: "Montserrat", "Source Sans 3", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  margin: 0 0 10px !important;
+}
+
+body.page-about-guide .benefit-grid p {
+  margin: 0 !important;
+  color: #C5D4C8 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+}
+
+/* GUIDELINES — left-aligned header + 5 step cards */
+body.page-about-guide .home-match-guidelines .portal-kicker,
+body.page-about-guide .home-match-guidelines .guide-heading,
+body.page-about-guide .home-match-guidelines .page-sub,
+body.page-about-guide .home-match-guidelines .guide-subhead {
+  text-align: left !important;
+  justify-content: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+body.page-about-guide .home-match-guidelines .portal-kicker {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+body.page-about-guide .guide-subhead,
+body.page-about-guide .dos-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 14px;
+  padding-left: 0;
+  border-left: 0;
+  color: #f6f3ec !important;
+  font-size: 16px !important;
+  font-weight: 650;
+}
+
+body.page-about-guide .dos-heading {
+  margin: 28px 0 14px;
+}
+
+body.page-about-guide .guide-swipe-track {
+  display: flex !important;
+  gap: 16px;
+  margin: 0 -8px;
+  padding: 8px 8px 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+body.page-about-guide .guide-swipe-track::-webkit-scrollbar {
+  display: none;
+}
+
+body.page-about-guide .guide-swipe-card {
+  flex: 0 0 min(280px, 78vw) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  min-height: 148px !important;
+  margin: 0 !important;
+  padding: 20px 22px !important;
+  border: 1px solid rgba(246, 243, 236, 0.1) !important;
+  border-radius: 12px !important;
+  background: #1c2621 !important;
+  box-shadow: none !important;
+  scroll-snap-align: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+body.page-about-guide .guide-swipe-card:hover {
+  border-color: #3B4D2B !important;
+  background: #243029 !important;
+}
+
+body.page-about-guide .guide-swipe-card h3 {
+  margin: 0 0 10px !important;
+  color: #EAF2E5 !important;
+  font-family: "Montserrat", "Source Sans 3", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+body.page-about-guide .guide-swipe-card p {
+  margin: 0 !important;
+  color: #C5D4C8 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+}
+
+/* DO / DON'T PANELS */
+body.page-about-guide .dos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body.page-about-guide .dos-grid article {
+  min-height: 180px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #1c2621 !important;
+}
+
+body.page-about-guide .do-panel {
+  border: 1px solid rgba(59, 77, 43, 0.38);
+  border-top: 3px solid #3B4D2B;
+}
+
+body.page-about-guide .dont-panel {
+  border: 1px solid rgba(201, 121, 114, 0.38);
+  border-top: 3px solid #C97972;
+}
+
+body.page-about-guide .dos-grid h3 {
+  margin: 0 0 12px;
+  font-size: 16px !important;
+}
+
+body.page-about-guide .do-panel h3 { color: #3B4D2B !important; }
+body.page-about-guide .dont-panel h3 { color: #e08a82 !important; }
+
+body.page-about-guide .dos-grid ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.page-about-guide .dos-grid li {
+  position: relative;
+  padding-left: 24px;
+  color: #e7e1d6;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+body.page-about-guide .do-panel li::before {
+  position: absolute;
+  left: 0;
+  content: "✓";
+  color: #7ea364;
+  font-weight: 800;
+}
+
+body.page-about-guide .dont-panel li::before {
+  position: absolute;
+  left: 0;
+  content: "×";
+  color: #C97972;
+  font-weight: 800;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  body.page-about-guide .benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  body.page-about-guide .dos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  body.page-about-guide .benefit-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

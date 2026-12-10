@@ -1,3 +1,4 @@
+/* [FILE] My requests page only. Full map: ADJUST.txt */
 /* Waste Wise - My requests page */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .chip { padding: 9px 18px; border: 1px solid var(--border); border-radius: 99px; background: var(--white); color: var(--muted); font-weight: 700; cursor: pointer; }

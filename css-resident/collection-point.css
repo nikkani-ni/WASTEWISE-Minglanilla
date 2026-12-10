@@ -1,3 +1,4 @@
+/* [FILE] Collection point page only. Full map: ADJUST.txt */
 /* Waste Wise - Collection point page */
 .how-card { background: #CFE3D4; }
 .how-list { margin: 14px 0 0 22px; display: grid; gap: 10px; }
@@ -9,7 +10,7 @@
 .map-heading small { margin-top: 3px; color: var(--muted); font-size: 13px; }
 .map-pin { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border-radius: 12px; background: var(--soft); color: var(--dark); font-size: 17px; }
 .location-map { display: block; width: 100%; height: 440px; border: 0; background: #E5EBDD; }
-.map-card .pin-map-status { margin: 0; border: 0; border-radius: 0; padding: 9px 20px; }
+.map-card .pin-map-status { display: none !important; margin: 0; border: 0; border-radius: 0; padding: 0; background: transparent; }
 .map-credit { display: flex; justify-content: space-between; padding: 12px 20px; color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none; }
 .map-credit:hover { text-decoration: underline; }
 
@@ -21,4 +22,9 @@
 	.location-map { height: 320px; }
 	.map-heading, .map-credit { padding-right: 16px; padding-left: 16px; }
 	.map-card .pin-map-status { padding-right: 16px; padding-left: 16px; }
+}
+
+@media (max-width: 480px) {
+	.location-map { height: 260px; }
+	.map-heading { flex-wrap: wrap; gap: 8px; }
 }

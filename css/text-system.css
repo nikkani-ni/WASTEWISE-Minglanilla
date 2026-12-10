@@ -1,0 +1,1121 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap");
+
+/* [ADJUST] Type sizes and the palette that overrides most pages. Full map: ADJUST.txt */
+:root {
+  --ww-primary: #527A4F;
+  --ww-primary-deep: #365A3A;
+  --ww-primary-soft: #EAF2E5;
+  --ww-heading: #24352A;
+  --ww-secondary: #527A4F;
+  --ww-body: #405247;
+  --ww-muted: #68766D;
+  --ww-on-dark: #FFFFFF;
+  --ww-on-green: #294B3E;
+  --ww-highlight: #3B4D2B;
+  --ww-highlight-soft: #D9E8C9;
+  --ww-placeholder: #738078;
+  --ww-danger: #A84E46;
+  --ww-success: #3F7048;
+  --ww-warning: #8A681F;
+  --ww-info: #48677B;
+  --ww-page: #F3EBDD;
+  --ww-surface: #FCF8EF;
+  --ww-line: #DDE5DB;
+  --ww-radius: 12px;
+  --ww-radius-small: 8px;
+  --ww-shadow: 0 8px 24px rgba(36, 53, 42, 0.06);
+  --ww-ease: cubic-bezier(.22, 1, .36, 1);
+  --ww-size-body: 14px;
+  --ww-size-small: 12.5px;
+  --ww-size-label: 12.5px;
+  --ww-size-h1: clamp(1.45rem, 2vw, 1.75rem);
+  --ww-size-h2: clamp(1.1rem, 1.45vw, 1.28rem);
+  --ww-size-h3: 0.98rem;
+}
+
+html,
+body {
+  font-family: var(--font-body) !important;
+}
+
+body {
+  color: var(--ww-body) !important;
+  font-size: var(--ww-size-body);
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  color: var(--ww-heading) !important;
+  font-family: var(--font-display) !important;
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--ww-size-h1) !important; font-weight: 700; }
+h2 { font-size: var(--ww-size-h2) !important; font-weight: 600; }
+
+h3,
+h4 {
+  color: var(--ww-secondary) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600;
+  font-size: var(--ww-size-h3) !important;
+  line-height: 1.3;
+}
+
+p,
+li,
+dd,
+td {
+  font-size: var(--ww-size-body) !important;
+  line-height: 1.48;
+}
+
+small,
+.muted,
+.small-muted,
+.page-sub,
+.req-meta,
+.form-hint,
+.field-hint,
+.helper-text,
+.supporting-text,
+.report-hint,
+.report-status,
+.pin-map-status,
+.map-selection-status,
+.surface-copy,
+.schedule-location,
+.schedule-note,
+.form-heading p,
+.pin-item p,
+.landing-schedule-detail small,
+.landing-map-wrap > p {
+  color: var(--ww-muted) !important;
+  font-size: var(--ww-size-small) !important;
+}
+
+label,
+.label,
+.section-kicker,
+.eyebrow,
+.landing-kicker,
+.dashboard-kicker {
+  color: var(--ww-secondary) !important;
+  font-family: var(--font-body) !important;
+  font-size: var(--ww-size-label) !important;
+  font-weight: 600;
+}
+
+.report-field,
+.report-field .field-title,
+.regular-fields label,
+.form-grid label,
+.form-group label {
+  color: var(--ww-on-green) !important;
+}
+
+input,
+select,
+textarea,
+.input-box input,
+.remark-input {
+  color: var(--ww-on-green) !important;
+  font-family: var(--font-body) !important;
+  font-size: 15px !important;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+input::placeholder,
+textarea::placeholder,
+.input-box input::placeholder {
+  color: var(--ww-placeholder) !important;
+  opacity: 1;
+}
+
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid rgba(82, 122, 79, .28);
+  outline-offset: 2px;
+}
+
+.error-text,
+.error-message,
+.form-error,
+.report-hint[data-state="error"],
+.report-status[data-state="error"],
+.pin-map-status[data-state="error"] {
+  color: var(--ww-danger) !important;
+}
+
+.success-text,
+.form-success,
+.report-hint[data-state="success"],
+.report-status[data-state="success"],
+.pin-map-status[data-state="success"] {
+  color: var(--ww-secondary) !important;
+}
+
+.navbar,
+.site-nav {
+  color: var(--ww-on-dark) !important;
+}
+
+.navbar .logo,
+.site-nav .logo,
+.navbar .nav-links > a,
+.navbar .nav-links .nav-text,
+.site-nav .nav-links > a,
+.site-nav .account-btn,
+.navbar .menu-toggle,
+.site-nav .menu-toggle {
+  color: var(--ww-on-dark) !important;
+  font-family: var(--font-body) !important;
+}
+
+.navbar .nav-links > a:hover,
+.navbar .nav-links > a.active,
+.navbar .nav-links > a[aria-current="page"],
+.site-nav .nav-links > a:hover,
+.site-nav .nav-links > a.active,
+.site-nav .nav-links > a[aria-current="page"] {
+  color: var(--ww-on-dark) !important;
+}
+
+.site-nav .nav-links a::after {
+  background: var(--ww-on-dark) !important;
+}
+
+.home-landing .site-nav:not(.is-scrolled) .nav-links a {
+  text-shadow: 0 1px 3px rgba(13, 27, 19, .7);
+}
+
+.navbar .nav-links > a.active,
+.navbar .nav-links > a[aria-current="page"] {
+  color: var(--ww-on-green) !important;
+}
+
+.site-nav .nav-links > a.active,
+.site-nav .nav-links > a[aria-current="page"],
+.site-nav .nav-links > a:hover {
+  color: var(--ww-on-dark) !important;
+}
+
+.navbar .logo,
+.site-nav .logo,
+.site-nav .account-btn {
+  text-shadow: 0 1px 2px rgba(20, 40, 27, .14);
+}
+
+.footer,
+footer {
+  background-color: var(--ww-primary) !important;
+  color: var(--ww-on-dark) !important;
+  font-family: var(--font-body) !important;
+}
+
+.schedule-day b,
+.landing-schedule-detail strong,
+.schedule-details h3,
+.pin-select,
+.landing-day {
+  color: var(--ww-on-green) !important;
+}
+
+.schedule-day span,
+.schedule-meta,
+.pin-item p,
+.landing-schedule-detail span {
+  color: var(--ww-muted) !important;
+}
+
+.home-landing .hero-stage .hero-copy h1,
+.home-landing .hero-stage .hero-badge,
+.home-landing .hero-stage .hero-intro,
+.home-landing .hero-stage .feature-text strong,
+.home-landing .hero-stage .feature-text small,
+.home-landing .hero-stage .hero-rail a {
+  color: var(--ww-on-dark) !important;
+}
+
+.home-landing .hero-stage .hero-copy h1 .accent {
+  color: var(--ww-highlight-soft) !important;
+}
+
+.home-landing .landing-section h2 {
+  color: var(--ww-heading) !important;
+}
+
+.home-landing .benefit-grid h3 {
+  color: var(--ww-secondary) !important;
+}
+
+.home-landing .guide-grid h3 {
+  color: var(--ww-on-green) !important;
+}
+
+.home-landing .benefit-grid p,
+.home-landing .guide-grid p,
+.home-landing .landing-lead {
+  color: var(--ww-body) !important;
+}
+
+.home-landing .report-section h2,
+.home-landing .report-section p:not(.landing-kicker) {
+  color: var(--ww-on-dark) !important;
+}
+
+.home-landing .report-section {
+  background: var(--ww-primary) !important;
+}
+
+.home-landing .report-section .landing-kicker {
+  color: var(--ww-highlight-soft) !important;
+}
+
+.hero:not(.hero-stage) h1,
+.hero:not(.hero-stage) h2,
+.hero:not(.hero-stage) h3,
+.hero:not(.hero-stage) p,
+.hero:not(.hero-stage) li,
+.hero:not(.hero-stage) .hero-date,
+.hero:not(.hero-stage) .hero-info {
+  color: var(--ww-on-dark) !important;
+}
+
+.hero:not(.hero-stage) .hero-label {
+  color: var(--ww-highlight-soft) !important;
+}
+
+.portal-hero,
+.portal-hero h1,
+.portal-hero h2,
+.portal-hero h3,
+.portal-hero p {
+  color: var(--ww-on-dark) !important;
+}
+
+.portal-hero,
+.hero:not(.hero-stage) {
+  background: linear-gradient(125deg, var(--ww-primary-deep), var(--ww-primary)) !important;
+  border: 0 !important;
+  box-shadow: var(--ww-shadow) !important;
+}
+
+.portal-hero p {
+  color: rgba(255, 255, 255, .88) !important;
+}
+
+.card,
+.panel,
+.stat-card,
+.tile,
+.benefit-grid article,
+.guide-grid article,
+.landing-schedule-card,
+.quick-action,
+.workflow-strip,
+.note-box {
+  border-color: var(--ww-line) !important;
+  box-shadow: var(--ww-shadow) !important;
+}
+
+.table-scroll th,
+th,
+.ops-table th {
+  color: var(--ww-secondary) !important;
+  font-family: var(--font-body) !important;
+}
+
+.leaflet-container,
+.leaflet-control,
+.leaflet-popup-content,
+.leaflet-tooltip {
+  color: var(--ww-body) !important;
+  font-family: var(--font-body) !important;
+}
+
+.workflow-strip,
+.workflow-strip li,
+.workflow-strip li b {
+  color: var(--ww-on-green) !important;
+}
+
+.workflow-strip li span {
+  color: var(--ww-muted) !important;
+}
+
+button,
+.btn,
+.button,
+.account-btn,
+.menu-toggle {
+  font-family: var(--font-body) !important;
+}
+
+.report-field .field-title b,
+.report-field > span:not(.field-title) {
+  color: var(--ww-danger) !important;
+}
+
+/* A consistent compact type scale for resident, staff, and guest interfaces. */
+.content > h1,
+.guest-report-wrap > h1,
+.page-intro h1,
+.about-content h1,
+.contact-copy h1,
+.welcome-section h1,
+.portal-hero h1 {
+  font-size: var(--ww-size-h1) !important;
+  line-height: 1.2;
+}
+
+.panel-head h2,
+.surface-heading h2,
+.page-heading h2,
+.form-heading h2 {
+  font-size: var(--ww-size-h2) !important;
+  line-height: 1.3;
+}
+
+.home-landing .hero-stage .hero-copy h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  line-height: 1.12;
+}
+
+.home-landing .landing-section h2 {
+  font-size: clamp(1.55rem, 2.7vw, 2.15rem) !important;
+  line-height: 1.2;
+}
+
+.portal-hero h1 {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem) !important;
+}
+
+.page-sub,
+.landing-lead,
+.about-content p,
+.contact-copy p,
+.welcome-section .tagline,
+.welcome-section .welcome-text {
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.landing-kicker,
+.section-kicker,
+.eyebrow,
+.dashboard-kicker {
+  font-size: 12px !important;
+  letter-spacing: .08em;
+}
+
+.report-field,
+.report-field .field-title,
+.regular-fields label,
+.form-grid label,
+.form-group label {
+  font-size: var(--ww-size-label) !important;
+  line-height: 1.4;
+}
+
+.report-field small,
+.form-hint,
+.field-hint,
+.helper-text,
+.supporting-text,
+.req-meta,
+.small-muted,
+.muted {
+  font-size: var(--ww-size-small) !important;
+  line-height: 1.45;
+}
+
+.report-hint,
+.report-status,
+.form-hint,
+.field-hint,
+.helper-text,
+.supporting-text {
+  font-weight: 400 !important;
+}
+
+main a:not(.btn):not(.button):not(.btn-explore):not(.landing-schedule-card),
+.content a.text-link {
+  color: var(--ww-primary);
+}
+
+.home-landing .hero-stage .hero-copy h1 .accent,
+.home-landing .report-section .landing-kicker {
+  color: var(--ww-highlight-soft) !important;
+}
+
+.about-hero .button-primary,
+.button-primary,
+.login-button,
+.btn:not(.btn-light):not(.btn-danger) {
+  background-color: var(--ww-primary) !important;
+  border-color: var(--ww-primary) !important;
+  color: var(--ww-on-dark) !important;
+}
+
+.desk-tab.active {
+  background: var(--ww-primary) !important;
+  color: var(--ww-on-dark) !important;
+}
+
+.content,
+.guest-report-wrap,
+.section-wrap,
+.landing-section-inner {
+  width: min(1120px, calc(100% - 32px));
+  max-width: 1120px;
+}
+
+.content {
+  margin-inline: auto;
+}
+
+.two-col,
+.equal-2,
+.regular-form-layout,
+.landing-schedule-layout {
+  gap: 16px;
+}
+
+.card,
+.panel,
+.hero,
+.portal-hero,
+.landing-schedule-card,
+.tile,
+.quick-action {
+  border-radius: var(--ww-radius) !important;
+}
+
+.card-head,
+.panel-head {
+  border-bottom-color: var(--ww-line) !important;
+}
+
+.page-sub,
+.greet-small,
+.req-meta,
+.hero-info,
+.panel-count,
+.muted,
+.small-muted,
+.hint,
+.landing-lead {
+  color: var(--ww-muted) !important;
+}
+
+.btn:not(.btn-light):not(.btn-danger):not(.btn-white),
+.button-primary,
+.login-button,
+.desk-tab.active,
+.about-hero .button-primary {
+  background: var(--ww-primary) !important;
+  border-color: var(--ww-primary) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.btn-light,
+.button-outline {
+  background: var(--ww-surface) !important;
+  border-color: var(--ww-line) !important;
+  color: var(--ww-heading) !important;
+}
+
+.btn-danger {
+  color: var(--ww-danger) !important;
+}
+
+.tile,
+.stat-card,
+.quick-action,
+.req-card,
+.schedule-row,
+.landing-schedule-card,
+.nav-link,
+.desk-tab,
+.btn,
+.button,
+.account-btn {
+  transition:
+    border-color .18s var(--ww-ease),
+    background-color .18s var(--ww-ease),
+    color .18s var(--ww-ease),
+    transform .18s var(--ww-ease),
+    box-shadow .18s var(--ww-ease) !important;
+}
+
+.card,
+.panel,
+.tile,
+.stat-card,
+.quick-action,
+.landing-schedule-card,
+.portal-hero,
+.hero:not(.hero-stage) {
+  animation: ww-enter .42s var(--ww-ease) both;
+}
+
+.tile:nth-child(2), .stat-card:nth-child(2), .quick-action:nth-child(2) { animation-delay: .04s; }
+.tile:nth-child(3), .stat-card:nth-child(3), .quick-action:nth-child(3) { animation-delay: .08s; }
+.tile:nth-child(4), .stat-card:nth-child(4), .quick-action:nth-child(4) { animation-delay: .12s; }
+
+@keyframes ww-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (hover: hover) {
+  .tile:hover,
+  .stat-card:hover,
+  .quick-action:hover,
+  .landing-schedule-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 900px) {
+  .content,
+  .guest-report-wrap,
+  .section-wrap,
+  .landing-section-inner {
+    width: 100%;
+  }
+
+  .two-col,
+  .equal-2,
+  .regular-form-layout,
+  .landing-schedule-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tiles,
+  .guide-grid,
+  .benefit-grid,
+  .quick-actions {
+    gap: 10px;
+  }
+
+  .home-landing .landing-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .home-landing .benefit-grid,
+  .home-landing .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .home-landing .landing-schedule-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .home-landing .landing-section {
+    padding: 48px 18px;
+  }
+
+  .home-landing .landing-section-inner {
+    width: 100%;
+  }
+
+  .home-landing .benefit-grid,
+  .home-landing .guide-grid,
+  .home-landing .dos-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --ww-size-body: 14.5px;
+    --ww-size-h1: 1.7rem;
+    --ww-size-h2: 1.3rem;
+    --ww-size-h3: 1rem;
+  }
+
+  .home-landing .hero-stage .hero-copy h1 {
+    font-size: clamp(1.55rem, 7vw, 2rem) !important;
+  }
+
+  .home-landing .hero-intro {
+    font-size: 0.88rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .tile:hover,
+  .stat-card:hover,
+  .quick-action:hover,
+  .landing-schedule-card:hover,
+  .btn:hover,
+  .button:hover {
+    transform: none !important;
+  }
+}
+
+.sidebar {
+  background-color: var(--ww-primary-deep) !important;
+}
+
+/* Navbar consistency: one text size, weight, and vertical baseline */
+.site-nav,
+.navbar:not(.resident-navbar):not(.desk-app .navbar) {
+  min-height: 64px;
+}
+
+.site-nav .logo,
+.navbar .logo {
+  min-width: max-content;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.site-nav .nav-links,
+.navbar .nav-links {
+  align-items: center;
+}
+
+.site-nav .nav-links > a,
+.navbar .nav-links > a,
+.navbar .nav-links .nav-text {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 150 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.site-nav .account-btn,
+.navbar .account-btn {
+  min-height: 40px;
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+
+.home-landing .site-nav .brand-name,
+.site-nav .brand-name {
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.1 !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-landing .site-nav .brand,
+.site-nav .brand {
+  transform: translateX(100px);
+}
+
+.home-landing .site-nav .brand-tagline {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 960px) {
+  .site-nav .nav-links > a,
+  .navbar .nav-links > a,
+  .navbar .nav-links .nav-text {
+    min-height: 44px;
+    font-size: 13px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-nav .nav-links > a,
+  .navbar .nav-links > a,
+  .navbar .nav-links .nav-text,
+  .site-nav .account-btn,
+  .navbar .account-btn {
+    font-size: 12.5px !important;
+  }
+}
+
+@media (min-width: 961px) {
+  .home-landing .site-nav {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto !important;
+    align-items: center;
+    column-gap: 60px !important;
+  }
+
+  .home-landing .site-nav .logo {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .home-landing .site-nav .nav-links {
+    grid-column: 2;
+    justify-self: start !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 0 !important;
+  }
+
+  .home-landing .site-nav .account-btn {
+    grid-column: 3;
+    transform: translateX(-2px) !important;
+    justify-self: end;
+  }
+}
+
+/* Final compact hierarchy override */
+:root {
+  --ww-size-h1: clamp(1.45rem, 2vw, 1.75rem);
+  --ww-size-h2: clamp(1.1rem, 1.45vw, 1.28rem);
+  --ww-size-h3: 0.98rem;
+}
+
+/* HERO HEADLINE — CONTROLLED THREE-LINE LAYOUT */
+.home-landing .hero-stage .hero-copy h1 {
+  max-width: 24ch !important;
+  width: 100%;
+  font-size: clamp(2rem, 3.2vw, 2.6rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.home-landing .hero-intro {
+  max-width: 36rem;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+}
+
+.home-landing .feature-text strong,
+.home-landing .landing-secondary-link,
+.home-landing .landing-search,
+.home-landing .landing-schedule-detail strong {
+  font-size: 0.88rem !important;
+}
+
+.home-landing .feature-text small,
+.home-landing .landing-schedule-detail span,
+.home-landing .landing-schedule-detail small,
+.home-landing .landing-map-wrap > p {
+  font-size: 12px !important;
+}
+
+.card,
+.panel,
+.tile,
+.stat-card,
+.req-card,
+.quick-action,
+.empty-state,
+.workflow-strip,
+.guest-report-card,
+.landing-schedule-card,
+.benefit-grid article,
+.guide-grid article,
+.account-dropdown,
+.note-box {
+  background-color: var(--ww-surface) !important;
+}
+
+.pin-map-status,
+.pin-map-status[data-state="info"],
+.pin-map-status[data-state="success"] {
+  display: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+.pin-map-status[data-state="error"]:not([hidden]) {
+  display: block !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+body.resident-workspace,
+body.desk-app,
+body.desk-workspace,
+.home-landing .landing-content,
+.home-landing .about-section,
+.home-landing .schedule-section,
+.home-landing .guidelines-section,
+.guest-report_wrap,
+main.content {
+  background-color: var(--ww-page) !important;
+}
+
+.card,
+.panel,
+tile,
+.stat-card,
+.quick-action,
+.req-card,
+.landing-schedule-card {
+  padding: 14px 16px;
+}
+
+/* Landing main-content redesign: formal dark surfaces, compact copy */
+.home-landing .landing-content,
+.home-landing .about-section,
+.home-landing .schedule-section,
+.home-landing .guidelines-section {
+  background: #3a4e2d !important;
+  color: #F4F7F5 !important;
+}
+
+.home-landing .landing-section {
+  padding: 58px 24px;
+  border-top: 1px solid rgba(214, 228, 219, 0.07);
+}
+
+.home-landing .landing-section-inner {
+  width: min(1120px, calc(100% - 48px));
+}
+
+.home-landing .landing-section h2 {
+  margin-bottom: 10px;
+  color: #F7FAF7 !important;
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem) !important;
+  line-height: 1.12 !important;
+}
+
+.home-landing .landing-kicker {
+  margin-bottom: 9px;
+  color: #9DB69A !important;
+  font-size: 11px !important;
+  letter-spacing: 0.12em;
+}
+
+.home-landing .benefit-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.home-landing .benefit-grid article {
+  min-height: 230px;
+  padding: 20px;
+  border: 1px solid rgba(213, 226, 216, 0.10) !important;
+  border-radius: 12px;
+  background: #526B43 !important;
+  box-shadow: none !important;
+}
+
+.home-landing .benefit-grid article > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  place-items: center;
+  border-radius: 8px;
+  background: #3F7048;
+  color: #FFFFFF !important;
+  font-size: 0;
+}
+
+.home-landing .benefit-grid article > span::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  border: 2px solid #F7FAF7;
+  border-radius: 5px 5px 2px 2px;
+  opacity: 0.95;
+}
+
+.home-landing .benefit-grid h3 {
+  margin: 0 0 8px;
+  color: #F7FAF7 !important;
+  font-size: 15px !important;
+}
+
+.home-landing .benefit-grid p {
+  color: #AEBAB4 !important;
+  font-size: 13.5px !important;
+  line-height: 1.55;
+}
+
+.home-landing .landing-schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.92fr);
+  gap: 16px;
+}
+
+.home-landing .landing-schedule-card,
+.home-landing .landing-map-wrap,
+.home-landing .landing-search input {
+  border: 1px solid rgba(213, 226, 216, 0.12) !important;
+  background: #1c2621 !important;
+  box-shadow: none !important;
+}
+
+.home-landing .landing-schedule-card {
+  border-radius: 10px;
+}
+
+.home-landing .landing-day {
+  background: #385A42 !important;
+  color: #F7FAF7 !important;
+}
+
+.home-landing .landing-schedule-detail strong,
+.home-landing .landing-schedule-detail span,
+.home-landing .landing-schedule-detail small,
+.home-landing .landing-map-wrap > p,
+.home-landing .landing-search {
+  color: #AEBAB4 !important;
+}
+
+.home-landing .landing-schedule-detail strong {
+  color: #F7FAF7 !important;
+}
+
+.home-landing .report-section {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(213, 226, 216, 0.08);
+}
+
+.home-landing .report-callout {
+  width: 100%;
+}
+
+.home-landing .report-section h2,
+.home-landing .report-callout > div > p:last-child {
+  color: #F7FAF7 !important;
+}
+
+.home-landing .report-section .landing-kicker {
+  color: #9DB69A !important;
+}
+
+/* Landing surfaces stay in the same green family as the page. */
+.home-landing {
+  --landing-navy: #141c18;
+  --landing-card: #1c2621;
+  --landing-card-hover: #24302a;
+  --landing-line: rgba(213, 226, 216, 0.10);
+  --landing-text: #F7FAF7;
+  --landing-muted: #AEBAB4;
+  --landing-green: #3B4D2B;
+  --landing-green-soft: #3B4D2B;
+}
+
+.home-landing .landing-content,
+.home-landing .landing-section,
+.home-landing .about-section,
+.home-landing .guidelines-section,
+.home-landing .schedule-section,
+.home-landing .report-section,
+.home-landing .landing-section-inner {
+  background-color: var(--landing-navy) !important;
+}
+
+.home-landing .landing-section,
+.home-landing .about-section,
+.home-landing .guidelines-section,
+.home-landing .schedule-section,
+.home-landing .report-section {
+  color: var(--landing-text) !important;
+}
+
+.home-landing .landing-section h2,
+.home-landing .landing-section h3,
+.home-landing .benefit-grid h3,
+.home-landing .guide-grid h3,
+.home-landing .landing-schedule-detail strong {
+  color: var(--landing-text) !important;
+}
+
+.home-landing .landing-kicker,
+.home-landing .landing-secondary-link,
+.home-landing .landing-schedule-detail small,
+.home-landing .landing-arrow {
+  color: var(--landing-green-soft) !important;
+}
+
+.home-landing .landing-lead,
+.home-landing .guide-intro,
+.home-landing .benefit-grid p,
+.home-landing .guide-grid p,
+.home-landing .landing-schedule-detail span,
+.home-landing .landing-map-wrap > p,
+.home-landing .landing-schedule-list > p,
+.home-landing .landing-search,
+.home-landing .report-callout > div > p:last-child {
+  color: var(--landing-muted) !important;
+}
+
+.home-landing .benefit-grid article,
+.home-landing .guide-grid article,
+.home-landing .dos-grid article,
+.home-landing .landing-schedule-card,
+.home-landing .landing-map-wrap,
+.home-landing .landing-search input,
+.home-landing .landing-schedule-list {
+  border-color: var(--landing-line) !important;
+  background: var(--landing-card) !important;
+  box-shadow: none !important;
+}
+
+.home-landing .landing-schedule-card:hover,
+.home-landing .landing-schedule-card:focus-visible,
+.home-landing .benefit-grid article:hover,
+.home-landing .guide-grid article:hover {
+  border-color: rgba(168, 194, 143, 0.42) !important;
+  background: var(--landing-card-hover) !important;
+  box-shadow: none !important;
+}
+
+.home-landing .landing-day,
+.home-landing .guide-grid article > b {
+  background: #3F7048 !important;
+  color: #FFFFFF !important;
+}
+
+.home-landing .do-panel {
+  border-color: rgba(168, 194, 143, 0.38) !important;
+  border-top-color: var(--landing-green) !important;
+}
+
+.home-landing .dont-panel {
+  border-color: rgba(201, 121, 114, 0.38) !important;
+  border-top-color: #C97972 !important;
+}
+
+.home-landing .do-panel h3 {
+  color: var(--landing-green-soft) !important;
+}
+
+.home-landing .dont-panel h3 {
+  color: #C97972 !important;
+}
+
+.home-landing .dos-heading,
+.home-landing .guide-subhead {
+  color: var(--landing-text) !important;
+}

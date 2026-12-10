@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141c18">
+  <title>Collectors | Staff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Montserrat:wght@300;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-resident/style.css?v=20261208b">
+  <link rel="stylesheet" href="../css-staff/portal.css?v=20261208a">
+  <link rel="stylesheet" href="../css/text-system.css">
+  <link rel="stylesheet" href="../css-staff/purok.css?v=20261208cz">
+</head>
+<body class="desk-app desk-local desk-staff page-purok-sub page-staff-clean">
+<header class="navbar">
+  <a href="staff.html" class="logo" aria-label="WASTEWISE Home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 175 186" xmlns="http://www.w3.org/2000/svg"><path fill="#FFFFFF" d="M78 66 C55 76 46 98 53 119 C59 140 80 151 108 150 C115 149 121 148 125 145 L125 136 C123 130 115 125 100 123 C82 119 73 103 77 90 C78 85 80 81 83 78 C92 88 103 90 110 93 C117 103 119 110 118 111 C111 111 99 105 93 99 C96 108 107 115 122 118 L124 116 L124 64 C114 63 104 62 96 62 C89 63 83 64 78 66 Z"/></svg></span>
+    <span class="brand-copy"><strong class="brand-name">WasteWise</strong></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <a href="staff.html">Overview</a>
+    <a href="staff-requests.html">Requests</a>
+    <a href="staff-schedule.html">Schedule</a>
+    <a href="staff-collectors.html" class="active" aria-current="page">Collectors</a>
+    <a href="staff-reports.html">Reports</a>
+    <a href="staff-map.html">Map</a>
+  </nav>
+  <div class="nav-foot">
+    <p class="nav-who"><b data-name>Staff</b><span data-barangay>Minglanilla</span></p>
+    <button type="button" data-logout>Log out</button>
+  </div>
+</header>
+<main class="content">
+  <div class="purok-page-head">
+    <div>
+      <p class="portal-kicker">CREW ROSTER &middot; MINGLANILLA</p>
+      <h1>Waste collectors</h1>
+      <p class="page-sub">Monitor live crew availability, open pickup loads, and real-time truck GPS positions.</p>
+    </div>
+    <a class="purok-primary-cta" href="staff-requests.html">Assign from queue &rarr;</a>
+  </div>
+
+  <div class="purok-sub-kpis" aria-label="Crew availability summary">
+    <div class="purok-sub-kpi"><span>Total collectors</span><strong id="staffColTotal">0</strong></div>
+    <div class="purok-sub-kpi"><span>Available now</span><strong id="staffColFree">0</strong></div>
+    <div class="purok-sub-kpi"><span>On active route</span><strong id="staffColBusy">0</strong></div>
+  </div>
+
+  <div class="purok-sub-split">
+    <section class="panel purok-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Roster</h2>
+          <span class="panel-count" id="collectorCount"></span>
+        </div>
+        <div class="purok-toolbar">
+          <input id="staffColSearch" class="purok-filter-input" type="search" placeholder="Search collector or barangay..." aria-label="Search collectors">
+          <div class="list-filters" id="staffColFilters">
+            <button type="button" class="active" data-col-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-col-filter="available" aria-pressed="false">Available</button>
+            <button type="button" data-col-filter="assigned" aria-pressed="false">Assigned</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="ops-table">
+          <thead><tr><th>Collector</th><th>Area</th><th>Open pickups</th><th>Availability</th></tr></thead>
+          <tbody id="collectorList"><tr><td colspan="4" class="muted">Loading collectors&hellip;</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="purok-sub-aside purok-sticky-aside">
+      <section class="panel purok-panel track-map-card">
+        <div class="panel-head">
+          <div>
+            <p class="purok-card-kicker">LIVE CREW GPS</p>
+            <h2>Active truck locations</h2>
+          </div>
+          <div class="purok-toolbar">
+            <button class="ww-track-btn is-primary" type="button" id="deskOpenRouteBtn">Open route</button>
+            <button class="ww-track-btn" type="button" id="deskTrackRefresh">Refresh</button>
+          </div>
+        </div>
+        <div id="deskTrackMap" class="pin-map purok-aside-map" role="application" aria-label="Live collector GPS map"></div>
+        <p id="deskTrackStatus" class="ww-track-status" role="status">Live trucks and assigned stops appear here.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="footer">WASTEWISE &copy; 2026 &middot; Minglanilla, Cebu &middot; Cleaner Communities, Healthier Tomorrow</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<link rel="stylesheet" href="../css/tracker.css?v=20261208f">
+<script src="../js/api-client.js"></script>
+<script src="../js/map-pin.js?v=20261208ak"></script>
+<script src="../js/tracker.js?v=20261208k"></script>
+<script src="../jsresident/shell.js?v=20261208bp"></script>
+<script src="../jsstaff/portal.js?v=20261208cq"></script>
+</body>
+</html>
